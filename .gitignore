@@ -1,0 +1,14 @@
+tools/blender/
+*.blend1
+*.blend2
+
+# Local dependencies and generated files
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.pem
+*.key

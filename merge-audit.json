@@ -1,0 +1,946 @@
+[
+  {
+    "Path": ".gitignore",
+    "State": "相同"
+  },
+  {
+    "Path": "项目记录与问题清单.md",
+    "State": "新增"
+  },
+  {
+    "Path": "HANDOFF_README.md",
+    "State": "更新"
+  },
+  {
+    "Path": "PACKAGE_MANIFEST.json",
+    "State": "更新"
+  },
+  {
+    "Path": "PROJECT_OUTLINE.md",
+    "State": "更新"
+  },
+  {
+    "Path": "TECHNICAL_DIRECTION_V2.md",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\ASSET_WORKFLOW.md",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\build_fine_assets.py",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\fine-assets-report.json",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\fine-garden-v1.blend",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\hero-sheep-v1.blend",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\sheep-concepts-v1.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\pavilion-experiments\\pavilion-reference-v2-rejected.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\pavilion-experiments\\README.md",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\reference-inputs\\quality-01-micro-world.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\reference-inputs\\quality-02-autumn-tree.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\reference-inputs\\quality-03-stream.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\README.md",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\01-古玉牧场-玉石器\\reference.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\02-吉金古墟-青铜器\\reference.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\03-青釉溪坞-陶瓷\\reference.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\04-锦彩芳苑-珐琅\\reference.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\05-朴石郊原-雕塑\\reference.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\scenes\\_sources\\four-scenes-original.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\base-study-v1.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\ceramic-back.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\ceramic-full.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\ceramic-narrow.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\ceramic-porcelain-close.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\ceramic-top.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\corridor-v1-connection.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\corridor-v1-edge.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\corridor-v1-overview.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\enamel-detail-v2.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\enamel-prototype.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\enamel-reference-v3.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\enamel-texture-v4.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\fine-v1-building.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\fine-v1-overview.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\fine-v1-plants.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\fine-v1-sheep.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\fine-v1-water.png",
+    "State": "相同"
+  },
+  {
+    "Path": "design\\verification\\gpu-overview.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\lakeside-reusable-restored-grass.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\lakeside-v1-detail.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\lakeside-v1-overview.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\original-sheep-restored.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\pavilion-v3-detail.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\pavilion-v3-layout.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\reference-layout-overview.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\reference-layout-reservations.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round1-overview.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round2-building.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round2-full.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round2-overview.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round2-sheep.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round2-tree.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round2-water.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round3-overview.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round4-building.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round4-overview.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round4-sheep.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round4-tree.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\round4-water.png",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\sheep-optimization-reverted.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\stone-path-v1-detail.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\stone-path-v1-overview.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "design\\verification\\white-sheep-legs-fixed.jpg",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\2026-11-05-今晚工作总结与后续场景接续.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\2026-11-05-青釉溪坞制作与自审.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\2026-11-05-庭院造型与点景修订.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\2026-11-05-自动场景制作复盘与提示词.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\给AI的场景制作提示词.txt",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\landscape-components.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-base-study.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-ceramic-creek.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-corridor-edge.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-flowering-plants.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-garden-art-refresh.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-green-tree-lake-rock.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-lakeside-study.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-pavilion.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-reference-layout.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-reusable-landscape.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-shrubs-walking-sheep.md",
+    "State": "新增"
+  },
+  {
+    "Path": "docs\\superpowers\\plans\\2026-11-05-stone-path.md",
+    "State": "新增"
+  },
+  {
+    "Path": "Introduction\\玉石器\\白玉三羊执壶.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\白玉卧羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\白玉羊首耳瓶.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\黄玉三羊尊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\青白玉三羊开泰笔架.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\青玉三羊蕉叶双孔笔插.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\青玉三羊开泰.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\青玉三羊双池水丞.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\玉卧羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\玉卧羊形砚滴.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\玉羊首提梁壶.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\玉石器\\玉羊首觽.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\珐琅\\掐丝珐琅双羊尊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\珐琅\\乾隆款掐丝珐琅牧羊人笔架.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\陶瓷\\仿哥釉塑贴三羊瓶.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\陶瓷\\乾隆款仿汝釉三羊梅瓶.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\陶瓷\\青花三羊纹碗.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\陶瓷\\青釉褐斑羊头壶.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\陶瓷\\青釉羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\骨雕羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\青釉羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\石羊1.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\石羊2.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\陶卧羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\陶羊（东汉）.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\陶羊（汉）.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\陶幼龄羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\雕塑\\周芝岩款竹根雕羊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\青铜器\\三羊尊.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\青铜器\\铜羊灯.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "Introduction\\青铜器\\羊父丁方鼎.txt",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\玉卧羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\玉卧羊形砚滴\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\玉羊首提梁壶\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\玉羊首觽\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\白玉三羊执壶\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\白玉卧羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\白玉羊首耳瓶\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\青玉三羊双池水丞\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\青玉三羊开泰\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\青玉三羊蕉叶双孔笔插\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\青白玉三羊开泰笔架\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\玉石器\\黄玉三羊尊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\珐琅\\乾隆款掐丝珐琅牧羊人笔架\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\珐琅\\掐丝珐琅双羊尊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\陶瓷\\仿哥釉塑贴三羊瓶\\底部款识.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\陶瓷\\仿哥釉塑贴三羊瓶\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\陶瓷\\青花三羊纹碗\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\陶瓷\\青釉羊\\底部.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\陶瓷\\青釉羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\陶瓷\\青釉褐斑羊头壶\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\周芝岩款竹根雕羊\\底部款识.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\周芝岩款竹根雕羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\石羊\\全（石羊1）.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\石羊\\全（石羊2）.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\陶卧羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\陶幼龄羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\陶羊（东汉）\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\陶羊（汉）\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\雕塑\\骨雕羊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\三羊尊\\局部1.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\三羊尊\\局部2.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\三羊尊\\局部3.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\三羊尊\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\羊父丁方鼎\\铭文拓片.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\羊父丁方鼎\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "relics\\青铜器\\铜羊灯\\全.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\.gitignore",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\index.html",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\package-lock.json",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\package.json",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\README.md",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\tsconfig.json",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\public\\models\\fine-garden-v1.glb",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\public\\models\\hero-sheep-v1.glb",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\public\\references\\ceramic-reference.png",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\public\\relics\\enamel-0.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\public\\relics\\enamel-1.jpg",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\src\\base-study.css",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\BaseStudy.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\DetailedSheep.tsx",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\FineAssets.tsx",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\FineWater.tsx",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\Garden.tsx",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\src\\GardenLife.tsx",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\Lakeside.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\main.tsx",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\movement.ts",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\src\\ReferenceGarden.tsx",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\relicDetails.ts",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\src\\style.css",
+    "State": "更新"
+  },
+  {
+    "Path": "web\\src\\ceramic\\bridgeGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\ceramic.css",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicActors.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicBackdrop.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicBridge.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicLightProbe.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicPlants.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicRocks.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicStudy.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicTerrain.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicWater.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\CeramicWorld.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\config.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\navigation.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\plantGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\ceramic\\terrainGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\architecture.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\BlossomTree.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\config.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\Corridor.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\corridorLayout.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\footprint.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\GardenAccents.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\GardenSheep.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\gardenSheepLeg.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\Grass.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\GreenTree.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\greenTreeGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\ground.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\IslandBase.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\LakeRock.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\lakeRockGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\Landscape.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\layout.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\LayoutReservations.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\pathGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\pathOccupancy.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\Pavilion.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\pavilionGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\pavilionLayout.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\PeonyBed.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\peonyGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\plantGeometry.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\PlantInstances.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\sheepNavigation.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\Shrubs.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\StonePath.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\WalkingSheep.tsx",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\src\\landscape\\whiteSheepLeg.ts",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\ceramic.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\corridor-edge.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\garden-refresh.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\garden-sheep-leg.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\landscape.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\movement.test.mjs",
+    "State": "相同"
+  },
+  {
+    "Path": "web\\tests\\path.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\pavilion.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\sheep.test.mjs",
+    "State": "新增"
+  },
+  {
+    "Path": "web\\tests\\white-sheep-leg.test.mjs",
+    "State": "新增"
+  }
+]

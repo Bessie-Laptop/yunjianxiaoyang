@@ -1,0 +1,28 @@
+[
+  {
+    "id": "jade",
+    "name": "玉环牧场",
+    "season": "秋·红黄彩林",
+    "file": "01-古玉牧场-玉石器/reference-v4-autumn-forest.png",
+    "generatedFrom": "C:\\Users\\BESSIE\\.codex\\generated_images\\01a1a9a0-d704-7ea2-85da-799a4d61b505\\exec-d6e37cf0-ca37-4bef-ba18-64abb04539e7.png"
+  },
+  {
+    "id": "bronze",
+    "name": "吉金古墟",
+    "season": "冬·飘雪与局部积雪",
+    "file": "02-吉金古墟-青铜器/reference-v7-snow-corners.png",
+    "generatedFrom": "C:\\Users\\BESSIE\\.codex\\generated_images\\01a1a9a0-d704-7ea2-85da-799a4d61b505\\exec-98d00efe-7357-451d-9087-9d7149a353bb.png"
+  },
+  {
+    "id": "stone",
+    "name": "朴石郊原",
+    "file": "05-朴石郊原-雕塑/reference-v5-square-block.png",
+    "generatedFrom": "C:\\Users\\BESSIE\\.codex\\generated_images\\01a1a9a0-d704-7ea2-85da-799a4d61b505\\exec-bf9cfc18-d409-4606-9b23-1be5b2328d7b.png"
+  },
+  {
+    "id": "garden",
+    "name": "锦彩芳苑",
+    "file": "04-锦彩芳苑-珐琅/reference-v5-spring-background.png",
+    "generatedFrom": "C:\\Users\\BESSIE\\.codex\\generated_images\\01a1a9a0-d704-7ea2-85da-799a4d61b505\\exec-0d1631fb-91f6-4cd0-8a5e-38ece2090773.png"
+  }
+]

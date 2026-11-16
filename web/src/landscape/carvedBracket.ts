@@ -1,0 +1,3 @@
+import * as T from 'three';
+/** Curved timber knee: vertical heel, concave underside and broad beam seat. */
+export function carvedBracket(){const s=new T.Shape();s.moveTo(0,0);s.lineTo(.04,-.29);s.quadraticCurveTo(.14,-.3,.18,-.18);s.quadraticCurveTo(.22,-.08,.36,-.055);s.lineTo(.39,.025);s.lineTo(0,.025);s.closePath();const hole=new T.Path();hole.moveTo(.065,-.05);hole.lineTo(.08,-.205);hole.quadraticCurveTo(.115,-.217,.138,-.16);hole.quadraticCurveTo(.17,-.08,.255,-.055);hole.lineTo(.065,-.05);hole.closePath();s.holes.push(hole);const g=new T.ExtrudeGeometry(s,{depth:.065,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:10});g.translate(0,0,-.0325);return g;}

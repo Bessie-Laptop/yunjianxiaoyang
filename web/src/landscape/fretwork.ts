@@ -1,0 +1,4 @@
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+/** Open stepped fretwork. All members are solid timber; the cells have no backing. */
+export function fretwork(length:number,height=.3){const parts:T.BufferGeometry[]=[];const bar=(x:number,y:number,w:number,h:number)=>parts.push(new T.BoxGeometry(w,h,.045).translate(x,y,0));const t=.021;bar(0,height/2,length,t*1.5);bar(0,-height/2,length,t*1.5);const count=Math.max(4,Math.round(length/.28)),cell=length/count;for(let i=0;i<=count;i++)bar(-length/2+i*cell,0,t,height);for(let row=0;row<2;row++)for(let i=0;i<count;i++){const x=-length/2+i*cell,y=(row===0?1:-1)*height*.22,flip=i%2===0?1:-1;bar(x+cell*.25,y+flip*height*.085,cell*.5,t);bar(x+cell*.5,y,t,height*.17+t);bar(x+cell*.75,y-flip*height*.085,cell*.5,t);}const g=mergeGeometries(parts)!;parts.forEach(p=>p.dispose());return g;}

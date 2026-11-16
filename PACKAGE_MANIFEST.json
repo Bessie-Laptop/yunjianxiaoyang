@@ -1,0 +1,1183 @@
+{
+  "created": "2026-11-05",
+  "project": "云间寻小羊",
+  "entry": "HANDOFF_README.md",
+  "note": "清单不校验自身；不含依赖安装目录、构建产物和运行环境。",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 33,
+      "sha256": "b9d66b7136a9e5eb9f5d7a4ef98490eb2b7a57324b04abf41c3ef83b8287010e"
+    },
+    {
+      "path": "HANDOFF_README.md",
+      "bytes": 5958,
+      "sha256": "d33a7e72b8cec314486f7a28ae537f434f8e178a5d27450c2acf43f120ec823a"
+    },
+    {
+      "path": "Introduction/玉石器/玉卧羊.txt",
+      "bytes": 755,
+      "sha256": "e3e139d0074ecc617c224053484dac5c760d582477cff0084af8e0cd45ef461d"
+    },
+    {
+      "path": "Introduction/玉石器/玉卧羊形砚滴.txt",
+      "bytes": 993,
+      "sha256": "33a37ff946275fe8696e31ab50dcecf8e2c40deb76b8c9d9dbeeee88f817d6c5"
+    },
+    {
+      "path": "Introduction/玉石器/玉羊首提梁壶.txt",
+      "bytes": 877,
+      "sha256": "1f54d3ddbf42170e51cc6de504d545fba2649b47c15c111dccff0cff7f59a42e"
+    },
+    {
+      "path": "Introduction/玉石器/玉羊首觽.txt",
+      "bytes": 315,
+      "sha256": "3c8e434157a8178ba50ef6812c6411a9b20c7f1426fd08576a3f9bbba77f953f"
+    },
+    {
+      "path": "Introduction/玉石器/白玉三羊执壶.txt",
+      "bytes": 911,
+      "sha256": "602de50d2f5a5c5fca4285ddcb80d2d8f7a99814adb0bc453ef9d70cf509465b"
+    },
+    {
+      "path": "Introduction/玉石器/白玉卧羊.txt",
+      "bytes": 676,
+      "sha256": "cf7c9375edbb84374c1956a5516e4507905ba0fba8edf96b3f040a7637cb4e31"
+    },
+    {
+      "path": "Introduction/玉石器/白玉羊首耳瓶.txt",
+      "bytes": 828,
+      "sha256": "abcfbece3f9ae8df3ca708cd32eae704d4313946f60a947a54011dd024b56719"
+    },
+    {
+      "path": "Introduction/玉石器/青玉三羊双池水丞.txt",
+      "bytes": 513,
+      "sha256": "40ec218f66b5bcc90c4a6410ee314508697b63f9d088394ad960ff8e02611d93"
+    },
+    {
+      "path": "Introduction/玉石器/青玉三羊开泰.txt",
+      "bytes": 154,
+      "sha256": "2ac655724e41aa94e1d1edc505bfcf1d41c9d46ecc52007d38966c7a76cf51a1"
+    },
+    {
+      "path": "Introduction/玉石器/青玉三羊蕉叶双孔笔插.txt",
+      "bytes": 626,
+      "sha256": "345c870569f2b77a40d56b569f1f641900d4c8145f1dff424edb472e04ebc24b"
+    },
+    {
+      "path": "Introduction/玉石器/青白玉三羊开泰笔架.txt",
+      "bytes": 501,
+      "sha256": "d007719a0b4f1af6c903e4ff455f626c1355c8b19b8e59cf61038cfe032e9ad8"
+    },
+    {
+      "path": "Introduction/玉石器/黄玉三羊尊.txt",
+      "bytes": 558,
+      "sha256": "7456a80e45fe4857ea0e4dddc3bb19940a50638cec52b1314b590e9d02adef74"
+    },
+    {
+      "path": "Introduction/珐琅/乾隆款掐丝珐琅牧羊人笔架.txt",
+      "bytes": 784,
+      "sha256": "8ee15b1f3946b87c42b50dca051ada74010b4555130a96d6b0d3e3133730da77"
+    },
+    {
+      "path": "Introduction/珐琅/掐丝珐琅双羊尊.txt",
+      "bytes": 632,
+      "sha256": "09d6e3d8b5cf1cc85783208cd77c0b66df8fb93aa8a7353771b71e096311d84b"
+    },
+    {
+      "path": "Introduction/陶瓷/乾隆款仿汝釉三羊梅瓶.txt",
+      "bytes": 736,
+      "sha256": "e06f6e1f9aabc4bbb27811e847068299708a75172c42daef2f01c68cdc7d2caf"
+    },
+    {
+      "path": "Introduction/陶瓷/仿哥釉塑贴三羊瓶.txt",
+      "bytes": 1124,
+      "sha256": "06d197232d65827bdba7778b216267d096a0fcbd240f3da5ace0a665d10a08e0"
+    },
+    {
+      "path": "Introduction/陶瓷/青花三羊纹碗.txt",
+      "bytes": 1120,
+      "sha256": "e78757bb09c9db07e2b9b2e32a0a05248e2a05827f88396b2c94e20a3d7a8d7e"
+    },
+    {
+      "path": "Introduction/陶瓷/青釉羊.txt",
+      "bytes": 1080,
+      "sha256": "71b45ed7888a755d47fbe3ef50110cce83fa3773d4f0bc2d45f2165e11ed2c25"
+    },
+    {
+      "path": "Introduction/陶瓷/青釉褐斑羊头壶.txt",
+      "bytes": 1043,
+      "sha256": "eb56117c42fd94a5ea4a7214e1c095cbbac7fe4abfa4a1a887e195e29e8e624d"
+    },
+    {
+      "path": "Introduction/雕塑/周芝岩款竹根雕羊.txt",
+      "bytes": 713,
+      "sha256": "cd438b98d04080b2e53d9becb3553fa50432f5675143ae39154292b90cc1b852"
+    },
+    {
+      "path": "Introduction/雕塑/石羊1.txt",
+      "bytes": 1601,
+      "sha256": "369a8f28b0f7c64be4124d6d26732facf0ae484ab7f882c1e45a89cac77da72f"
+    },
+    {
+      "path": "Introduction/雕塑/石羊2.txt",
+      "bytes": 574,
+      "sha256": "0c07a6ee81133dff64a698df2b71142f2e29faf918b14832705381f134287e80"
+    },
+    {
+      "path": "Introduction/雕塑/陶卧羊.txt",
+      "bytes": 623,
+      "sha256": "e4d0faee6a7b6d8c82bc51d3f54f7b8e2d289eecde345a29cac4562bdbdfc4a1"
+    },
+    {
+      "path": "Introduction/雕塑/陶幼龄羊.txt",
+      "bytes": 727,
+      "sha256": "8dbf1a64dbe952126953541a0c02f69f7de13536627f121370e9fb7154ffbaf7"
+    },
+    {
+      "path": "Introduction/雕塑/陶羊（东汉）.txt",
+      "bytes": 616,
+      "sha256": "ac6770a042f400e9f9acd292c7339dd013c3a5d99659a3e6407c6c3b3a40bbb8"
+    },
+    {
+      "path": "Introduction/雕塑/陶羊（汉）.txt",
+      "bytes": 697,
+      "sha256": "73f4341fa732ec95605382756c6fa3e2926f3d30ac948bf5d25245fcd6f83d32"
+    },
+    {
+      "path": "Introduction/雕塑/青釉羊.txt",
+      "bytes": 1078,
+      "sha256": "8e069482ae39851f1b668fb3170ac3da9b3bb8de0ae3186f77b6f5c29dce8995"
+    },
+    {
+      "path": "Introduction/雕塑/骨雕羊.txt",
+      "bytes": 565,
+      "sha256": "da91722fd20623fec9f573f676db3831d96f3af7949084d9bef054c660f80fce"
+    },
+    {
+      "path": "Introduction/青铜器/三羊尊.txt",
+      "bytes": 1375,
+      "sha256": "8c52236c03baea327536f4c1b07c38f21c2692d205f50d69e57456bb1dd99190"
+    },
+    {
+      "path": "Introduction/青铜器/羊父丁方鼎.txt",
+      "bytes": 538,
+      "sha256": "d4673b945651e3bd7565d5943f2de5f868822e51e24989f65a0634511c6e99d9"
+    },
+    {
+      "path": "Introduction/青铜器/铜羊灯.txt",
+      "bytes": 594,
+      "sha256": "05e20a46cbf9486c99db09bb2aa76e523ae29601ef5e612d7a08b7021ebee289"
+    },
+    {
+      "path": "PROJECT_OUTLINE.md",
+      "bytes": 19141,
+      "sha256": "4bf47a617b4e204439d8e44d8049b42216105b8f13fa778944ce54bdbcef1e8c"
+    },
+    {
+      "path": "TECHNICAL_DIRECTION_V2.md",
+      "bytes": 4859,
+      "sha256": "c9503a2b7621a77995a2218aa32eda51b2f2cb74388523df8aa8c8571dfcd6b8"
+    },
+    {
+      "path": "design/ASSET_WORKFLOW.md",
+      "bytes": 2010,
+      "sha256": "24c09818f3ccf71ba75e287c49a28010298cf60f7313a91eda68b338367a0de6"
+    },
+    {
+      "path": "design/build_fine_assets.py",
+      "bytes": 15263,
+      "sha256": "81054864ebb3ba7d1e324a1169e896f6744f8d79a5311fee5d0e26df1ae05b39"
+    },
+    {
+      "path": "design/fine-assets-report.json",
+      "bytes": 365,
+      "sha256": "da8aecf2b643078c36655ec8229cc1638d306e220f70fc2c62ed34eaf230dd40"
+    },
+    {
+      "path": "design/fine-garden-v1.blend",
+      "bytes": 23337092,
+      "sha256": "65236c344b1503f467ec0322dc284a1e4aa646d34cbe4df163d7950df00bfa9a"
+    },
+    {
+      "path": "design/hero-sheep-v1.blend",
+      "bytes": 6165996,
+      "sha256": "e01432c818555a071dd11439d1ee12e2f31827a43f3e1e640f47bb6253bed1db"
+    },
+    {
+      "path": "design/pavilion-experiments/README.md",
+      "bytes": 2530,
+      "sha256": "ce7704b4ae220c69fe7e6a66c94297c70213be9d1fcafb549a5bebd802bd57e1"
+    },
+    {
+      "path": "design/pavilion-experiments/pavilion-reference-v2-rejected.png",
+      "bytes": 1406449,
+      "sha256": "367432e4dbd3fcad5e657089830d32fea7b7ff41b195b3bc659c26497af4e037"
+    },
+    {
+      "path": "design/reference-inputs/quality-01-micro-world.jpg",
+      "bytes": 682756,
+      "sha256": "b2311746c3d5c4fac757a14cd42667acfd42443286265cd0f0faced914c775b6"
+    },
+    {
+      "path": "design/reference-inputs/quality-02-autumn-tree.jpg",
+      "bytes": 715415,
+      "sha256": "64ce23de6fac750a01f5c1adb201d5a471b3e14ca9e6985db8c9e500b4cb3d8b"
+    },
+    {
+      "path": "design/reference-inputs/quality-03-stream.jpg",
+      "bytes": 764358,
+      "sha256": "01e76fe52ed6bdc60f28f370d9703ec863afcc30456647046696d2621b1d39de"
+    },
+    {
+      "path": "design/scenes/01-古玉牧场-玉石器/reference.png",
+      "bytes": 2257304,
+      "sha256": "3537d9bdea59f3afa48e4542cb928e48a21ad6287ef6934aa8fc6e9c7dba791b"
+    },
+    {
+      "path": "design/scenes/02-吉金古墟-青铜器/reference.png",
+      "bytes": 588051,
+      "sha256": "d3d0520fede2a28ab253c3d5df74e3e024536a0e07d0338f0b4570f04f2a42d5"
+    },
+    {
+      "path": "design/scenes/03-青釉溪坞-陶瓷/reference.png",
+      "bytes": 671034,
+      "sha256": "978a33ace50713f9d75e780b6a20cc5be004dcabca8ee949a37700981d5418a6"
+    },
+    {
+      "path": "design/scenes/04-锦彩芳苑-珐琅/reference.png",
+      "bytes": 709908,
+      "sha256": "930199907839032f10afaca3cefaad7aaad047af757d22de1188f76f0e2d26d3"
+    },
+    {
+      "path": "design/scenes/05-朴石郊原-雕塑/reference.png",
+      "bytes": 601732,
+      "sha256": "dafb6d3261d785117b824acc0789953a468362ce745f0a84bf9c6f8b99a8918c"
+    },
+    {
+      "path": "design/scenes/README.md",
+      "bytes": 691,
+      "sha256": "57ee1cc00a9e336ee88fe78e7e6d6797db3ae4351400b263e9a113e171839924"
+    },
+    {
+      "path": "design/scenes/_sources/four-scenes-original.png",
+      "bytes": 2307180,
+      "sha256": "c95bb154c49fe0b938f29fafebeed63dd6eba5a3a0dbe0d055a6b96f66f59cf4"
+    },
+    {
+      "path": "design/sheep-concepts-v1.png",
+      "bytes": 1988601,
+      "sha256": "ed1a3c8a75cb1cfa2031480d82d1987d7418011e22a86116a67b265a773d2b05"
+    },
+    {
+      "path": "design/verification/base-study-v1.jpg",
+      "bytes": 39287,
+      "sha256": "c1361f33b7ccab6e742f17eef2dfc9e48215e04975a833a2a2bbc8911ea56e66"
+    },
+    {
+      "path": "design/verification/ceramic-back.jpg",
+      "bytes": 73652,
+      "sha256": "4a6a806c4157ee5f1374a4c9c052655c5ba9b5e9fe87820133c3fa46d6a33708"
+    },
+    {
+      "path": "design/verification/ceramic-full.jpg",
+      "bytes": 81732,
+      "sha256": "cf662029fe7b67ee74c9654e4a79dc2957cbad2ce2ed85c7731216f887efe26b"
+    },
+    {
+      "path": "design/verification/ceramic-narrow.jpg",
+      "bytes": 42614,
+      "sha256": "e04b3c63d47954585ac180cfd14238a435f5bbecc8f14dec349b00bfd3ce6d8a"
+    },
+    {
+      "path": "design/verification/ceramic-porcelain-close.jpg",
+      "bytes": 108770,
+      "sha256": "13a176032009b0a1e5e447565623238421bb7f32d4b9f85db1e1d531722eca90"
+    },
+    {
+      "path": "design/verification/ceramic-top.jpg",
+      "bytes": 66218,
+      "sha256": "4ca4366d8c3722db9940594518d93b514b0c9ae075b658dc802cc5facd83d20a"
+    },
+    {
+      "path": "design/verification/corridor-v1-connection.jpg",
+      "bytes": 76760,
+      "sha256": "d6f9b226e79ddade55adfba07c005ed25a41eb932f403f3792e1112bcbf8ddaf"
+    },
+    {
+      "path": "design/verification/corridor-v1-edge.jpg",
+      "bytes": 89193,
+      "sha256": "caeed51ee518baddcc9db0b1322be3f30614a6d9b660d17c9e4c4b0d8c39bcba"
+    },
+    {
+      "path": "design/verification/corridor-v1-overview.jpg",
+      "bytes": 58037,
+      "sha256": "95481478dcec827ff8f48d52fb65cb46ebc4777824740401d718983559343def"
+    },
+    {
+      "path": "design/verification/enamel-detail-v2.png",
+      "bytes": 48955,
+      "sha256": "d6c597bccfaaaf6c1b6fe3b6f5abc78b4af078b97b3867d57c8f351b96a0f23a"
+    },
+    {
+      "path": "design/verification/enamel-prototype.png",
+      "bytes": 74321,
+      "sha256": "4c944ef3aaceb9208f9bc3b30e4800a1b3eafdb946f9efdfdfeb66f6ef221148"
+    },
+    {
+      "path": "design/verification/enamel-reference-v3.png",
+      "bytes": 52189,
+      "sha256": "00f302da54111629e36993884bdf54698b4ff4b4978f845cc7e8009cc2f324c6"
+    },
+    {
+      "path": "design/verification/enamel-texture-v4.png",
+      "bytes": 88238,
+      "sha256": "1c65c21f67a702706de47b8295b2a4f0ca70a9e8bd54d0c833e699e63c4cf85e"
+    },
+    {
+      "path": "design/verification/fine-v1-building.png",
+      "bytes": 150185,
+      "sha256": "1c94a48a6f6eed25d26f213b65a4f92368cd38a3b0ffd530bd30932bdee80ced"
+    },
+    {
+      "path": "design/verification/fine-v1-overview.png",
+      "bytes": 125477,
+      "sha256": "47b456ee241217ec99bd323549718402ad2fd24ca131d8d3b12df3c768108981"
+    },
+    {
+      "path": "design/verification/fine-v1-plants.png",
+      "bytes": 127942,
+      "sha256": "3187e486ab5058321a274c6a4331c129fb19200c49427934c0eec392e17a99e7"
+    },
+    {
+      "path": "design/verification/fine-v1-sheep.png",
+      "bytes": 145402,
+      "sha256": "824c474351b736b54a0d43db921ca52ffe9ccaef8012fb8f01fc624e1a4817cc"
+    },
+    {
+      "path": "design/verification/fine-v1-water.png",
+      "bytes": 161534,
+      "sha256": "bd3cc45ef50388ca702b159d6c69c22240abb514cadca944dd738b75286e773f"
+    },
+    {
+      "path": "design/verification/gpu-overview.png",
+      "bytes": 548408,
+      "sha256": "c221b8ea6cd3b5395d380f8fc34d20a07d270bec783c7070b83507ec01042eb9"
+    },
+    {
+      "path": "design/verification/lakeside-reusable-restored-grass.jpg",
+      "bytes": 86101,
+      "sha256": "ad75eb9f9428b14bb222038d99afbbb2829e3351c58786a293a51834fce67350"
+    },
+    {
+      "path": "design/verification/lakeside-v1-detail.jpg",
+      "bytes": 86097,
+      "sha256": "d2dc3f208693d86ce97f30325fa0177eeba90b2a64b17e67e0c066de94ce694f"
+    },
+    {
+      "path": "design/verification/lakeside-v1-overview.jpg",
+      "bytes": 46030,
+      "sha256": "e0e456874307207fc1f97ef43d0f7f426284c9c32bf57896aa4137cda3325426"
+    },
+    {
+      "path": "design/verification/original-sheep-restored.jpg",
+      "bytes": 115240,
+      "sha256": "9f3987860409dc8f624f647ed9811d40c26e8890d398213940eea24b44b761c1"
+    },
+    {
+      "path": "design/verification/pavilion-v3-detail.jpg",
+      "bytes": 62936,
+      "sha256": "5b35c63bfd2d17f16a4f14e069bb065bb67ab1f4d32ff72c4f191dc25d19a45f"
+    },
+    {
+      "path": "design/verification/pavilion-v3-layout.jpg",
+      "bytes": 54926,
+      "sha256": "70f9d507a34416fbd3df22d0bc6cc663db2008ae04f2520ece026bcb909d59e1"
+    },
+    {
+      "path": "design/verification/reference-layout-overview.jpg",
+      "bytes": 53580,
+      "sha256": "bcbe23700f4aac93d1e8b3c1e7e2629a9761a7e5f18018b77de83142f190b30f"
+    },
+    {
+      "path": "design/verification/reference-layout-reservations.jpg",
+      "bytes": 57983,
+      "sha256": "743923ae4e73d205011f0f4cbaeed9d24deb6966d2f9a04118625e09d9f38be0"
+    },
+    {
+      "path": "design/verification/round1-overview.png",
+      "bytes": 475691,
+      "sha256": "a293bc7684fe1212c7f924ccf29b1eb7253a7b83dab2aa584c1685f3f0a6a7cf"
+    },
+    {
+      "path": "design/verification/round2-building.png",
+      "bytes": 769049,
+      "sha256": "9046c1c0ea32b80bba0258e789d3864a02116e95952744589879be2ec4dfd46e"
+    },
+    {
+      "path": "design/verification/round2-full.png",
+      "bytes": 541667,
+      "sha256": "85792028f7938045d194637c92fa66b5067dd772a655c757dd794ad652494bea"
+    },
+    {
+      "path": "design/verification/round2-overview.png",
+      "bytes": 453311,
+      "sha256": "12a9bb4a0b6685edbe04fd1418a77b6332a5caff2718f36d09f1f531ae410497"
+    },
+    {
+      "path": "design/verification/round2-sheep.png",
+      "bytes": 836779,
+      "sha256": "add437a0ffa79b5913eaed996616decb340ec5d3464dac82e92928b523dd4a1e"
+    },
+    {
+      "path": "design/verification/round2-tree.png",
+      "bytes": 652143,
+      "sha256": "30893db217af02155418f9247ba10ba8915ab9c33fdd383b4ee89d59e5231d18"
+    },
+    {
+      "path": "design/verification/round2-water.png",
+      "bytes": 798887,
+      "sha256": "e12db22d4b89edc716dbe0d0f7eb5307185034afba03638d608fe0e4d3f034ba"
+    },
+    {
+      "path": "design/verification/round3-overview.png",
+      "bytes": 59153,
+      "sha256": "0a157ce19bf67cf6eed8ff2ee5d2131f23b943de3251071129acfc380cf276e5"
+    },
+    {
+      "path": "design/verification/round4-building.png",
+      "bytes": 778134,
+      "sha256": "685d34a0855e91b9f342b1e960101a0f087aade7fe2418e3433e594d194f0175"
+    },
+    {
+      "path": "design/verification/round4-overview.png",
+      "bytes": 621120,
+      "sha256": "fad208bc293b6d57605508df22d7406bcc47e9f1342543a70496c1eeebf8dc90"
+    },
+    {
+      "path": "design/verification/round4-sheep.png",
+      "bytes": 974656,
+      "sha256": "164804e44466487d26ddff23a2705a5ad48a7a339821cf5a2eef4c46bc3d0064"
+    },
+    {
+      "path": "design/verification/round4-tree.png",
+      "bytes": 656032,
+      "sha256": "66c498bfb1ebfd7c39c32bfac9f05a475b893165813f22bc7b8fba39d3aa598d"
+    },
+    {
+      "path": "design/verification/round4-water.png",
+      "bytes": 821413,
+      "sha256": "3f33820e1eff5b0aa5e282991bbeb7810302652fae6581271a0de611270474d9"
+    },
+    {
+      "path": "design/verification/sheep-optimization-reverted.jpg",
+      "bytes": 116320,
+      "sha256": "36c29a381553208a674c181208098ed3820015fa49047954aa6d8115a3af177d"
+    },
+    {
+      "path": "design/verification/stone-path-v1-detail.jpg",
+      "bytes": 79593,
+      "sha256": "0595b62056fcad2bd1acdcd3a7a1ef181acfb298af46e6b8c312e1067684df45"
+    },
+    {
+      "path": "design/verification/stone-path-v1-overview.jpg",
+      "bytes": 48456,
+      "sha256": "7f8dd1721821a172d6bfc2a6a074d11b68bb3c262f992edab229cf15fc7213d5"
+    },
+    {
+      "path": "design/verification/white-sheep-legs-fixed.jpg",
+      "bytes": 117721,
+      "sha256": "c36447f8e944cd04938b92d9077892617935070450a8bf3cee8ecfdf068ae1eb"
+    },
+    {
+      "path": "docs/2026-11-05-今晚工作总结与后续场景接续.md",
+      "bytes": 13391,
+      "sha256": "d6727f33c9a5f5c21c4bd8862d29f76312522d8fabef57a01823fb0787887491"
+    },
+    {
+      "path": "docs/2026-11-05-庭院造型与点景修订.md",
+      "bytes": 3782,
+      "sha256": "c91494c9d7b37d29dea0471bc3a723d53a52d426d1c402f3eb39f6c672158018"
+    },
+    {
+      "path": "docs/2026-11-05-自动场景制作复盘与提示词.md",
+      "bytes": 9591,
+      "sha256": "0d39a0435c94d68eabe23a67bb31ef4c22ecc1649e5538d10d0f17eb04d83c73"
+    },
+    {
+      "path": "docs/2026-11-05-青釉溪坞制作与自审.md",
+      "bytes": 5218,
+      "sha256": "2c18df06b57b8db644b2c945d9420a28346486b7798d51aa1b8cf7e98eb28bae"
+    },
+    {
+      "path": "docs/landscape-components.md",
+      "bytes": 5982,
+      "sha256": "6fe22eb56786f737daf8c8d7fc4fb52bc8c0c9d1ee323ed9f9e5f538e1dfece2"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-base-study.md",
+      "bytes": 1315,
+      "sha256": "6587468936939d578334a4595c4a80decb058dad8c9d3cf15d46677de0d172f4"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-ceramic-creek.md",
+      "bytes": 6128,
+      "sha256": "27c3914e4256651c7f5ebb70720d4dca685c6ef5550067495b7f82419eea60cc"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-corridor-edge.md",
+      "bytes": 870,
+      "sha256": "9abb4a060c13dd29b06498b87c07490988159bc304ab89d822b8762f76f78435"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-flowering-plants.md",
+      "bytes": 926,
+      "sha256": "d236ec8dc0c0d38dd4f1d6f0bc6fb9898ee55d7032daeb277c38a162e0107b86"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-garden-art-refresh.md",
+      "bytes": 2161,
+      "sha256": "90a677e6be9865034f67291bda0790eb0a8a9806d28492ada4eefd16d8cb9e76"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-green-tree-lake-rock.md",
+      "bytes": 860,
+      "sha256": "f962bdde9bd00ba4f76e763f94db754a118230ff40ed58de6967ca16b1b6531b"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-lakeside-study.md",
+      "bytes": 1051,
+      "sha256": "058ffe36dc26ccb0596ab472d595e992c24a2c02b6a7c15ae168f6cf974aecf0"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-pavilion.md",
+      "bytes": 1076,
+      "sha256": "650a1f1d64b29209244bc2ec865e57a26c63d71f4249a3ac5b2cdc9858913fa7"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-reference-layout.md",
+      "bytes": 808,
+      "sha256": "b671ff22284ae5f9059ea0b84340b3e481dea544b15b1c33b356fb56d76a4277"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-reusable-landscape.md",
+      "bytes": 1007,
+      "sha256": "ac99948d343f19f1e2e371997640e96af9607eb6bb87e20c7826e8a19840e0bc"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-shrubs-walking-sheep.md",
+      "bytes": 835,
+      "sha256": "ac7aced69f5ade71e5426bf77e9b6b83a95216983349faa45b2fa154cfa0d4dc"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-05-stone-path.md",
+      "bytes": 927,
+      "sha256": "8d9a846b9faa2bb203994f3e0db810cb92d4347a9f926c103206db7f749bd0ec"
+    },
+    {
+      "path": "docs/给AI的场景制作提示词.txt",
+      "bytes": 4350,
+      "sha256": "2b9bd8ed91109fb3483c99d402f3d9b9f9e287fd6d53ab33959be2f55f192184"
+    },
+    {
+      "path": "relics/玉石器/玉卧羊/全.jpg",
+      "bytes": 1135270,
+      "sha256": "dc0177fa46021a886850c9659121c7f0659cfbdac03a963e063726d742a5afa5"
+    },
+    {
+      "path": "relics/玉石器/玉卧羊形砚滴/全.jpg",
+      "bytes": 1674042,
+      "sha256": "940034141c2e0f754bf7f6b85ddc5065541df26c4c045906d3d88c7a23d45f85"
+    },
+    {
+      "path": "relics/玉石器/玉羊首提梁壶/全.jpg",
+      "bytes": 2811013,
+      "sha256": "b0795461bfcd552302c2c3f22f4ca5b487b7f439db657fb010148578fdcc126a"
+    },
+    {
+      "path": "relics/玉石器/玉羊首觽/全.jpg",
+      "bytes": 1736822,
+      "sha256": "07ee2ba7b352bc329bca1bbe4f225e65d9aa2b4c3d83ff86570d4c48dc99b06f"
+    },
+    {
+      "path": "relics/玉石器/白玉三羊执壶/全.jpg",
+      "bytes": 958619,
+      "sha256": "c2e4e81342d26a268ab232c0cb031d9a5d5923cfb4fa7332531a2bba5965cfed"
+    },
+    {
+      "path": "relics/玉石器/白玉卧羊/全.jpg",
+      "bytes": 1605603,
+      "sha256": "e65cb122f0a37c4f2128c9846a79068e1dcb8d92164a77075d79a22c9b44d570"
+    },
+    {
+      "path": "relics/玉石器/白玉羊首耳瓶/全.jpg",
+      "bytes": 1387721,
+      "sha256": "1fe684f2662b9c5d19f7db571048ad3da7fa5770a5df1e6280d5aa3a524e99dd"
+    },
+    {
+      "path": "relics/玉石器/青玉三羊双池水丞/全.jpg",
+      "bytes": 1425897,
+      "sha256": "02759f1d848dd0ee02d8645af4d49b6ab86b946132d3036d3e3ac26769d09ae7"
+    },
+    {
+      "path": "relics/玉石器/青玉三羊开泰/全.jpg",
+      "bytes": 1014088,
+      "sha256": "e717b3e694961713e419842d3c98250c107c54925fbeb285a9b39dbd67c35176"
+    },
+    {
+      "path": "relics/玉石器/青玉三羊蕉叶双孔笔插/全.jpg",
+      "bytes": 2702697,
+      "sha256": "9c5bd718a6f8074152f563d96c048e488529f226ff6a832f65c45d90e43d8774"
+    },
+    {
+      "path": "relics/玉石器/青白玉三羊开泰笔架/全.jpg",
+      "bytes": 2273927,
+      "sha256": "23afcfa5da2a335cd5d4ea2083574c8ab6f302c0c283cb4f6be5494fd115ea22"
+    },
+    {
+      "path": "relics/玉石器/黄玉三羊尊/全.jpg",
+      "bytes": 1560902,
+      "sha256": "80bc4f9701651317c17b62f215a39f2bb4e619a42e98d4bcadd0e9889e9b6750"
+    },
+    {
+      "path": "relics/珐琅/乾隆款掐丝珐琅牧羊人笔架/全.jpg",
+      "bytes": 1184807,
+      "sha256": "d513103d2f866ce1bdcb1b083cc536bb04380d402dead226647609f6e09cbead"
+    },
+    {
+      "path": "relics/珐琅/掐丝珐琅双羊尊/全.jpg",
+      "bytes": 1261047,
+      "sha256": "db6987d82a5f9a2bd9fe735ab02aafc0250508872ad4408280efbccbe2a6f5e0"
+    },
+    {
+      "path": "relics/陶瓷/仿哥釉塑贴三羊瓶/全.jpg",
+      "bytes": 204997,
+      "sha256": "d9ddd05c29a96b9965aa4774927c20503bd1b9882119fb6c908c416ee27e735a"
+    },
+    {
+      "path": "relics/陶瓷/仿哥釉塑贴三羊瓶/底部款识.jpg",
+      "bytes": 434715,
+      "sha256": "dd2097516a4f3ab8cc6204d57451417851a592f9a687980c060b0b8477af4487"
+    },
+    {
+      "path": "relics/陶瓷/青花三羊纹碗/全.jpg",
+      "bytes": 2226476,
+      "sha256": "8f741591b6369dcf9d450941c1b2dc6057ebf6d24c5c20d2491b4615b7e40d10"
+    },
+    {
+      "path": "relics/陶瓷/青釉羊/全.jpg",
+      "bytes": 1600760,
+      "sha256": "8127804ae4c7966a67f70f7fb0b8a9c795b9f095836f20766b4d4e2aa9e832ba"
+    },
+    {
+      "path": "relics/陶瓷/青釉羊/底部.jpg",
+      "bytes": 860161,
+      "sha256": "7a7d38f0bc1c7529a587d3e6c235bb666be53f4ffbe7f9cbeb27efe91f521450"
+    },
+    {
+      "path": "relics/陶瓷/青釉褐斑羊头壶/全.jpg",
+      "bytes": 2775290,
+      "sha256": "930771bed8ce59ea4d37d3f1425d4f0d6a44724750c85e8df9c9685147bb2f63"
+    },
+    {
+      "path": "relics/雕塑/周芝岩款竹根雕羊/全.jpg",
+      "bytes": 876571,
+      "sha256": "15e4cf35ede933515017bd6ee996f591739c8543b20a24895d933203d60479f0"
+    },
+    {
+      "path": "relics/雕塑/周芝岩款竹根雕羊/底部款识.jpg",
+      "bytes": 1129261,
+      "sha256": "49aa8a9e947600ce3a7e30802d9290625828ac5b499c469c8fd679b28fc2ba80"
+    },
+    {
+      "path": "relics/雕塑/石羊/全（石羊1）.jpg",
+      "bytes": 2574777,
+      "sha256": "8a18dd9eac47728cbacc90597b75554fe182eb76481d8f1033a9e87dbe10f17e"
+    },
+    {
+      "path": "relics/雕塑/石羊/全（石羊2）.jpg",
+      "bytes": 1571569,
+      "sha256": "3a935fc7e16476f586bdfe3d8fcfb77e909ff940667e01dc59938977c55f3604"
+    },
+    {
+      "path": "relics/雕塑/陶卧羊/全.jpg",
+      "bytes": 686403,
+      "sha256": "8047151468893664ae7ec549b55835ca586b70faff77fd8034b2f7b90dda12d9"
+    },
+    {
+      "path": "relics/雕塑/陶幼龄羊/全.jpg",
+      "bytes": 1171764,
+      "sha256": "3b4d34e26329fd680dbf2f23977749e42491b55018daa3938ab6eb441be10206"
+    },
+    {
+      "path": "relics/雕塑/陶羊（东汉）/全.jpg",
+      "bytes": 1021307,
+      "sha256": "031bdff704fc1a74fea16d05cb53b4ca855ba1bcc623dba9230fa4f0d3f53928"
+    },
+    {
+      "path": "relics/雕塑/陶羊（汉）/全.jpg",
+      "bytes": 980272,
+      "sha256": "6fd152e6d93bab6b924e6e2c0ef0e6d7e3cf12bfda2c1010c9c226276b964fc3"
+    },
+    {
+      "path": "relics/雕塑/骨雕羊/全.jpg",
+      "bytes": 1612538,
+      "sha256": "a278de5f1cb9c41d24f780fbea878df1ea0f62626282842d1946263f7d5c072f"
+    },
+    {
+      "path": "relics/青铜器/三羊尊/全.jpg",
+      "bytes": 1855951,
+      "sha256": "dc14b8eabacb44cdd557b6d5ee978a7065213cdafe44b5fd4b9c6841b65bbc08"
+    },
+    {
+      "path": "relics/青铜器/三羊尊/局部1.jpg",
+      "bytes": 1411265,
+      "sha256": "8c96a9a7be402221db4046be0885dd966909e9d14f862ebb729602f2c5325517"
+    },
+    {
+      "path": "relics/青铜器/三羊尊/局部2.jpg",
+      "bytes": 1792168,
+      "sha256": "d480bbfa004a6f06437b8e695d72f093107f96d8703105a8df8d3baeed5f626c"
+    },
+    {
+      "path": "relics/青铜器/三羊尊/局部3.jpg",
+      "bytes": 2761213,
+      "sha256": "7dd3e47b3c1b21a950a94504dfe2533f87c7e4210208e9b4de798572afb17df3"
+    },
+    {
+      "path": "relics/青铜器/羊父丁方鼎/全.jpg",
+      "bytes": 1818818,
+      "sha256": "f875038ca36e33e72b7121ed604945519fed759a68905cc4acbfde4be9a7df36"
+    },
+    {
+      "path": "relics/青铜器/羊父丁方鼎/铭文拓片.jpg",
+      "bytes": 2673411,
+      "sha256": "648316fbefe9c307827795831dc7dd4bfacdff575e2a62aad9788ed207a82cde"
+    },
+    {
+      "path": "relics/青铜器/铜羊灯/全.jpg",
+      "bytes": 2044927,
+      "sha256": "47c019118fe1077af00621595467da2570acda8de9282eeb78fe99eece2d42d1"
+    },
+    {
+      "path": "web/.gitignore",
+      "bytes": 34,
+      "sha256": "61022f949eb49fe0ee5b774835be844845b3d71d9001f676d9ac82bd433e49a7"
+    },
+    {
+      "path": "web/README.md",
+      "bytes": 1957,
+      "sha256": "ceb8b7dcf20daa7c1c0e77a565a0392bd85f094167498e503c01faa856e9861e"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 277,
+      "sha256": "f74aea2315267f92ee4fd4317d21338a63d9751c03e32bca18a4abc75f0b1f9a"
+    },
+    {
+      "path": "web/package-lock.json",
+      "bytes": 65763,
+      "sha256": "e7ca6ba6a3fa8dd22ac8a56ac1711cb6d5c8f1e1bdc2f8a5afa3734ab86108b2"
+    },
+    {
+      "path": "web/package.json",
+      "bytes": 487,
+      "sha256": "8b8687a45388098ae8834dd37600e7648d3a6207e55f55c7e3a9ee37036b44e5"
+    },
+    {
+      "path": "web/public/models/fine-garden-v1.glb",
+      "bytes": 14554180,
+      "sha256": "cee5906d7a7e42938e92c0a03bb3aa0fe6753b3168ce1658114cd5826edd1046"
+    },
+    {
+      "path": "web/public/models/hero-sheep-v1.glb",
+      "bytes": 1630212,
+      "sha256": "c18dd3adc28988b1b8e1d66519d563bf9f7055ce51a7982c9db42eb75a24490c"
+    },
+    {
+      "path": "web/public/references/ceramic-reference.png",
+      "bytes": 671034,
+      "sha256": "978a33ace50713f9d75e780b6a20cc5be004dcabca8ee949a37700981d5418a6"
+    },
+    {
+      "path": "web/public/relics/enamel-0.jpg",
+      "bytes": 1261047,
+      "sha256": "db6987d82a5f9a2bd9fe735ab02aafc0250508872ad4408280efbccbe2a6f5e0"
+    },
+    {
+      "path": "web/public/relics/enamel-1.jpg",
+      "bytes": 1184807,
+      "sha256": "d513103d2f866ce1bdcb1b083cc536bb04380d402dead226647609f6e09cbead"
+    },
+    {
+      "path": "web/src/BaseStudy.tsx",
+      "bytes": 9476,
+      "sha256": "7b4b97e5c3181e093474ee46ad07f874e12a677f807f6a31d0a30adaed665190"
+    },
+    {
+      "path": "web/src/DetailedSheep.tsx",
+      "bytes": 5721,
+      "sha256": "95fe8fb4911fb987612828c7bc2f6aea90d55ed100ad242af106ddf8596caa3e"
+    },
+    {
+      "path": "web/src/FineAssets.tsx",
+      "bytes": 7799,
+      "sha256": "df85e1eb1e55897ed42d87686e6b7c37a837f28b369116fa4b8c1861523920ee"
+    },
+    {
+      "path": "web/src/FineWater.tsx",
+      "bytes": 1686,
+      "sha256": "f2533c426b8c05e84721c0de7b1363aad8b323189bf4ae44b105613e99ca2400"
+    },
+    {
+      "path": "web/src/Garden.tsx",
+      "bytes": 3641,
+      "sha256": "662343c2300197ec5ad547685296ad4f17813359f858273e4fe1fe63b4913d81"
+    },
+    {
+      "path": "web/src/GardenLife.tsx",
+      "bytes": 13399,
+      "sha256": "7761f9ce450f0a06fc0fb1a9b2c6ebaa039ba0822b947cf774e0affca912b68f"
+    },
+    {
+      "path": "web/src/Lakeside.tsx",
+      "bytes": 11222,
+      "sha256": "e19ea95b54c651582c1ffde308f2936186ba157b07f869c8816800b328146b4c"
+    },
+    {
+      "path": "web/src/ReferenceGarden.tsx",
+      "bytes": 8892,
+      "sha256": "dcb62574dc69e0510c8be11f4ca437339456d455b54c6e784482f61f5ee0b24b"
+    },
+    {
+      "path": "web/src/base-study.css",
+      "bytes": 5582,
+      "sha256": "195099332759b0103b4b04fae7c3e6aba51d7b64ae38efeef300379df050e375"
+    },
+    {
+      "path": "web/src/ceramic/CeramicActors.tsx",
+      "bytes": 695,
+      "sha256": "99894dd76d6fd35f59d8beda761e804ccf2b9da0950fb5caceb34a5844868961"
+    },
+    {
+      "path": "web/src/ceramic/CeramicBackdrop.tsx",
+      "bytes": 5247,
+      "sha256": "347e70e43a03fbf356e9e4ef2ff1f85e986f915a390daafafd8f70128602b370"
+    },
+    {
+      "path": "web/src/ceramic/CeramicBridge.tsx",
+      "bytes": 1803,
+      "sha256": "f045282ec5415598a44f163b07bfd8d4efa8b90e2dc4eccfd67d80bd0ac6d2c2"
+    },
+    {
+      "path": "web/src/ceramic/CeramicLightProbe.tsx",
+      "bytes": 740,
+      "sha256": "062776795e913281dccbb38362885971a95285c3c8fea844c6bf598a6e1c2698"
+    },
+    {
+      "path": "web/src/ceramic/CeramicPlants.tsx",
+      "bytes": 9286,
+      "sha256": "8bbc0916efb925febdd4dfa9f87597707fabe48908031047298ac5fee3776302"
+    },
+    {
+      "path": "web/src/ceramic/CeramicRocks.tsx",
+      "bytes": 4361,
+      "sha256": "5d3469ec9ba522264720280abb00a86f6b93885d582b3c17c841aae9a535f01c"
+    },
+    {
+      "path": "web/src/ceramic/CeramicStudy.tsx",
+      "bytes": 6888,
+      "sha256": "3e102beea86c8ddae733a5d2d4dcb2d4319fb3abd8ee061cba42e9ec11beba20"
+    },
+    {
+      "path": "web/src/ceramic/CeramicTerrain.tsx",
+      "bytes": 1755,
+      "sha256": "0b8d16f6d58a20972ca5b4990690c378706d40edf4ab92998af5ac33ec67fc15"
+    },
+    {
+      "path": "web/src/ceramic/CeramicWater.tsx",
+      "bytes": 4285,
+      "sha256": "5ba0fb7a6c4cb5dd6fc83cf05ff3568c5d23b208e651bc59196459c683177911"
+    },
+    {
+      "path": "web/src/ceramic/CeramicWorld.tsx",
+      "bytes": 1024,
+      "sha256": "18d85883881a44f1f4561ee1c8c4e11bb3577f249861d8beba20b559f9f8c1c4"
+    },
+    {
+      "path": "web/src/ceramic/bridgeGeometry.ts",
+      "bytes": 1738,
+      "sha256": "d5012abbea5237fe92ec226fd61a3f7f6e0af167979814f89751b4f3b770b0dc"
+    },
+    {
+      "path": "web/src/ceramic/ceramic.css",
+      "bytes": 5085,
+      "sha256": "e4ec28b64db5940304953fdc910637c9219b277ae8846f014016b6b910fb4098"
+    },
+    {
+      "path": "web/src/ceramic/config.ts",
+      "bytes": 3823,
+      "sha256": "6768871a6a51a93d7d25922e4fcfa9f9652ac48855b190b8a6b7d590dab5b7ea"
+    },
+    {
+      "path": "web/src/ceramic/navigation.ts",
+      "bytes": 3476,
+      "sha256": "62018b9f0591ce1aa87322cc3bdf74f0fe6679e03733981dcc85f79baaf0a6c1"
+    },
+    {
+      "path": "web/src/ceramic/plantGeometry.ts",
+      "bytes": 1321,
+      "sha256": "f0ac9b945ca87d873adec70439a3d801917d7a7b851c372e0b859aa3acd9202b"
+    },
+    {
+      "path": "web/src/ceramic/terrainGeometry.ts",
+      "bytes": 6830,
+      "sha256": "5888b3b3be193518d2ab7875db3511a13d818526a7b409c95dd85494ebca5e8c"
+    },
+    {
+      "path": "web/src/landscape/BlossomTree.tsx",
+      "bytes": 4019,
+      "sha256": "000ff8bd350076dbe1d6023d0a4cf9b166b2225619e229bfa89fc5ecebd60e6b"
+    },
+    {
+      "path": "web/src/landscape/Corridor.tsx",
+      "bytes": 6545,
+      "sha256": "18b45de96a0c4792b0725891b69f8b5d4dda35b2f2d7f2a3cae08a80011dade7"
+    },
+    {
+      "path": "web/src/landscape/GardenAccents.tsx",
+      "bytes": 5316,
+      "sha256": "ac63724f6d6f340b326630603ff2f2171578e354bbd13169d595ed914ccbeb56"
+    },
+    {
+      "path": "web/src/landscape/GardenSheep.tsx",
+      "bytes": 4976,
+      "sha256": "17a0ec559e0d57213193b6cbe0263aefb5db23cb34f82143d4a15852c239e3a2"
+    },
+    {
+      "path": "web/src/landscape/Grass.tsx",
+      "bytes": 1632,
+      "sha256": "0caa79353db2a8afd65eed74ec5440135e7e0e94274b94fffc0d5560399d0563"
+    },
+    {
+      "path": "web/src/landscape/GreenTree.tsx",
+      "bytes": 1231,
+      "sha256": "71d5caa6b4bb67bbf620dce90611fd2974a48c30279c337d7d4be1374c46426b"
+    },
+    {
+      "path": "web/src/landscape/IslandBase.tsx",
+      "bytes": 8881,
+      "sha256": "328ad56b0773fedb02654779d00386487a4f26d71f5be10dde62bc4fc489f26b"
+    },
+    {
+      "path": "web/src/landscape/LakeRock.tsx",
+      "bytes": 2788,
+      "sha256": "879b1060caa402a89bb0c0d974d992c01ae08f922196baba7b7e0bb61adbe35b"
+    },
+    {
+      "path": "web/src/landscape/Landscape.tsx",
+      "bytes": 3096,
+      "sha256": "65593dac5ef35aa925926ea50cc844ecca70901b257ab3b5b4b90e7545fe7e45"
+    },
+    {
+      "path": "web/src/landscape/LayoutReservations.tsx",
+      "bytes": 810,
+      "sha256": "764ac3c2c7d60e132e0a01692494234485423296380ec1c91e666c661920294c"
+    },
+    {
+      "path": "web/src/landscape/Pavilion.tsx",
+      "bytes": 6867,
+      "sha256": "83fa7362053468ccdb0fa7c9752d36bcc93916fcee58954e9ec93803f49e1d06"
+    },
+    {
+      "path": "web/src/landscape/PeonyBed.tsx",
+      "bytes": 2104,
+      "sha256": "d6c77c637a87b7c04c1ecc213ed625d06309edbe4ae64c91237fa9b2e6776054"
+    },
+    {
+      "path": "web/src/landscape/PlantInstances.tsx",
+      "bytes": 1224,
+      "sha256": "2f6ebd560a9b4342579e9f0af0827844eb1d170c284673f44dd36101514c240e"
+    },
+    {
+      "path": "web/src/landscape/Shrubs.tsx",
+      "bytes": 2467,
+      "sha256": "bf233cc755149efc907e2e700bc20347c42b8add46d863188125ce82c70209da"
+    },
+    {
+      "path": "web/src/landscape/StonePath.tsx",
+      "bytes": 2590,
+      "sha256": "8433fcd35b49b6bc7658735118036e83b81a69140f9eccce047f3ef5efaa5958"
+    },
+    {
+      "path": "web/src/landscape/WalkingSheep.tsx",
+      "bytes": 3776,
+      "sha256": "4d4ec8c582951dc47c2c73f2d166c2fc7d60eef31dd9fdfc7fa350fcad124210"
+    },
+    {
+      "path": "web/src/landscape/architecture.ts",
+      "bytes": 2603,
+      "sha256": "09535fbb66071fd7aa30e95a01c9317dc6c71f631c87cccacfa80f72e73273a6"
+    },
+    {
+      "path": "web/src/landscape/config.ts",
+      "bytes": 9776,
+      "sha256": "28975953e99a5e96fd85829f8bb1b5524b5024157676c41684e18a1a98c35df2"
+    },
+    {
+      "path": "web/src/landscape/corridorLayout.ts",
+      "bytes": 1521,
+      "sha256": "673dd6b26d5da9a1da2588e844730c6a55837ab1a5defae8b4760b896bf8a18a"
+    },
+    {
+      "path": "web/src/landscape/footprint.ts",
+      "bytes": 2488,
+      "sha256": "85baf0b824f12c56845a839b5257baf31fa35970db52c48bd2c279c9466c48dd"
+    },
+    {
+      "path": "web/src/landscape/gardenSheepLeg.ts",
+      "bytes": 1376,
+      "sha256": "44e8e5c0e32061153e4c089acab9e1cd4b1edfdb25606c3fd1e8d3b07f5994a4"
+    },
+    {
+      "path": "web/src/landscape/greenTreeGeometry.ts",
+      "bytes": 4421,
+      "sha256": "c1ebd9e45d3d5020bbaa6302c6861dfe8ba74d1ba0e46e64e18984ebe03f2d5b"
+    },
+    {
+      "path": "web/src/landscape/ground.ts",
+      "bytes": 905,
+      "sha256": "c153e0197f85440b1c0d81d84f9edf3a60f544ca03fab9c96b0931bf7d3abcba"
+    },
+    {
+      "path": "web/src/landscape/lakeRockGeometry.ts",
+      "bytes": 3735,
+      "sha256": "e765a4915315ba2a07615b9ed69f8a14cf3de885f4fcaea946644dbdc1899d92"
+    },
+    {
+      "path": "web/src/landscape/layout.ts",
+      "bytes": 3018,
+      "sha256": "70f5491051bd165f7ccf07c64083e5d543585f833b8c7daf4c390e832df8edde"
+    },
+    {
+      "path": "web/src/landscape/pathGeometry.ts",
+      "bytes": 5737,
+      "sha256": "321915b3838c67b7902cae4d1f796843f9e57c757d31e446ffc77c2f5e7f19a9"
+    },
+    {
+      "path": "web/src/landscape/pathOccupancy.ts",
+      "bytes": 687,
+      "sha256": "9f95b38fbca56b69e98352963768206efca3f2fe56823266252365f9c78fe266"
+    },
+    {
+      "path": "web/src/landscape/pavilionGeometry.ts",
+      "bytes": 1874,
+      "sha256": "8321a1895d546ad30e0aa1904bace5ae6cdcb6a1b9b8c03372ae82d644c12bbb"
+    },
+    {
+      "path": "web/src/landscape/pavilionLayout.ts",
+      "bytes": 565,
+      "sha256": "962156d137a1513154473669befd21b441a0520f2f491fc295e1ad7bd466143b"
+    },
+    {
+      "path": "web/src/landscape/peonyGeometry.ts",
+      "bytes": 4758,
+      "sha256": "dd51e9ff2f84e5c9b9db00cc08c044818820e0ade84e47c75e19f652a7478f06"
+    },
+    {
+      "path": "web/src/landscape/plantGeometry.ts",
+      "bytes": 5667,
+      "sha256": "37ed9a9f24ee8f3206ec4065d0d110a71b7f798d609446b78ac4d32661dcc86f"
+    },
+    {
+      "path": "web/src/landscape/sheepNavigation.ts",
+      "bytes": 3716,
+      "sha256": "a1710dc945fa44dff97a7b8ee1b21adad065bf46f887639865e57189ed2c82d1"
+    },
+    {
+      "path": "web/src/landscape/whiteSheepLeg.ts",
+      "bytes": 979,
+      "sha256": "3b294ce328b1b6cd65d1897b3463b77dd0cac18af6484a8529ac5af6fe90531c"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "bytes": 22171,
+      "sha256": "fa7093a71d3643aa5e27a8719aafa24290d9eb03c9e0e9d73629fd1b05bf0534"
+    },
+    {
+      "path": "web/src/movement.ts",
+      "bytes": 2237,
+      "sha256": "d44f85538d07b63f38e2bdcce2093fa7abcb2995a44f072458b609cd228a05ba"
+    },
+    {
+      "path": "web/src/relicDetails.ts",
+      "bytes": 1676,
+      "sha256": "b03d96ef0e5f51a45aac14756dfa639b5dff6d1e4a680ed140a936c2709e15e3"
+    },
+    {
+      "path": "web/src/style.css",
+      "bytes": 5576,
+      "sha256": "de25df37bdab9168403ee57c70d775782cd80653593f14240c1da37534a2fc99"
+    },
+    {
+      "path": "web/tests/ceramic.test.mjs",
+      "bytes": 6852,
+      "sha256": "6fcfc82acd7c18eaf225966385fadfa28a5bc6b160a90532e9a0e49054e42bc5"
+    },
+    {
+      "path": "web/tests/corridor-edge.test.mjs",
+      "bytes": 2159,
+      "sha256": "6ac7f51c26c4359b8bb8a65516621ce5f41bb4d0d5e7256e3d7ecb7ce04a7fda"
+    },
+    {
+      "path": "web/tests/garden-refresh.test.mjs",
+      "bytes": 1776,
+      "sha256": "a47d50493896800707cc963fd36fde3a1fecf76167d6518e79681caaa2e4b64a"
+    },
+    {
+      "path": "web/tests/garden-sheep-leg.test.mjs",
+      "bytes": 3030,
+      "sha256": "a7a5e2180493f0e7a723e12902be7d478064efbd71baad3e6b1acf388ca45a0a"
+    },
+    {
+      "path": "web/tests/landscape.test.mjs",
+      "bytes": 3359,
+      "sha256": "6ff9b43b1c4dfe2f8c64506ab3154020142bb51406bd8a01080f3254b77a2b97"
+    },
+    {
+      "path": "web/tests/movement.test.mjs",
+      "bytes": 1095,
+      "sha256": "1b103a222aab6a00cc06c82455f2dc8ea4ffaa6b2b830a9f0db74bd3c006e6e7"
+    },
+    {
+      "path": "web/tests/path.test.mjs",
+      "bytes": 1778,
+      "sha256": "1fce11d6be163c2b82e739bb900ecd79ad2a84459241481ad3dfad2bea2a4031"
+    },
+    {
+      "path": "web/tests/pavilion.test.mjs",
+      "bytes": 2117,
+      "sha256": "407585fe87823eb1d458fb5fc3da43b614a71f51fd226d340fd3cb932bfd9060"
+    },
+    {
+      "path": "web/tests/sheep.test.mjs",
+      "bytes": 933,
+      "sha256": "84e4ecd662c3e028cf987a2785623b95a204818a67c02690a1ff4fb7a02d1df3"
+    },
+    {
+      "path": "web/tests/white-sheep-leg.test.mjs",
+      "bytes": 1323,
+      "sha256": "55c107d97bad54e8957fdc8a820b75cd9a3726f665641e29cb7436436721893f"
+    },
+    {
+      "path": "web/tsconfig.json",
+      "bytes": 264,
+      "sha256": "c406c77b0dfa10570c9274cb2e9e73cefc92201fd85842d48101fc6f03897b7c"
+    },
+    {
+      "path": "项目记录与问题清单.md",
+      "bytes": 21614,
+      "sha256": "9df6076395c185ac2c6202a7fc33538400dd7b3d73034a1f583222037726e7c1"
+    }
+  ]
+}

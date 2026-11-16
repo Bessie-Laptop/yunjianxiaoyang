@@ -1,0 +1,4 @@
+import {useMemo} from 'react';
+import * as T from 'three';
+import {toWorld} from './config';
+export default function JadeBackdrop(){const g=useMemo(()=>{const p:number[]=[],c:number[]=[],ix:number[]=[],n=80;for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const u=(i/n-.5)*20,v=-14+j/n*9;const h=3.8*Math.exp(-((u+1)**2/14+(v+10.3)**2/3))+2.3*Math.exp(-((u-4)**2/8+(v+8)**2/2))+1.9*Math.exp(-((u+5)**2/10+(v+9)**2/3));const [x,z]=toWorld(u,v);p.push(x,-1.8+h,z);const col=new T.Color('#91bab0').lerp(new T.Color('#f8f3e8'),Math.max(0,1-h/1.2));c.push(col.r,col.g,col.b);if(i<n&&j<n){const a=j*(n+1)+i;ix.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}}const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(p,3));b.setAttribute('color',new T.Float32BufferAttribute(c,3));b.setIndex(ix);b.computeVertexNormals();return b},[]);return <mesh geometry={g}><meshBasicMaterial vertexColors side={T.DoubleSide}/></mesh>}

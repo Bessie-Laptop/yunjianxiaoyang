@@ -1,0 +1,177 @@
+{
+  "version": 2,
+  "method": "built-in image_gen",
+  "styleReference": "design/sheep-concepts-v1.png",
+  "baseSheepPrompt": "Use case: stylized-concept / precise reference-based sculptural reconstruction. Output ONE standalone full-body 3D SHEEP ONLY, isolated true transparent background, no words/captions/labels/logos/props/ground. Image 1 is the MANDATORY EXACT 3D style bible sheep-concepts-v1.png. Image 2 is the ORIGINAL MUSEUM RELIC to extract the sheep from. Image1 determines sculpting/render style and restrained facial features; image2 determines this particular sheep's identity, material, colors, original sheep size proportions and carved details.\nCRITICAL CORRECTION from client: do NOT anthropomorphize with big cartoon eyes, glassy brown pupils, Disney/Pixar face, eyelashes, eyebrows, smile, cheeks or invented expression. Eye must be a small original sculpted/incised eye in the SAME material as the sheep, as shown in style sheet. Preserve original ram nose, long muzzle, ears, horn curl, beard, body ratios and period carving. Cute through softly stylized 3D volumes and gentle faceting, NOT facial exaggeration.\nEXTRACT the actual sheep figure or sheep head FROM the relic; reconstruct only its missing neck/body/4 legs/tail as a plausible complete sheep in that SAME material. If the sheep is just a spout, handle, relief or painted motif, REMOVE the entire pot/vase/bowl/basin/tray/handle/lid/stand/brush and other sheep; don't convert the vessel's body into a sheep torso. No vessel openings, vessel-shaped torso, lid on back, handles, container on head, decorative pendants or clothes. For a full sheep original, retain that sheep's posture and anatomy; for partial sheep complete it naturally using matching material and proportions. For multi-sheep relic choose ONE representative sheep, not a composite of several sheep.\nImage1's five sheep have premium sculpted 3D collectible material, modest stylization, readable relief details, warm soft studio light, subtle faceted geometry, no fluffy real wool except where carved in original. Match that exact visual language. Full animal with all parts connected, uncropped horns, hooves and tail, centered, comfortable breathing room; portrait composition 3:4. Only sheep on alpha. SUBJECT-SPECIFIC DIRECTIONS: ",
+  "items": [
+    {
+      "id": "r0",
+      "name": "三羊尊",
+      "original": "/catalog/r0.jpg",
+      "prompt": "三羊尊: extract one ram head from bronze shoulder, reconstruct short-legged rounded bronze ram with original stepped curled horns, incised face and body leiwen/taotie relief. Dark aged bronze and green patina, no brown eyeball. Match reference sheet top-left sheep closely, no vase body."
+    },
+    {
+      "id": "r1",
+      "name": "羊父丁方鼎",
+      "original": "/catalog/r1.jpg",
+      "prompt": "羊父丁方鼎: a complete bronze sheep based on the actual sheep-related motif identity, green and russet patina, original angular relief and bosses translated onto rounded anatomical torso; no ding handles, box, hollow opening or pillar legs."
+    },
+    {
+      "id": "r2",
+      "name": "铜羊灯",
+      "original": "/catalog/r2.jpg",
+      "prompt": "铜羊灯: extract the sheep itself. Completely remove lamp dish, flame support and back container. Reconstruct closed ordinary sheep back with same mottled bronze surface. Keep original short horns, long slim neck and sheep proportions."
+    },
+    {
+      "id": "r3",
+      "name": "玉卧羊",
+      "original": "/catalog/r3.jpg",
+      "prompt": "玉卧羊: preserve the original reclining sheep posture, cream jade and natural brown inclusions, modest incised eyes, horn curls and incised beard, subtle jade facets. No bright huge pupils."
+    },
+    {
+      "id": "r4",
+      "name": "玉卧羊形砚滴",
+      "original": "/catalog/r4.jpg",
+      "prompt": "玉卧羊形砚滴: extract reclining sheep only, remove receptacle on back and complete missing back. Keep warm creamy jade with darker brown head, rounded curled horns and original eye."
+    },
+    {
+      "id": "r5",
+      "name": "玉羊首提梁壶",
+      "original": "/catalog/r5.jpg",
+      "prompt": "玉羊首提梁壶: isolate the actual white-jade SHEEP HEAD SPOUT then complete one natural white-jade sheep. Remove melon-lobed pot, entire gold handle and enamel ornaments. Smooth sheep anatomy, original sheep-head horns/muzzle and jade lustre only."
+    },
+    {
+      "id": "r6",
+      "name": "玉羊首觽",
+      "original": "/catalog/r6.jpg",
+      "prompt": "玉羊首觽: use actual sheep head with curved horns and carved long beard, complete an anatomically sheep-shaped body with matching white jade, fine incised hair and rope-carving detail only where appropriate; no long conical tool attached."
+    },
+    {
+      "id": "r7",
+      "name": "白玉三羊执壶",
+      "original": "/catalog/r7.jpg",
+      "prompt": "白玉三羊执壶: extract ONLY the actual raised SHEEP HEAD SPOUT and its original curved horns, muzzle, ears, eye shape. Complete missing neck, anatomical horizontal torso, four short legs and tail in the SAME warm white jade. Absolutely NO teapot body, handle, lid, spout opening, pot-shaped back or other sheep heads."
+    },
+    {
+      "id": "r8",
+      "name": "白玉卧羊",
+      "original": "/catalog/r8.jpg",
+      "prompt": "白玉卧羊: match reference style-sheet WHITE JADE SHEEP top middle as closely as possible. Original pure white translucent jade, upward head, backward sweeping horns, incised fine beard, round compact body. Original eye a small material-colored carved ring, no black/brown eyeball."
+    },
+    {
+      "id": "r9",
+      "name": "白玉羊首耳瓶",
+      "original": "/catalog/r9.jpg",
+      "prompt": "白玉羊首耳瓶: isolate ONE sheep head from side handle, remove the entire vase and lid, complete a white jade sheep from that head. Match the handle sheep horn shape and original creamy jade hue, small carved eyes. Do not attach vase/neck/lotus base."
+    },
+    {
+      "id": "r10",
+      "name": "青玉三羊双池水丞",
+      "original": "/catalog/r10.jpg",
+      "prompt": "青玉三羊双池水丞: isolate ONE actual reclining sheep perched beside the pools (largest foreground sheep), retain its curved horns, downward long head and reclining body proportions. Remove BOTH pools, dotted rim, base and all other sheep. Complete missing animal back/underside/legs as required. Same pale gray-green translucent jade; natural reclining SHEEP body, no basin in torso or bowl accessory."
+    },
+    {
+      "id": "r11",
+      "name": "青玉三羊开泰",
+      "original": "/catalog/r11.jpg",
+      "prompt": "青玉三羊开泰: isolate largest sheep from group, remove other sheep and wooden base. Keep original olive pale-green jade, curly horns, original posture and small carved eyes. Complete hidden legs, close all missing body parts."
+    },
+    {
+      "id": "r12",
+      "name": "青玉三羊蕉叶双孔笔插",
+      "original": "/catalog/r12.jpg",
+      "prompt": "青玉三羊蕉叶双孔笔插: extract the largest sheep lying on rock, remove banana trees, rocks, holes, base, other sheep. Complete one reclining sheep in pale gray-green jade with original slight dark speckling and restrained smooth surface."
+    },
+    {
+      "id": "r13",
+      "name": "青白玉三羊开泰笔架",
+      "original": "/catalog/r13.jpg",
+      "prompt": "青白玉三羊开泰笔架: extract only the large parent sheep, remove both lambs and brushes, complete its hidden body and four legs in original reclining pose. Pale greenish white jade, yellow jade skin at horns, small incised eyes, original gentle long head."
+    },
+    {
+      "id": "r14",
+      "name": "黄玉三羊尊",
+      "original": "/catalog/r14.jpg",
+      "prompt": "黄玉三羊尊: extract one forward-facing sheep head and forelegs, reconstruct a full natural ram in matching honey-yellow jade and subtle brown staining, original curled horns. Remove vessel neck, mouth, ring, round base and stand."
+    },
+    {
+      "id": "r15",
+      "name": "仿哥釉塑贴三羊瓶",
+      "original": "/catalog/r15.jpg",
+      "prompt": "仿哥釉塑贴三羊瓶: extract one sauce-brown sheep relief on lower bottle. Reconstruct a full small dark brown ceramic sheep from its anatomy, NOT a bottle sheep. Preserve the actual applied sheep dark glaze; no giant pale bottle/body. If subtle crackle use source-specific glaze restraint."
+    },
+    {
+      "id": "r16",
+      "name": "青花三羊纹碗",
+      "original": "/catalog/r16.jpg",
+      "prompt": "青花三羊纹碗: isolate the painted side-view sheep motif from the bowl, turn that exact painted sheep into a sculpted 3D sheep. Preserve narrow muzzle, long beard, curled horns and cobalt blue/blue-white porcelain. No bowl; carry actual fine cobalt brush marks in surface treatment without adding unrelated floral suit."
+    },
+    {
+      "id": "r17",
+      "name": "青釉羊",
+      "original": "/catalog/r17.jpg",
+      "prompt": "青釉羊: retain original reclining sheep, olive gray-green celadon, carved wing-like body marks, coiled horns and beard, exact small sculpted eye. Seal top insertion hole and complete animal. No exaggerated smile/pupils."
+    },
+    {
+      "id": "r18",
+      "name": "青釉褐斑羊头壶",
+      "original": "/catalog/r18.jpg",
+      "prompt": "青釉褐斑羊头壶: match top-right sheep of style sheet extremely closely. Extract original sheep head spout, complete natural rounded sheep torso and four short legs in pale yellow-green celadon with brown spots only in source locations. Carved big-ring eye with same ceramic material, no invented brown glossy eyeball. No pot neck, lip or handle."
+    },
+    {
+      "id": "r19",
+      "name": "乾隆款掐丝珐琅牧羊人笔架",
+      "original": "/catalog/r19.jpg",
+      "prompt": "乾隆款掐丝珐琅牧羊人笔架: extract ONLY sheep, remove shepherd, seat/base and complete hidden back. White and brown enamel patches with thin gold cloisonne spiral curls, long backward gold horns and beard. Natural full sheep anatomy with original raised head, small gold-outlined material eye."
+    },
+    {
+      "id": "r20",
+      "name": "掐丝珐琅双羊尊",
+      "original": "/catalog/r20.jpg",
+      "prompt": "掐丝珐琅双羊尊: match bottom-left sheep in style sheet closely. Choose ONE sheep head, one full natural sheep body with four legs; remove second head and square vessel on back. Gold curled horns, blue enamel rectangular grids, red shoulder scroll medallion, gold-wire detail. Small carved enamel eye, not big brown puppy eye."
+    },
+    {
+      "id": "r21",
+      "name": "周芝岩款竹根雕羊",
+      "original": "/catalog/r21.jpg",
+      "prompt": "周芝岩款竹根雕羊: extract sheep only, remove base and finish hidden feet. Original light walnut-brown bamboo root grain and layered carved curly fleece, slender forward stepping front legs, small horns and long beard. Small carved eye, no shiny brown eyeball."
+    },
+    {
+      "id": "r22",
+      "name": "石羊",
+      "original": "/catalog/r22.jpg",
+      "prompt": "石羊: isolate stone sheep, remove museum pedestal. Gray weathered grain stone with carved concentric-circle wool and C-shaped horns, reclining posture, chunky original proportion and incised eye. No invented readable inscription."
+    },
+    {
+      "id": "r23",
+      "name": "陶卧羊",
+      "original": "/catalog/r23.jpg",
+      "prompt": "陶卧羊: preserve actual reclining Tang sheep, buff clay with aged pale patches, strong short neck, curled horns with incised rings, dotted/line-carved chest fleece. Original material eye small and carved; no friendly human smile."
+    },
+    {
+      "id": "r24",
+      "name": "陶幼龄羊",
+      "original": "/catalog/r24.jpg",
+      "prompt": "陶幼龄羊: preserve original HORNLESS lamb, slim legs stepping, thin neck, forward stretched muzzle and small open bleating mouth, gray porous clay with buff wear. No horns, no huge eyes, no obese wool body."
+    },
+    {
+      "id": "r25",
+      "name": "陶羊（东汉）",
+      "original": "/catalog/r25.jpg",
+      "prompt": "陶羊（东汉）: preserve original hornless ewe, substantial torso, forward stepping legs, head turned slightly up and left, open bleating mouth, horizontal ears, gray-buff unglazed aged clay, original small eye."
+    },
+    {
+      "id": "r26",
+      "name": "陶羊（汉）",
+      "original": "/catalog/r26.jpg",
+      "prompt": "陶羊（汉）: preserve plump compact sheep, short neck, four short straight legs, small downward spiral horns, drooping ears, short tail. Original gray pottery with worn pale beige patches, no added curly wool patterns."
+    },
+    {
+      "id": "r27",
+      "name": "骨雕羊",
+      "original": "/catalog/r27.jpg",
+      "prompt": "骨雕羊: match bottom-right bone sheep in style sheet closely. Original hornless delicate lamb (NO ram horns), upward looking head, slightly open mouth, fine carved hair and upright ears, light ivory bone material, slender legs, rear foot slightly raised. Small original carved eye in ivory, no black/brown cartoon eyeball."
+    }
+  ],
+  "backgroundPrompt": "Use case: precise-object-edit. Output an EMPTY STUDIO BACKDROP ONLY, portrait 3:4. The input photo is a color/texture reference for its empty background. REMOVE EVERY object, artifact, sculpture, pedestal, stand, subject, shadow cast by any object, label and lettering from the image. Then extend the EMPTY photographic studio backdrop vertically into portrait 3:4. The output must contain ZERO objects, ZERO fragments, ZERO words, ZERO letters, ZERO symbols, ZERO numbers, ZERO ornament. Absolutely nothing except a softly textured continuous empty studio gradient background, with its original subtle top-to-bottom color variation. Match the supplied photograph's background color, exposure, grain and soft transitions as closely as possible. Do NOT reproduce its photographed object, floor object shadows or labels. Do NOT introduce horizon lines or hard bands. Empty background color/lighting only. This output will be placed behind an UNALTERED original photograph, so never include ANY artifact anywhere in this output. No text of any kind anywhere.\n"
+}

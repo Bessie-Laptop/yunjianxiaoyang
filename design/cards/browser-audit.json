@@ -1,0 +1,492 @@
+{
+  "visited": [
+    {
+      "face": "sheep",
+      "id": "r0",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r0-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r0.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7500094507239254
+    },
+    {
+      "face": "sheep",
+      "id": "r1",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r1-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r1.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7460092006391321
+    },
+    {
+      "face": "sheep",
+      "id": "r2",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r2-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r2.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7465431639141636
+    },
+    {
+      "face": "sheep",
+      "id": "r3",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r3-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r3.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7500094507239254
+    },
+    {
+      "face": "sheep",
+      "id": "r4",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r4-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r4.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7452856549310132
+    },
+    {
+      "face": "sheep",
+      "id": "r5",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r5-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r5.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457574968216913
+    },
+    {
+      "face": "sheep",
+      "id": "r6",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r6-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r6.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7474776511181398
+    },
+    {
+      "face": "sheep",
+      "id": "r7",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r7-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r7.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7465308413557623
+    },
+    {
+      "face": "sheep",
+      "id": "r8",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r8-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r8.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7464330351599705
+    },
+    {
+      "face": "sheep",
+      "id": "r9",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r9-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r9.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.745844331006516
+    },
+    {
+      "face": "sheep",
+      "id": "r10",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r10-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r10.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457575889323591
+    },
+    {
+      "face": "silhouette",
+      "id": "r11",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r11-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r11.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7449027839222412
+    },
+    {
+      "face": "silhouette",
+      "id": "r12",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r12-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r12.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7463413926779516
+    },
+    {
+      "face": "silhouette",
+      "id": "r13",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r13-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r13.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457634058499147
+    },
+    {
+      "face": "silhouette",
+      "id": "r14",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r14-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r14.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457024240826859
+    },
+    {
+      "face": "silhouette",
+      "id": "r15",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r15-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r15.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7500094507239254
+    },
+    {
+      "face": "silhouette",
+      "id": "r16",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r16-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r16.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7452820621457034
+    },
+    {
+      "face": "silhouette",
+      "id": "r17",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r17-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r17.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457097427893138
+    },
+    {
+      "face": "silhouette",
+      "id": "r18",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r18-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r18.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7458453147811835
+    },
+    {
+      "face": "silhouette",
+      "id": "r19",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r19-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r19.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7500094507239254
+    },
+    {
+      "face": "silhouette",
+      "id": "r20",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r20-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r20.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7452894887748885
+    },
+    {
+      "face": "silhouette",
+      "id": "r21",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r21-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r21.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7500094507239254
+    },
+    {
+      "face": "silhouette",
+      "id": "r22",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r22-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r22.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7444202408404136
+    },
+    {
+      "face": "silhouette",
+      "id": "r23",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r23-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r23.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7463965386784305
+    },
+    {
+      "face": "silhouette",
+      "id": "r24",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r24-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r24.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457619245042516
+    },
+    {
+      "face": "silhouette",
+      "id": "r25",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r25-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r25.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7464008446818873
+    },
+    {
+      "face": "silhouette",
+      "id": "r26",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r26-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r26.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457522993411565
+    },
+    {
+      "face": "silhouette",
+      "id": "r27",
+      "loaded": true,
+      "photos": [
+        {
+          "loaded": true,
+          "src": "/cards/r27-photo.png"
+        },
+        {
+          "loaded": true,
+          "src": "/catalog/r27.jpg"
+        }
+      ],
+      "text": "",
+      "projectedAspectDuringTransition": 0.7457750758882815
+    }
+  ],
+  "baseCardAspect": "3 / 4",
+  "mobileViewportWidth": 390,
+  "mobileCardWidth": 260,
+  "mobileCardHeight": 346.6640625,
+  "cardFaceText": "",
+  "gestures": [
+    "horizontal swipe",
+    "up swipe",
+    "down/return",
+    "keyboard arrows"
+  ],
+  "officialOriginalHashesMatch": 28
+}
