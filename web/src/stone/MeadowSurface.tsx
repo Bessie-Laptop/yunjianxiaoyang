@@ -16,7 +16,7 @@ function blades(moss=false){
 export function MeadowGrass(){
   const geometry=useMemo(()=>blades(),[]);
   const items=useMemo(()=>{
-    const out:PlantPart[]=[],rocks=[[2.6,-2.6,1.75,1.35],[3.6,-1.9,1,.95],[-3.1,2.6,1.25,1],[3.6,2.8,.9,.75],[.8,1,.5,.45]];
+    const out:PlantPart[]=[],rocks=[[2.6,-2.6,1.75,1.35],[3.6,-1.9,1,.95],[-3.1,2.6,1.25,1],[3.6,2.8,.9,.75]];
     for(let i=0;i<29000;i++){
       const x=(random(i*11+13)-.5)*10.7,z=(random(i*17+91)-.5)*10.7;
       if(rocks.some(([a,b,rx,rz])=>((x-a)/rx)**2+((z-b)/rz)**2<1))continue;
@@ -42,8 +42,8 @@ export function RockMoss({surface}:{surface:T.BufferGeometry}){
       const ids=[idx.getX(lo*3),idx.getX(lo*3+1),idx.getX(lo*3+2)],u=Math.sqrt(random(i*7+3)),v=random(i*13+7),weights=[1-u,u*(1-v),u*v],pos=new T.Vector3(),normal=new T.Vector3();let red=0,green=0;
       ids.forEach((id,k)=>{pos.addScaledVector(a.fromBufferAttribute(p,id),weights[k]);normal.addScaledVector(b.fromBufferAttribute(n,id),weights[k]);red+=c.getX(id)*weights[k];green+=c.getY(id)*weights[k]});normal.normalize();
       if(normal.y<-.05||green<red*1.055)continue;
-      const size=.025+random(i+53)*.065;
-      out.push({position:pos.addScaledVector(normal,-.005),quaternion:new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),normal).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),random(i+61)*6.283)),scale:new T.Vector3(size,size*(.4+random(i+71)*.4),size),color:['#5f702d','#78893b','#8e9b48','#a1a955'][i%4]});
+      const size=.012+random(i+53)*.028;
+      out.push({position:pos.addScaledVector(normal,-.005),quaternion:new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),normal).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),random(i+61)*6.283)),scale:new T.Vector3(size,size*(.4+random(i+71)*.4),size),color:['#55776a','#6d8b7a','#819d8c','#94aa9b'][i%4]});
     }return out;
   },[surface]);
   useEffect(()=>()=>geometry.dispose(),[geometry]);
