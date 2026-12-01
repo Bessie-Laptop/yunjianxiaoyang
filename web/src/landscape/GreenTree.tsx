@@ -10,9 +10,9 @@ export default function GreenTree({config,groundY,leavesOnly=false}:{config:Gree
   useEffect(()=>()=>parts.wood.dispose(),[parts]);useEffect(()=>()=>{leaf.dispose();mass.dispose();shadow.dispose();},[leaf,mass,shadow]);
   return <group position={[config.position[0],groundY,config.position[1]]}>
     <mesh position={[0,.002,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[config.spread*1.4,config.spread*1.4]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>
-    <mesh geometry={parts.wood}><meshStandardMaterial color={config.bark} roughness={.94}/></mesh>
+    <mesh geometry={parts.wood} castShadow receiveShadow><meshStandardMaterial color={config.bark} roughness={.94}/></mesh>
     {!leavesOnly&&<PlantInstances geometry={mass} items={parts.masses} vertexColors roughness={.95}/>}
-    <PlantInstances geometry={leaf} items={parts.leaves} vertexColors roughness={.88}/>
+    <PlantInstances geometry={leaf} items={parts.leaves} shadows vertexColors roughness={.88}/>
   </group>;
 }
 

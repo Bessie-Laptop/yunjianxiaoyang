@@ -4,10 +4,16 @@ import type {BaseConfig,PathConfig,Point2} from './config';
 import {random} from './layout.ts';
 import {groundOutline,clipToOutline,boundaryDistance} from './footprint.ts';
 
+const pathProfiles=new WeakMap<T.CatmullRomCurve3,PathConfig>();
+export function pathWidthAt(config:PathConfig,t:number){
+  const fade=Math.max(0,1-t/.38);return config.width+((config.startWidth??config.width)-config.width)*fade*fade;
+}
 export function pathCurve(config:PathConfig){
-  return new T.CatmullRomCurve3(config.points.map(([x,z])=>new T.Vector3(x,0,z)),false,'centripetal');
+  const curve=new T.CatmullRomCurve3(config.points.map(([x,z])=>new T.Vector3(x,0,z)),false,'centripetal');
+  pathProfiles.set(curve,config);return curve;
 }
 function across(curve:T.CatmullRomCurve3,t:number,offset:number){
+  const config=pathProfiles.get(curve);if(config)offset*=pathWidthAt(config,t)/config.width;
   const center=curve.getPointAt(t),tangent=curve.getTangentAt(t);return new T.Vector2(center.x-tangent.z*offset,-center.z-tangent.x*offset);
 }
 function patch(curve:T.CatmullRomCurve3,from:number,to:number,left:number,right:number){

@@ -1,42 +1,117 @@
 import {useEffect,useMemo,useRef} from 'react';
-import {useFrame,useThree} from '@react-three/fiber';
+import {useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import * as T from 'three';
 import type {LandscapeConfig,SheepConfig,Point2} from './config';
 import {random} from './layout';
 import {sheepNavigation} from './sheepNavigation';
 import GardenSheep from './GardenSheep';
+import ReferenceSheep from './ReferenceSheep';
+import {catalogSheepProfiles} from './catalogSheepProfiles';
 import {gardenSheepLegPose,gardenSheepRig} from './gardenSheepLeg';
 import {plantShadow} from './plantGeometry';
+import {greetSheep} from '../SheepDialogue';
 
-export default function WalkingSheep({config,landscape,motion=true,driveFrames=true,actors,navigationOverride}:{config:SheepConfig;landscape:LandscapeConfig;motion?:boolean;driveFrames?:boolean;actors:Map<string,Point2>;navigationOverride?:ReturnType<typeof sheepNavigation>}){
+type Navigation=ReturnType<typeof sheepNavigation>;
+type NavigationProps={landscape:LandscapeConfig;navigationOverride?:Navigation}|{landscape?:never;navigationOverride:Navigation};
+
+export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;motion?:boolean;driveFrames?:boolean;actors:Map<string,Point2>}){
+  const {config,motion=true,driveFrames=true,actors}=props;
   const root=useRef<T.Group>(null),body=useRef<T.Group>(null),legs=useRef<T.Group|null>(null);
-  const navigation=useMemo(()=>navigationOverride??sheepNavigation(landscape,.72*config.scale),[landscape,config.scale,navigationOverride]),shadow=useMemo(plantShadow,[]),{invalidate}=useThree();
-  const state=useRef({x:config.position[0],z:config.position[1],target:null as Point2|null,wait:1.2,phase:0,sequence:config.seed,yaw:0});
+  const gait=useMemo(()=>new T.Vector2(),[]);
+  const {landscape,navigationOverride}=props;
+  const navigation=useMemo<Navigation>(()=>landscape
+    ?navigationOverride??sheepNavigation(landscape,.72*config.scale)
+    :navigationOverride,[landscape,config.scale,navigationOverride]),shadow=useMemo(plantShadow,[]),{invalidate}=useThree();
+  const profile=config.relicId?catalogSheepProfiles[config.relicId]:null;
+  const moves=motion&&!(profile&&('resting' in profile||'stationary' in profile));
+  const state=useRef({x:config.position[0],z:config.position[1],target:null as Point2|null,wait:.5+random(config.seed)*1.8,phase:0,sequence:config.seed,yaw:config.relicId?random(config.seed+11)*Math.PI*2:0});
+  const {get}=useThree();
+  const drag=useRef<{pointer:number;plane:T.Plane;point:T.Vector3;offset:Point2;finish:()=>void}|null>(null);
+  const press=useRef({x:0,y:0,moved:false});
+  useEffect(()=>()=>drag.current?.finish(),[]);
+  const clearance=config.relicId?Math.max(.45,config.scale*1.18):.78;
+
+  function beginDrag(event:ThreeEvent<PointerEvent>){
+    const parent=root.current?.parent;
+    if(!parent||event.button!==0||!event.isPrimary||drag.current)return;
+    event.stopPropagation();
+    press.current={x:event.clientX,y:event.clientY,moved:false};
+    const pointer=event.pointerId;
+    const surface=event.nativeEvent.target;
+    const s=state.current;
+    const hit=parent.worldToLocal(event.point.clone());
+    const controls=get().controls as {enabled:boolean}|null;
+    const wasEnabled=controls?.enabled;
+    if(controls)controls.enabled=false;
+    function finish(){
+      drag.current=null;
+      s.wait=1.1;
+      if(controls&&wasEnabled!==undefined)controls.enabled=wasEnabled;
+      window.removeEventListener('pointerup',end);
+      window.removeEventListener('pointercancel',end);
+      window.removeEventListener('blur',finish);
+      surface?.removeEventListener('lostpointercapture',finish);
+      invalidate();
+    }
+    function end(e:PointerEvent){if(e.pointerId===pointer)finish()}
+    drag.current={
+      pointer,plane:new T.Plane(new T.Vector3(0,1,0),-event.point.y),
+      point:new T.Vector3(),offset:[s.x-hit.x,s.z-hit.z],finish,
+    };
+    (event.target as Element).setPointerCapture(pointer);
+    window.addEventListener('pointerup',end);
+    window.addEventListener('pointercancel',end);
+    window.addEventListener('blur',finish);
+    surface?.addEventListener('lostpointercapture',finish);
+    s.target=null;
+    invalidate();
+  }
+
+  function moveDrag(event:ThreeEvent<PointerEvent>){
+    const active=drag.current,parent=root.current?.parent;
+    if(!active||active.pointer!==event.pointerId||!parent)return;
+    event.stopPropagation();
+    const start=press.current;
+    if(Math.hypot(event.clientX-start.x,event.clientY-start.y)>5)start.moved=true;
+    if(!start.moved)return;
+    if(!event.ray.intersectPlane(active.plane,active.point))return;
+    const point=parent.worldToLocal(active.point),s=state.current;
+    const x=point.x+active.offset[0],z=point.z+active.offset[1];
+    if(!navigation.clear([s.x,s.z],[x,z]))return;
+    if([...actors].some(([id,p])=>id!==config.id&&Math.hypot(x-p[0],z-p[1])<clearance
+      &&Math.hypot(x-p[0],z-p[1])<Math.hypot(s.x-p[0],s.z-p[1])))return;
+    s.x=x;
+    s.z=z;
+    actors.set(config.id,[x,z]);
+    invalidate();
+  }
   useEffect(()=>()=>{actors.delete(config.id)},[actors,config.id]);
-  useEffect(()=>{if(!motion||!driveFrames)return;const timer=window.setInterval(invalidate,1000/24);return()=>clearInterval(timer);},[motion,driveFrames,invalidate]);
+  useEffect(()=>{if(!moves||!driveFrames)return;const timer=window.setInterval(invalidate,1000/24);return()=>clearInterval(timer);},[moves,driveFrames,invalidate]);
   useEffect(()=>()=>{shadow.dispose();},[shadow]);
   useFrame((_,delta)=>{
     const r=root.current,b=body.current;if(!r||!b)return;const s=state.current,dt=Math.min(delta,.05);
-    let walking=false;
-    if(motion){
+    let distanceWalked=0;
+    if(moves&&!drag.current){
       if(!s.target){s.wait-=dt;if(s.wait<=0){s.target=navigation.target([s.x,s.z],s.sequence+=17);if(!s.target)s.wait=1.2;}}
       if(s.target){
         const dx=s.target[0]-s.x,dz=s.target[1]-s.z,distance=Math.hypot(dx,dz);
         if(distance<.035){s.target=null;s.wait=1.4+random(s.sequence+7)*2.1;}
         else{
-          const step=Math.min(distance,dt*config.speed),nx=s.x+dx/distance*step,nz=s.z+dz/distance*step;
-          if(navigation.valid(nx,nz)&&![...actors].some(([id,p])=>id!==config.id&&Math.hypot(nx-p[0],nz-p[1])<.78)){s.x=nx;s.z=nz;walking=true;const desired=Math.atan2(dx,dz);s.yaw+=Math.atan2(Math.sin(desired-s.yaw),Math.cos(desired-s.yaw))*Math.min(1,dt*5);}
+          const step=Math.min(distance,dt*config.speed*.78),nx=s.x+dx/distance*step,nz=s.z+dz/distance*step;
+          if(navigation.valid(nx,nz)&&![...actors].some(([id,p])=>id!==config.id&&Math.hypot(nx-p[0],nz-p[1])<clearance)){s.x=nx;s.z=nz;distanceWalked=step;const desired=Math.atan2(dx,dz);s.yaw+=Math.atan2(Math.sin(desired-s.yaw),Math.cos(desired-s.yaw))*Math.min(1,dt*5);}
           else{s.target=null;s.wait=.7;}
         }
       }
-      if(walking)s.phase+=dt*7;
+      s.phase=(s.phase+distanceWalked*Math.PI*2/(.54*config.scale))%(Math.PI*2);
     }
     actors.set(config.id,[s.x,s.z]);
+    const strength=T.MathUtils.damp(gait.y,distanceWalked>0?1:0,14,dt);
+    gait.set(s.phase,strength);
     r.position.set(s.x,navigation.height(s.x,s.z),s.z);r.rotation.y=s.yaw;
-    b.position.y=walking?(1-Math.cos(s.phase*2))*.004:0;b.rotation.z=walking?Math.sin(s.phase)*.012:0;
+    b.position.y=(1-Math.cos(s.phase*4))*.0025*strength;b.rotation.z=Math.sin(s.phase)*.018*strength;
     legs.current?.children.forEach((leg,i)=>{
-      const phase=s.phase+(i===0||i===3?0:Math.PI);
-      const pose=gardenSheepLegPose({x:leg.position.x,z:leg.position.z,phase,walking,scale:config.scale,yaw:s.yaw,rootX:s.x,rootZ:s.z,rootY:r.position.y,bob:b.position.y,roll:b.rotation.z,height:navigation.height});
+      const phase=s.phase+[Math.PI*.5,Math.PI*1.5,0,Math.PI][i];
+      const pose=gardenSheepLegPose({x:leg.position.x,z:leg.position.z,phase,walking:strength>.001,strength,stanceFraction:.76,scale:config.scale,yaw:s.yaw,rootX:s.x,rootZ:s.z,rootY:r.position.y,bob:b.position.y,roll:b.rotation.z,height:navigation.height});
       leg.rotation.x=pose.angle;
       const [shin,hoof]=leg.children;
       shin.position.y=(gardenSheepRig.rootOverlap-pose.reach)/2;
@@ -44,10 +119,16 @@ export default function WalkingSheep({config,landscape,motion=true,driveFrames=t
       hoof.position.y=-pose.reach;
     });
   });
-  return <group ref={root} name={`Sheep_${config.id}`} position={[config.position[0],navigation.height(...config.position),config.position[1]]}>
+  return <group ref={root} name={`Sheep_${config.id}`} userData={{relicId:config.relicId}} position={[config.position[0],navigation.height(...config.position),config.position[1]]}>
     <mesh position={[0,.003,-.03]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[.65,.95]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>
-    <group ref={body} scale={config.scale}>
-      <GardenSheep white={config.model==='white-enamel'||config.model==='blue-white'} legs={legs} finish={config.model==='celadon'?'celadon':config.model==='blue-white'?'porcelain':'enamel'}/>
+    <group ref={body} scale={config.scale} onPointerDown={beginDrag} onPointerMove={moveDrag}
+      onClick={event=>{
+        if(!config.relicId)return;
+        event.stopPropagation();
+        if(!press.current.moved&&event.delta<=5)greetSheep(config.relicId);
+      }}>
+      {config.relicId?<ReferenceSheep id={config.relicId} gait={gait}/>
+        :<GardenSheep white={config.model==='white-enamel'||config.model==='blue-white'} legs={legs} finish={config.model==='celadon'?'celadon':config.model==='blue-white'?'porcelain':'enamel'}/>}
     </group>
   </group>;
 }

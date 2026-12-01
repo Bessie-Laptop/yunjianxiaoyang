@@ -43,8 +43,8 @@ export const bambooGroves:BambooGrove[]=[
 ];
 export const fernBeds=[[-3.9,.9,1.0],[-3.3,1.15,.65],[-2.5,-2.5,.65],[3.8,.8,1.0],[4.1,.2,.65],[2.5,-2.3,.65],[-2.6,2.9,.54],[2.4,2.8,.58],[-1.3,-3.75,.52],[1.75,-3.5,.52]];
 export const ceramicSheep:SheepConfig[]=[
-  {id:'celadon-lamb',model:'celadon',position:toWorld(-2.25,1.55),scale:.60,speed:.24,seed:137},
-  {id:'porcelain-lamb',model:'blue-white',position:toWorld(2.3,1.5),scale:.58,speed:.23,seed:239},
+  {id:'celadon-lamb',model:'celadon',relicId:'r17',position:toWorld(-2.25,1.55),scale:.60,speed:.34,seed:137},
+  {id:'porcelain-lamb',model:'blue-white',relicId:'r16',position:toWorld(2.3,1.5),scale:.58,speed:.36,seed:239},
 ];
 export const ceramicNavigationScene:LandscapeConfig={position:[0,0,0],rotation:0,base:ceramicBase,lakes:[],sheep:ceramicSheep};
 export const stageNames=['terrain','water','rocks','plants','sheep','complete'] as const;

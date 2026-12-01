@@ -1,0 +1,21 @@
+.portal .portal-hero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:calc(100dvh - 180px);padding:70px 0;overflow:visible}
+.home-sheep-backdrop{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none;overflow:hidden;opacity:.16;mask-image:radial-gradient(ellipse at 38% 51%,#000b 0%,transparent 12%),radial-gradient(ellipse at center,transparent 12%,#000 72%)}
+.home-sheep-backdrop img{position:absolute;height:90px;object-fit:contain;mix-blend-mode:multiply;transform-origin:50% 70%;animation:home-sheep-sway 6s ease-in-out infinite alternate}
+.home-sheep-backdrop img:is(:nth-child(-n+3), :nth-child(7), :nth-child(8)){scale:1.05;transform-origin:0 0}
+.home-sheep-backdrop img:nth-child(7){scale:1.1025}
+.home-sheep-backdrop img:nth-child(5){scale:.9025;transform-origin:0 0;filter:drop-shadow(.35px 0 0 #000) drop-shadow(-.35px 0 0 #000) drop-shadow(0 .35px 0 #000) drop-shadow(0 -.35px 0 #000)}
+@keyframes home-sheep-sway{from{translate:0 -6px}to{translate:0 6px}}
+@media(prefers-reduced-motion:reduce){.home-sheep-backdrop img{animation:none}}
+.portal-hero-copy{max-width:640px;text-align:center;padding:28px 24px;transform:translateY(24px);background:radial-gradient(ellipse,#f8f6eef2 40%,#f8f6ee00 74%)}
+.portal-hero-copy details{margin-inline:auto;text-align:left}
+.portal-hero-copy h1{margin-top:18px}
+.portal .home-title{width:max-content;max-width:100%;margin:18px auto 28px;text-align:left}
+.portal .home-title::after{content:"";display:block;width:144%;height:1px;margin:24px 0 0 -22%;background:linear-gradient(90deg,transparent,#aab698 20%,#aab698 80%,transparent);opacity:.65}
+.portal .home-title .home-title-first,.portal .home-title .home-title-second{display:block;font-size:inherit;margin:0;line-height:1.65;transform:translateY(8px)}
+.portal .home-title .home-title-first{padding-right:2.2em}
+.portal .home-title .home-title-second{position:relative;width:max-content;padding-left:1.6em;padding-right:.6em;margin-top:0}
+.portal .home-title .home-title-sheep{position:absolute;top:-.08em;right:-.5em;display:block;font-size:.7em;margin:0;line-height:1;transform:rotate(-12deg)}
+.portal .home-title small{display:block;font:9px/1.7 sans-serif;letter-spacing:2.8px;color:#a5ad97;margin:2px 0 0}
+.portal .portal-hero-copy .home-english{font:9px/1.8 sans-serif;letter-spacing:2px;color:#a5ad97;margin:16px 0 0;white-space:nowrap}
+@media(max-width:400px){.portal .portal-hero-copy .home-english{font-size:8px;letter-spacing:1px}}
+@media(max-width:600px){.portal .portal-hero{min-height:calc(100dvh - 210px);padding:40px 0}.home-sheep-backdrop img{height:65px;max-width:30%}.portal-hero-copy{padding:20px 12px}}

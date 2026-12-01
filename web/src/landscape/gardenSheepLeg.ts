@@ -8,11 +8,14 @@ export const gardenSheepRig={
   hips:[[-.20,-.28],[.20,-.28],[-.20,.20],[.20,.20]] as const,
 };
 
-export function gardenSheepLegPose({x,z,phase,walking,scale,yaw,rootX,rootZ,rootY,bob,roll,height}:{x:number;z:number;phase:number;walking:boolean;scale:number;yaw:number;rootX:number;rootZ:number;rootY:number;bob:number;roll:number;height:(x:number,z:number)=>number}){
+export function gardenSheepLegPose({x,z,phase,walking,strength=1,stanceFraction,scale,yaw,rootX,rootZ,rootY,bob,roll,height}:{x:number;z:number;phase:number;walking:boolean;strength?:number;stanceFraction?:number;scale:number;yaw:number;rootX:number;rootZ:number;rootY:number;bob:number;roll:number;height:(x:number,z:number)=>number}){
   const {hipY,hoofZ,hoofRadii:[rx,ry,rz]}=gardenSheepRig;
-  const angle=walking?Math.sin(phase)*.22:0,c=Math.cos(angle),s=Math.sin(angle),cr=Math.cos(roll),sr=Math.sin(roll);
+  const cycle=(phase/(Math.PI*2))%1;
+  const swing=stanceFraction===undefined?0:Math.max(0,(cycle-stanceFraction)/(1-stanceFraction));
+  const stride=stanceFraction===undefined?Math.sin(phase):1-2*Math.min(cycle/stanceFraction,1)+2*swing*swing*(3-2*swing);
+  const angle=walking?-stride*(stanceFraction===undefined?.22:.39)*strength:0,c=Math.cos(angle),s=Math.sin(angle),cr=Math.cos(roll),sr=Math.sin(roll);
   const support=Math.hypot(sr*rx,cr*c*ry,cr*s*rz);
-  const lift=walking?Math.max(0,Math.cos(phase))*.018:0;
+  const lift=walking?(stanceFraction===undefined?Math.max(0,Math.cos(phase))*.018:Math.sin(Math.PI*swing)*.072)*strength:0;
   let reach=hipY-ry;
   // Terrain is sampled at the moving hoof, including yaw and body sway.
   // Keep the hip fixed; only the shin length and rigid hoof position change.

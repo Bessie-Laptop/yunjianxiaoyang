@@ -1,3 +1,4 @@
+import InteractionMarker from '../InteractionMarker';
 import FallingLeaves,{type LeafBurst} from './FallingLeaves';
 import {useMemo,useEffect,useRef} from 'react';
 import * as T from 'three';
@@ -29,7 +30,7 @@ export default function MapleTree({position,height,spread,seed,crownScale=1}:{po
  // Fill the interior of each branch fan so no exposed twigs break the canopy.
  const foliage=leaves.slice();for(let i=0;i<foliage.length;i+=10){const l=foliage[i],p=l.position.clone();p.x*=.9;p.z*=.9;p.y=height*.62+(p.y-height*.62)*.96;leaves.push({...l,position:p,quaternion:l.quaternion.clone(),scale:l.scale.clone().multiplyScalar(1.02)});}
  for(const l of leaves){if(seed===58)l.position.y=height*.45+(l.position.y-height*.45)*.8;l.position.x*=crownScale;l.position.z*=crownScale;l.position.y=height*.65+(l.position.y-height*.65)*(1+(crownScale-1)*.5);l.scale.multiplyScalar(1+(crownScale-1)*.5);}if(seed===58){for(const g of wood.slice(1)){const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*crownScale,height*.65+(height*.45+(p.getY(i)-height*.45)*.8-height*.65)*(1+(crownScale-1)*.5),p.getZ(i)*crownScale);g.computeVertexNormals();}}const geometry=mergeGeometries(wood,false)!;wood.forEach(g=>g.dispose());return {wood:geometry,leaves};},[height,spread,seed,crownScale]);const leaf=useMemo(mapleLeaf,[]);useEffect(()=>()=>{data.wood.dispose();leaf.dispose()},[data,leaf]);
- return <group position={position} onClick={e=>{if(e.delta>5)return;e.stopPropagation();burst.current={start:performance.now()/1000,serial:burst.current.serial+1};}}><mesh geometry={data.wood} castShadow receiveShadow><meshStandardMaterial color="#735039" roughness={.94}/></mesh><PlantInstances geometry={leaf} items={data.leaves} vertexColors shadows roughness={.83}/><FallingLeaves geometry={leaf} sources={data.leaves.map(l=>l.position)} root={position} seed={seed} burst={burst}/></group>;
+ return <group position={position} onClick={e=>{if(e.delta>5)return;e.stopPropagation();burst.current={start:performance.now()/1000,serial:burst.current.serial+1};}}><InteractionMarker height={height*1.19} foreground/><mesh geometry={data.wood} castShadow receiveShadow><meshStandardMaterial color="#735039" roughness={.94}/></mesh><PlantInstances geometry={leaf} items={data.leaves} vertexColors shadows roughness={.83}/><FallingLeaves geometry={leaf} sources={data.leaves.map(l=>l.position)} root={position} seed={seed} burst={burst}/></group>;
 }
 
 

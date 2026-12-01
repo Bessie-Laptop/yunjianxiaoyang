@@ -38,7 +38,7 @@ function shoreStone(){
   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+.09*Math.sin(x*7+z*4)*Math.cos(y*6-z*3);p.setXYZ(i,x*n,Math.max(-.65,y*n),z*n);}
   g.computeVertexNormals();return g;
 }
-const waterFragment=/*glsl*/`
+export const waterFragment=/*glsl*/`
 uniform float time;
 uniform vec3 shoreShape;
 uniform vec3 deepColor;

@@ -1,0 +1,221 @@
+import {useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode} from 'react';
+import catalog from './catalog.json';
+import patterns from './patterns.json';
+import RoundClose from './RoundClose';
+import './sheep-challenges.css';
+
+// Coordinates are percentages of the full, uncropped catalog photograph.
+const hotspots: Record<string, readonly [pattern: string, x: number, y: number, rx: number, ry: number, clue: string][]> = {
+  r0: [['p0',50,68,22,9,'看看尊腹下半部，找一找兽面的眼睛。'],['p1',53,59,18,4,'在兽面附近找细小的回旋底纹。']],
+  r1: [['p0',63,78,5,12,'看看方鼎靠前的器足上有没有兽面。'],['p1',48,47,11,6,'找方鼎腹部中央反复折转的线条。'],['p2',47,58,13,5,'看方鼎腹部，找一排凸起的小圆点。']],
+  r9: [['p5',49,75,22,12,'瓶腹上一瓣瓣竖排的纹饰像什么？']],
+  r10: [['p6',65,53,8,6,'仔细看右边水池开口外侧的小颗粒。']],
+  r12: [['p7',37,32,10,13,'看看高处那两棵芭蕉，找到展开的叶子。']],
+  r20: [['p0',52,47,11,9,'看双羊背上的方尊，找一张左右对称的脸。']],
+};
+
+type Question = readonly [prompt: string, first: string, second: string, third: string, correct: 0|1|2];
+const questions: Record<string,Question> = {
+  r0:['我的尊肩上有几只卷角羊首？','一只','三只','四只',1],
+  r1:['鼎内铭文里的「羊」指什么？','燃料','器足的形状','族名',2],
+  r2:['要点灯，应该掀起我身上的哪一处？','羊背','羊角','羊蹄',0],
+  r3:['我的细羊毛是怎么表现出来的？','贴上真羊毛','用细线刻在玉上','涂上青釉',1],
+  r4:['掀开我的圆盖，肚子里可以装什么？','墨块','毛笔','研墨用的水',2],
+  r5:['提起彩色提梁后，水会从哪里流出来？','羊首壶嘴','壶盖','壶底',0],
+  r6:['我身上一圈圈的纹饰像什么？','莲瓣','绳索','羽翼',1],
+  r7:['除了当壶嘴的我，另外两个羊首在哪儿？','壶底','壶盖','壶肩',2],
+  r8:['我仰着头时，两只羊角往哪个方向弯？','往后弯','往前伸','向上直立',0],
+  r9:['想找莲瓣纹，要往瓶子的哪里看？','瓶盖','瓶腹','瓶耳',1],
+  r10:['我身旁有几方可以盛水的小池？','一方','三方','两方',2],
+  r11:['我们三只玉羊一起送来什么祝福？','三阳开泰','松鹤延年','五谷丰登',0],
+  r12:['毛笔想竖着放，可以插在哪里？','石座底下','芭蕉树里','羊角之间',1],
+  r13:['我们的羊角保留了玉石的什么颜色？','青蓝色','朱红色','原来的黄色',2],
+  r14:['玉尊底下的器足由什么变成？','三只羊的前足','三只羊的卷角','三片莲瓣',0],
+  r15:['三只塑贴小羊藏在瓶子的哪里？','瓶口上','靠近瓶脚','瓶盖上',1],
+  r16:['碗外三只青花羊的姿态是什么？','三只都在睡觉','三只都在奔跑','站立、行走和回头',2],
+  r17:['我把刻出来的小翅膀藏在哪里？','肚子两侧','两只羊角上','尾巴下',0],
+  r18:['我的眼睛点了什么颜色？','蓝彩','褐彩','白彩',1],
+  r19:['除了背上的牧羊人，我还能帮忙托住什么？','一盏灯','一个小碗','一支毛笔',2],
+  r20:['我和搭档背对背，一起驮着什么？','方尊','砚台','圆碗',0],
+  r21:['我的卷毛是从什么材料里雕出来的？','白玉','竹根','灰陶',1],
+  r22:['我的双胞胎身上，也有怎样的羊毛纹？','长长的直线','一片片莲瓣','一圈套一圈的圆纹',2],
+  r23:['我的年轮一样的细纹藏在哪里？','卷角上','肚子下','耳尖上',0],
+  r24:['哪一点最能帮你认出我这只幼龄羊？','背着牧羊人','还没长角','长着一对大卷角',1],
+  r25:['和另一只同名陶羊比，我的招牌动作是什么？','跪卧不动','低头吃草','扭头张嘴像在喊小羊',2],
+  r26:['怎样认出我这只同名陶羊？','往下弯的卷角和小短腿','翘起的长尾巴','背上的圆盖',0],
+  r27:['我正准备迈出哪条腿？','左前腿','右后腿','左后腿',1],
+  r28:['我和双胞胎石羊摆出了什么姿势？','站立','奔跑','跪卧',2],
+};
+
+const progressKey = 'sheep-challenges-v1';
+const detailIds = Object.entries(hotspots).flatMap(([relic, targets])=>targets.map(([pattern])=>`${relic}:${pattern}`));
+const questionIds = catalog.map(relic=>relic.id);
+type Progress = {details: string[]; answers: string[]};
+
+function readProgress():Progress{
+  try {
+    const saved=JSON.parse(localStorage.getItem(progressKey)??'{}');
+    return {
+      details:detailIds.filter(id=>Array.isArray(saved.details)&&saved.details.includes(id)),
+      answers:questionIds.filter(id=>Array.isArray(saved.answers)&&saved.answers.includes(id)),
+    };
+  } catch {
+    return {details:[],answers:[]};
+  }
+}
+
+export function useSheepChallenges(){
+  const [progress,setProgress]=useState(readProgress);
+  useEffect(()=>{
+    function sync(event:StorageEvent){
+      if(event.key===progressKey||event.key===null)setProgress(readProgress());
+    }
+    window.addEventListener('storage',sync);
+    return ()=>window.removeEventListener('storage',sync);
+  },[]);
+  function record(kind:keyof Progress,id:string){
+    const saved=readProgress();
+    const next={details:[...new Set([...saved.details,...progress.details])],answers:[...new Set([...saved.answers,...progress.answers])]};
+    if(!next[kind].includes(id))next[kind].push(id);
+    localStorage.setItem(progressKey,JSON.stringify(next));
+    setProgress(next);
+  }
+  return {progress,record};
+}
+
+export function ChallengeStatus({progress}:{progress:Progress}){
+  const complete=progress.details.length===detailIds.length&&progress.answers.length===questionIds.length;
+  return <p className="sheep-challenge-status" role="status">
+    <span>{complete?'已通关！':'通关进度'} ·</span>
+    <span className="sheep-challenge-count">纹样细节 {progress.details.length}/{detailIds.length}</span>
+    <span className="sheep-challenge-count">羊羊问答 {progress.answers.length}/{questionIds.length}</span>
+  </p>;
+}
+
+function ChallengeDialog({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){
+  const dialog=useRef<HTMLDialogElement>(null);
+  const titleId=useId();
+  useEffect(()=>{
+    const element=dialog.current;
+    if(element&&!element.open)element.showModal();
+  },[]);
+  return <dialog ref={dialog} className="sheep-challenge-dialog" aria-labelledby={titleId}
+    onClose={onClose} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+    <div className="sheep-challenge-dialog-body">
+      <h2 id={titleId}>{title}</h2>
+      <RoundClose aria-label={`关闭${title}`} onClick={()=>dialog.current?.close()}/>
+      {children}
+    </div>
+  </dialog>;
+}
+
+export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number];details:string[];onFind:(id:string)=>void}){
+  const [open,setOpen]=useState(false);
+  const [aim,setAim]=useState({x:50,y:50});
+  const photo=useRef<HTMLDivElement>(null);
+  const [size,setSize]=useState({width:0,height:0});
+  const [message,setMessage]=useState('');
+  const targets=hotspots[relic.id]??[];
+  const remaining=targets.filter(([id])=>!details.includes(`${relic.id}:${id}`));
+  useEffect(()=>{
+    const element=photo.current;
+    if(!open||!element)return;
+    const observer=new ResizeObserver(([entry])=>setSize({width:entry.contentRect.width,height:entry.contentRect.height}));
+    observer.observe(element);
+    return ()=>observer.disconnect();
+  },[open]);
+  if(!targets.length)return null;
+
+  function locate(x:number,y:number){
+    const hit=remaining.find(([,cx,cy,rx,ry])=>Math.abs(x-cx)<=rx&&Math.abs(y-cy)<=ry);
+    if(!hit){setMessage(remaining.length?'这里还没有找到新纹样，换个位置试试。':'这张照片的纹样已找齐。');return;}
+    const name=patterns.find(pattern=>pattern.id===hit[0])?.name;
+    onFind(`${relic.id}:${hit[0]}`);
+    setMessage(`找到${name}了！可以打开它的介绍。`);
+  }
+
+  function moveLens(event:PointerEvent<HTMLDivElement>){
+    const bounds=event.currentTarget.getBoundingClientRect();
+    setAim({x:100*(event.clientX-bounds.left)/bounds.width,y:100*(event.clientY-bounds.top)/bounds.height});
+  }
+
+  return <section className="pattern-hunt">
+    <button type="button" className="portal-cta" aria-haspopup="dialog" onClick={()=>setOpen(true)}>🔍 用放大镜找纹样 · {targets.length-remaining.length}/{targets.length}</button>
+    {open&&<ChallengeDialog title="用放大镜找纹样" onClose={()=>setOpen(false)}>
+      <p>在照片上拖动放大镜，找到纹样后点击确认。也可用方向键移动，按 Enter 确认。</p>
+      <div ref={photo} className="pattern-hunt-photo" tabIndex={0} role="group" aria-label="文物照片与放大镜"
+        onPointerDown={moveLens}
+        onPointerMove={moveLens}
+        onClick={event=>{
+          const bounds=event.currentTarget.getBoundingClientRect();
+          locate(100*(event.clientX-bounds.left)/bounds.width,100*(event.clientY-bounds.top)/bounds.height);
+        }}
+        onKeyDown={event=>{
+          const steps:Record<string,readonly [number,number]>={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]};
+          if(event.key==='Enter'){event.preventDefault();locate(aim.x,aim.y);}
+          const step=steps[event.key];
+          if(step){
+            event.preventDefault();
+            setAim(({x,y})=>({x:Math.max(0,Math.min(100,x+step[0])),y:Math.max(0,Math.min(100,y+step[1]))}));
+          }
+        }}>
+        <img src={relic.image} alt={relic.name} draggable={false}/>
+        <span aria-hidden="true" className="pattern-hunt-lens" style={{
+          '--lens-x':`${aim.x}%`,'--lens-y':`${aim.y}%`,backgroundImage:`url("${relic.image}")`,
+          backgroundSize:`${size.width*2}px ${size.height*2}px`,
+          backgroundPosition:`${42-size.width*aim.x/50}px ${42-size.height*aim.y/50}px`,
+        } as CSSProperties}/>
+      </div>
+      <p role="status">{message||remaining[0]?.[5]||'这张照片的纹样已找齐。'}</p>
+      {message&&remaining.length>0&&<p>找纹样提示 · {remaining[0][5]}</p>}
+    </ChallengeDialog>}
+  </section>;
+}
+
+export function canFindPattern(relic:string,pattern:string){
+  return hotspots[relic]?.some(([id])=>id===pattern)??false;
+}
+
+export function SheepQuestion({id,progress,onCorrect}:{id:string;progress:Progress;onCorrect:()=>void}){
+  const [open,setOpen]=useState(false);
+  const [wrong,setWrong]=useState<number|null>(null);
+  const [celebrating,setCelebrating]=useState(false);
+  useEffect(()=>{
+    if(!celebrating)return;
+    const timer=window.setTimeout(()=>setCelebrating(false),1200);
+    return ()=>window.clearTimeout(timer);
+  },[celebrating,id]);
+  const question=questions[id];
+  if(!question)return null;
+  const [prompt,first,second,third,correct]=question;
+  const solved=progress.answers.includes(id);
+  return <section className="sheep-question">
+    <button className="sheep-dialog-action" type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}>{solved?'✓ 羊羊问答已完成':'羊羊问答'}</button>
+    {open&&<ChallengeDialog title="「羊羊问答」" onClose={()=>{setOpen(false);setCelebrating(false);}}>
+      <p>Q: {prompt}</p>
+      <div className="sheep-question-options">
+        {[first,second,third].map((answer,index)=><button key={answer} type="button" disabled={solved}
+          aria-pressed={solved?index===correct:wrong===index}
+          onClick={()=>{
+            if(index!==correct){setWrong(index);return;}
+            setWrong(null);
+            setCelebrating(true);
+            onCorrect();
+          }}>{answer}</button>)}
+      </div>
+      <p role="status">{solved?'答对啦！':wrong!==null?'再看看我的照片和档案，试一次吧。':''}</p>
+      {celebrating&&<div className="sheep-question-confetti" aria-hidden="true">
+        {Array.from({length:20},(_,index)=>{
+          const spread=index%10-4.5;
+          return <span key={index} style={{
+            '--confetti-x':`${spread*5}vw`,
+            '--confetti-rise':`${36+(index*17)%64}px`,
+            '--confetti-turn':`${(index%2===0?1:-1)*(210+index*19)}deg`,
+            animationDelay:`${(index*11)%110}ms`,
+          } as CSSProperties}/>;
+        })}
+      </div>}
+      <p className="sheep-question-progress">问答进度：{progress.answers.length}/{questionIds.length}</p>
+    </ChallengeDialog>}
+  </section>;
+}

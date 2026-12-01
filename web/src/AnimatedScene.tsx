@@ -18,7 +18,40 @@ export default function AnimatedScene({index}:{index:number}){
  {index<2&&<><ellipse cx="500" cy="418" rx="115" ry="9" fill="#a1ad8b" opacity=".12"/><g className="fine-card-stack" fill="#ede4cc" stroke="#c2bd96" strokeWidth="1.5"><rect x="383" y="82" width="234" height="316" rx="20" transform="rotate(-9 500 240)"/><rect x="383" y="82" width="234" height="316" rx="20" transform="rotate(7 500 240)"/></g><g className="fine-card"><rect x="383" y="82" width="234" height="316" rx="20" fill={fill('paper')} stroke="#9aa577" strokeWidth="2"/><rect x="394" y="93" width="212" height="294" rx="14" fill="none" stroke="#c6b887"/><path d="M407 131v-24h24m138 0h24v24M407 348v24h24m138 0h24v-24" fill="none" stroke="#bca56a" strokeWidth="2"/><ellipse cx="500" cy="238" rx="85" ry="99" fill="none" stroke="#c5c9a4" strokeDasharray="2 7"/><g transform="translate(500 238) scale(.165)" color="#798b58"><SheepLine/></g><g fill="none" stroke="#b49d68" strokeWidth="1.5"><path d="M454 139q22-19 38-4 8 9-2 12-12 3-12-7m68-1q-22-19-38-4-8 9 2 12 12 3 12-7M454 340q22 19 38 4 8-9-2-12-12-3-12 7m68 1q-22 19-38 4-8-9 2-12 12-3 12 7"/><path d="m500 117 5 6-5 6-5-6Zm0 236 5 6-5 6-5-6Z" fill="#c2ac75"/></g></g></>}
  {index===0&&<><g className="fine-cloud-left" color="#e8e4d3"><Cloud x={210} y={155} s={1.65}/><Cloud x={217} y={280} s={1.9}/></g><g className="fine-cloud-right" color="#efdfc5"><Cloud x={774} y={182} s={1.75}/><Cloud x={787} y={318} s={1.8}/></g><g className="fine-cloud-front" color="#f5ecd9"><Cloud x={450} y={360} s={1.4}/></g></>}
  {index===2&&<IntroWater/>}
- {index===3&&<><ellipse cx="500" cy="407" rx="200" ry="14" fill="#b2b99c" opacity=".18"/><g className="fine-kiln"><g className="fine-kiln-glow"><ellipse cx="500" cy="300" rx="200" ry="170" fill={fill('fireglow')}/></g><path d="M355 389V250q0-102 108-118v-34h74v34q108 16 108 118v139Z" fill={fill('clay')} stroke="#a49d78" strokeWidth="2"/><path d="M368 380V250q0-93 104-106" fill="none" stroke="#f5e9ce" strokeWidth="3"/><ellipse cx="500" cy="98" rx="37" ry="8" fill="#f1e5c9" stroke="#a49d78" strokeWidth="2"/><ellipse cx="500" cy="99" rx="26" ry="3" fill="#9b9577"/><g stroke="#b5a887" strokeWidth="1.5" fill="none"><path d="M359 278h56m170 0h57M356 326h60m169 0h59M383 194h66m106 0h63M366 237h46m177 0h47M391 278v47m218-47v47M402 194v42m195-42v42"/></g><path d="M408 389V284a92 92 0 0 1 184 0v105Z" fill="#eddbb9" stroke="#b3a27c" strokeWidth="2"/><path d="M430 389V285a70 70 0 0 1 140 0v104Z" fill="#655e4c" stroke="#a6916c" strokeWidth="2"/><g stroke="#b8a783" strokeWidth="2"><path d="m410 272 21 5m-12-28 20 12m-6-33 16 17m6-32 12 20m10-27 6 21m17-24v22m23-20-6 22m27-13-12 20m23-7-16 18m27 3-20 12m28 12-22 5"/></g><ellipse cx="500" cy="362" rx="65" ry="28" fill="#e6a153" opacity=".18"/><g stroke="#82704d" strokeWidth="9" strokeLinecap="round"><path d="m455 378 88-10m-82-6 78 19"/></g><g className="fine-flames"><path d="M461 373C437 346 467 328 476 290c20 23 1 39 19 45 10-17 26-27 24-51 39 43 56 71 21 93Z" fill="#d89346"/><path className="fine-inner-flame" d="M480 375q-25-23 8-55 0 23 16 24l16-24q28 42-3 57Z" fill="#f2c470"/><path d="M491 375q-13-16 9-31 1 12 12 17 5 15-12 17Z" fill="#fff0b3"/></g><g className="fine-embers" fill="#efc17a"><circle cx="474" cy="319" r="2"/><circle cx="526" cy="309" r="1.5"/><circle cx="512" cy="336" r="2"/></g><path d="M350 390h300v13H350Z" fill="#cabb96" stroke="#a69d78" strokeWidth="2"/><g className="fine-smoke" fill="none" stroke="#d0d3c0" strokeWidth="3" strokeLinecap="round"><path d="M488 79q-20-17 0-36t-3-27m26 65q17-17 0-34"/></g></g><g fill="#e8ddbf" stroke="#a6a07c" strokeWidth="1.5"><path d="M680 399q-17-39 6-48v-10h27v10q24 12 7 48Z"/><ellipse cx="700" cy="341" rx="14" ry="4"/><path d="M291 399q-17-25 1-37h25q17 13 0 37Z"/></g></>}
+ {index===3&&<g>
+   <defs><clipPath id={id("lens")}><circle r="60"/></clipPath></defs>
+   <ellipse cx="500" cy="361" rx="103" ry="11" fill="#a1ad8b" opacity=".16"/>
+   {[{x:376,y:344,scale:.8,color:'#dfbb97'},{x:624,y:347,scale:.62,color:'#c99d7e'}].map(jar=>
+     <g key={jar.x} transform={`translate(${jar.x} ${jar.y}) scale(${jar.scale})`} stroke="#97705a" strokeWidth="3" strokeLinejoin="round">
+       <ellipse cy="4" rx="32" ry="5" fill="#a1ad8b" opacity=".16" stroke="none"/>
+       <path d="M-13-63h26l-1 14c0 8 18 12 20 28 3 17-8 24-32 24s-35-7-32-24c2-16 20-20 20-28Z" fill={jar.color}/>
+       <ellipse cy="-63" rx="14" ry="4.5" fill="#a67d63"/>
+     </g>)}
+   <g id={id("relic")} transform="translate(500 242) scale(.70)" stroke="#8f614b" strokeWidth="4" strokeLinejoin="round">
+     <path d="M-54-119q54 16 108 0l-7 36c0 15 14 25 34 45 51 50 42 121 4 157-41 30-129 30-170 0-38-36-47-107 4-157 20-20 34-30 34-45Z" fill="#e5b48a"/>
+     <ellipse cy="-119" rx="56" ry="10" fill="#ae7759"/>
+     <ellipse cy="-119" rx="43" ry="4" fill="#79503f" stroke="none"/>
+     <path d="M-80-39q80 22 160 0M-102 9q102 22 204 0M-97 83q97 26 194 0" fill="none" stroke="#ad7356"/>
+     {[-64,0,64].map(x=><path key={x} transform={`translate(${x} 45)`}
+       d="M-23 11q12-24 24 0 12-17 23-3M-19 17q12 4 19-6 8 10 19 6M0 9C-10 0-9-10 0-18 9-10 10 0 0 9Z"
+       fill="none" stroke="#855847" strokeLinecap="round"/>)}
+     <path d="M-39-70q39 10 78 0M-65 112q65 14 130 0" fill="none" stroke="#f5d9ad" strokeLinecap="round"/>
+   </g>
+   <g transform="translate(500 272)">
+     <g className="intro-lens-sweep">
+       <path d="M46 46L95 101" stroke="#75593f" strokeWidth="18" strokeLinecap="round"/>
+       <circle r="63" fill="#f7f1df"/>
+       <g clipPath={fill("lens")}>
+         <g className="intro-lens-image">
+           <use href={"#"+id("relic")} transform="scale(1.4) translate(-500 -272)"/>
+         </g>
+       </g>
+       <circle r="63" fill="none" stroke="#8a704d" strokeWidth="8"/>
+       <circle r="58" fill="none" stroke="#d5c198" strokeWidth="2"/>
+       <path d="M-46 -23Q-38 -42 -20 -48" fill="none" stroke="#fffdf4" strokeOpacity=".72" strokeWidth="4" strokeLinecap="round"/>
+     </g>
+   </g>
+ </g>}
  </svg>
 }
 

@@ -35,7 +35,7 @@ export function peonyParts(config:PeonyBedConfig){
     cores.push({position:head.clone().add(new T.Vector3(0,.09*r,0).applyQuaternion(qHead)),quaternion:qHead.clone(),scale:new T.Vector3(r*.23,r*.11,r*.23),color:'#d6b861'});
     calyxes.push({position:head.clone().add(new T.Vector3(0,-.09*r,0).applyQuaternion(qHead)),quaternion:qHead.clone(),scale:new T.Vector3(r*.16,r*.09,r*.16),color:config.leafColor});
     for(let node=0;node<5;node++){
-      const a=node*2.399+rand(node+251)*.4,y=.1+node*plant.height*.105;
+      const a=node*2.399+rand(node+251)*.4,y=.025+node*.006;
       const origin=new T.Vector3(x,y,z),tip=origin.clone().add(new T.Vector3(Math.cos(a)*r*.65,.03,Math.sin(a)*r*.65));
       branches.push(taperedBranch([origin,origin.clone().lerp(tip,.5).add(new T.Vector3(0,.025,0)),tip],.007,.003));
       for(let leaflet=-1;leaflet<=1;leaflet++){

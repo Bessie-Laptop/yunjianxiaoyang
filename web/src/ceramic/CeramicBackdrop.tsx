@@ -3,21 +3,31 @@ import {useFrame} from '@react-three/fiber';
 import * as T from 'three';
 import {toWorld} from './config';
 
-type Ridge={v:number;width:number;depth:number;base:number;profile:number[];color:string};
+type Ridge={v:number;width:number;depth:number;base:number;profile:number[];color:string;foothillFadeHeight?:number};
 const ridges:Ridge[]=[
   {v:-10.1,width:5.4,depth:2.4,base:-2.2,profile:[0,.9,1.6,1.8,2.6,2.3,3.5,4.2,4.6,4.3,3.8,3.1,2.4,2.7,1.9,1.3,.8,0],color:'#b2cbd0'},
   {v:-8.4,width:4.9,depth:2.5,base:-1.2,profile:[0,.6,1.1,1.9,2.1,2.7,3.2,3.4,4.1,4.2,3.9,3.2,2.5,2.8,1.9,1.6,.8,0],color:'#7faeb8'},
   {v:-6.9,width:4.6,depth:1.6,base:-.65,profile:[0,.2,.6,.7,.9,.6,.9,1.45,1.2,.7,.85,1.2,1.05,.6,.7,.5,.2,0],color:'#b1bda0'},
 ];
-export function mountainGeometry(config:Ridge){
+export function mountainGeometry(config:Ridge,smooth=false,taperShoulders=smooth){
   const curve=new T.CatmullRomCurve3(config.profile.map((h,i)=>new T.Vector3((i/(config.profile.length-1)*2-1)*config.width,config.base+h,0)));
-  const p:number[]=[],colors:number[]=[],ix:number[]=[],n=110,rows=8;
+  const p:number[]=[],colors:number[]=[],ix:number[]=[],n=smooth?180:110,rows=smooth?24:8;
   for(let j=0;j<=rows;j++)for(let i=0;i<=n;i++){
     const crest=curve.getPoint(i/n),t=j/rows,weight=Math.pow(Math.sin(t*Math.PI),.7);
-    const v=config.v+(t-.5)*config.depth,y=config.base+(crest.y-config.base)*weight+.02*Math.sin(crest.x*11)*weight,[x,z]=toWorld(crest.x,v);
+    const relief=smooth?0:.02*Math.sin(crest.x*11)*weight;
+    const v=config.v+(t-.5)*config.depth,y=config.base+(crest.y-config.base)*weight+relief;
+    const shoulder=Math.abs(crest.x)/config.width;
+    const taper=taperShoulders?.18*T.MathUtils.smoothstep(shoulder,.58,1)*(1-T.MathUtils.smoothstep(t,0,1)):0;
+    const [x,z]=toWorld(crest.x*(1-taper),v);
     p.push(x,y,z);
-    const shade=.88+.12*Math.sin(t*Math.PI)+.045*Math.sin(crest.x*3+t*5);
-    const c=new T.Color(config.color).multiplyScalar(shade);c.lerp(new T.Color('#e8ebdc'),(1-weight)*.36);const a=Math.min(1,weight*2.0)*Math.min(1,(1-Math.abs(crest.x)/config.width)*5);colors.push(c.r,c.g,c.b,a);
+    const shade=.88+.12*Math.sin(t*Math.PI)+(smooth?0:.045*Math.sin(crest.x*3+t*5));
+    const c=new T.Color(config.color).multiplyScalar(shade);c.lerp(new T.Color('#e8ebdc'),(1-weight)*.36);
+    const edgePosition=Math.abs(crest.x)/config.width;
+    const foothillFade=T.MathUtils.smoothstep(crest.y-config.base,0,config.foothillFadeHeight??(taperShoulders?.48:.8));
+    const edgeFade=smooth
+      ?T.MathUtils.lerp(1,foothillFade,T.MathUtils.smoothstep(edgePosition,.62,.9))
+      :T.MathUtils.clamp((1-edgePosition)*5,0,1);
+    const a=Math.min(1,weight*2.0)*edgeFade;colors.push(c.r,c.g,c.b,a);
     if(j<rows&&i<n){const a=j*(n+1)+i;ix.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,4));g.setIndex(ix);g.computeVertexNormals();return g;
@@ -59,7 +69,7 @@ function DistantKiln({motion}:{motion:boolean}){
 }
 
 export default function CeramicBackdrop({motion}:{motion:boolean}){
-  const mountains=useMemo(()=>ridges.map(mountainGeometry),[]),fog=useMemo(fogTexture,[]);
+  const mountains=useMemo(()=>ridges.map(ridge=>mountainGeometry(ridge)),[]),fog=useMemo(fogTexture,[]);
   useEffect(()=>()=>{mountains.forEach(g=>g.dispose());fog.dispose()},[mountains,fog]);
   return <group name="DistantMountains">
     {mountains.map((g,i)=><mesh key={i} geometry={g}><meshBasicMaterial vertexColors transparent depthWrite={false} side={T.DoubleSide}/></mesh>)}

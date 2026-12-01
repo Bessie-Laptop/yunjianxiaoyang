@@ -1,0 +1,27 @@
+/* Page chrome follows each landscape's season and material. */
+.base-study{--page:#f4f1e7;--panel:#fffaf0;--ink:#536647;--muted:#7d896e;--line:#d8dfca;--selected:#e1e9d2;--accent:#6d8553}
+.season-jade{--page:#faf0dc;--panel:#fff6e4;--ink:#75603f;--muted:#99835d;--line:#e5d6b6;--selected:#eddebb;--accent:#927442}
+.season-ceramic{--page:#edf3ed;--panel:#f5faf5;--ink:#466b65;--muted:#7b9890;--line:#cddfd7;--selected:#d8e9df;--accent:#54877b}
+.season-stone{--page:#faf1e2;--panel:#fff7e9;--ink:#796344;--muted:#9b8766;--line:#e4d5b9;--selected:#eddfbe;--accent:#9c7c45}
+.season-bronze{--page:#f8fbfc;--panel:#ffffff;--ink:#4f686d;--muted:#83979d;--line:#dce6ea;--selected:#e2edf0;--accent:#64858b}
+.ceramic-study,.base-study{background:var(--page);color:var(--ink)}
+.ceramic-study .creek-header,.ceramic-study .creek-footer,.base-study .study-header,.base-study .study-footer{background:var(--page);border-color:var(--line);color:var(--muted)}
+.ceramic-study .creek-brand,.ceramic-study .creek-title,.base-study .study-brand,.base-study .study-title{color:var(--ink)}
+.ceramic-study .creek-title p,.ceramic-study .creek-title>span,.ceramic-study .creek-category,.ceramic-study .creek-help,.ceramic-study .creek-bottom,.ceramic-study .scene-home,.base-study .study-title p,.base-study .study-title>span,.base-study .study-help,.base-study .study-caption,.base-study .study-brand span{color:var(--muted)}
+.ceramic-study .scene-nav,.base-study .scene-nav{border-color:var(--line);background:var(--panel)}
+.ceramic-study .scene-nav a,.base-study .scene-nav a{color:var(--muted)}
+.ceramic-study .scene-nav a.active,.base-study .scene-nav a.active{background:var(--selected);color:var(--ink)}
+.ceramic-study .creek-controls,.ceramic-study .creek-reference,.base-study .study-controls,.base-study .reservation-toggle,.base-study .scene-color-control,.base-study .peony-angle-controls,.base-study .plant-detail-buttons button{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.ceramic-study .creek-controls button,.base-study button{color:var(--ink);border-color:var(--line)}
+.ceramic-study .creek-controls button:hover,.base-study button:hover,.base-study button.selected{background:var(--selected)}
+.ceramic-study .creek-status,.base-study .study-caption i{background:var(--accent)}
+.base-study input{accent-color:var(--accent)}
+.ceramic-study .creek-brand small,.ceramic-study .creek-title i,.ceramic-study .creek-bottom>div:first-child,.ceramic-study .creek-inspector p,.ceramic-study .creek-reference p{color:var(--muted)}
+.ceramic-study .creek-title i,.ceramic-study .creek-extra-buttons{border-color:var(--line)}
+.ceramic-study .creek-inspector summary,.ceramic-study .creek-inspector>div,.ceramic-study .creek-reference>button{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.ceramic-study .creek-inspector button{border-color:var(--line);color:var(--ink)}
+.ceramic-study .creek-inspector button.active,.ceramic-study .creek-inspector button:hover{background:var(--selected)}
+.ceramic-study .creek-controls>span{background:var(--line)}
+.season-ceramic .creek-reference-backdrop{background:#466b6540}
+/* All five landscapes share a clear lower edge without an operation bar. */
+.base-study .study-controls,.ceramic-study .creek-bottom{display:none}

@@ -1,11 +1,51 @@
 import {meadowStoneMaterial} from './meadowStoneMaterial';
-import {RockMoss} from './MeadowSurface';
+import {meadowDryness} from './MeadowSurface';
 import {useMemo,useEffect,useRef} from 'react';
 import {useFrame} from '@react-three/fiber';
 import {random} from '../landscape/layout';
 import * as T from 'three';
 export function BarkBranch({a,b,r}:{a:T.Vector3;b:T.Vector3;r:number}){const geometry=useMemo(()=>{const delta=b.clone().sub(a),bend=new T.Vector3(-delta.z,.03,delta.x).normalize().multiplyScalar(delta.length()*.07);const curve=new T.CatmullRomCurve3([a,a.clone().lerp(b,.32).add(bend),a.clone().lerp(b,.7).addScaledVector(bend,.7),b]);const g=new T.TubeGeometry(curve,14,r,14,false),pos=g.attributes.position;for(let i=0;i<pos.count;i++){const ring=Math.floor(i/15),t=ring/14,center=curve.getPoint(t),v=new T.Vector3().fromBufferAttribute(pos,i).sub(center);v.multiplyScalar((1-.42*t)*(1+.07*Math.sin(i%15*3.1+ring*.4)));pos.setXYZ(i,center.x+v.x,center.y+v.y,center.z+v.z)}g.computeVertexNormals();return g},[a,b,r]);const bark=useMemo(()=>{const canvas=document.createElement('canvas');canvas.width=128;canvas.height=256;const ctx=canvas.getContext('2d')!;ctx.fillStyle='#a48761';ctx.fillRect(0,0,128,256);for(let i=0;i<100;i++){ctx.strokeStyle=i%2?'#8c704e':'#b59b73';ctx.lineWidth=.5+i%3*.4;ctx.beginPath();const x=i*17.13%128;ctx.moveTo(x,0);for(let y=0;y<=256;y+=8)ctx.lineTo(x+Math.sin(y*.035+i)*2,y);ctx.stroke()}const t=new T.CanvasTexture(canvas);t.wrapS=t.wrapT=T.RepeatWrapping;return t},[]);return <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial map={bark} bumpMap={bark} bumpScale={.035} roughness={1}/></mesh>}
-export function GoldenGround(){const data=useMemo(()=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const ctx=canvas.getContext('2d')!;ctx.fillStyle='#d6b35e';ctx.fillRect(0,0,512,512);let seed=76;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<42000;i++){ctx.fillStyle=['#c5a051','#e1c476','#edd28c','#ceb063'][i%4];ctx.globalAlpha=.2+rnd()*.3;ctx.fillRect(rnd()*512,rnd()*512,.6+rnd()*2,.5+rnd()*1.5)}const t=new T.CanvasTexture(canvas);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(5,5);t.colorSpace=T.SRGBColorSpace;return t},[]);return <mesh rotation={[-Math.PI/2,0,0]} position={[0,.012,0]} receiveShadow><planeGeometry args={[10.8,10.8,1,1]}/><meshStandardMaterial map={data} bumpMap={data} bumpScale={.065} roughness={1}/></mesh>}
+export function GoldenGround(){
+  const {map,bump}=useMemo(()=>{
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=512;
+    const ctx=tile.getContext('2d')!;
+    ctx.fillStyle='#d6b35e';
+    ctx.fillRect(0,0,512,512);
+    for(let i=0;i<42000;i++){
+      ctx.fillStyle=['#c5a051','#e1c476','#edd28c','#ceb063'][i%4];
+      ctx.globalAlpha=.2+random(i*7+76)*.3;
+      ctx.fillRect(random(i*11+21)*512,random(i*13+17)*512,.6+random(i*17+9)*2,.5+random(i*19+7)*1.5);
+    }
+    const ground=document.createElement('canvas');
+    ground.width=ground.height=1536;
+    const groundCtx=ground.getContext('2d')!;
+    const tileSize=ground.width/5;
+    for(let z=0;z<5;z++)for(let x=0;x<5;x++)groundCtx.drawImage(tile,x*tileSize,z*tileSize,Math.ceil(tileSize),Math.ceil(tileSize));
+
+    const patches=document.createElement('canvas');
+    patches.width=patches.height=96;
+    const patchCtx=patches.getContext('2d')!;
+    const pixels=patchCtx.createImageData(96,96);
+    for(let z=0;z<96;z++)for(let x=0;x<96;x++){
+      const offset=(z*96+x)*4;
+      pixels.data.set([184,148,103,Math.round(90*meadowDryness((x+.5)/96*10.8-5.4,(z+.5)/96*10.8-5.4))],offset);
+    }
+    patchCtx.putImageData(pixels,0,0);
+    groundCtx.drawImage(patches,0,0,ground.width,ground.height);
+    const map=new T.CanvasTexture(ground);
+    map.colorSpace=T.SRGBColorSpace;
+    const bump=new T.CanvasTexture(tile);
+    bump.wrapS=bump.wrapT=T.RepeatWrapping;
+    bump.repeat.set(5,5);
+    return {map,bump};
+  },[]);
+  useEffect(()=>()=>{map.dispose();bump.dispose()},[map,bump]);
+  return <mesh rotation={[-Math.PI/2,0,0]} position={[0,.012,0]} receiveShadow>
+    <planeGeometry args={[10.8,10.8]}/>
+    <meshStandardMaterial map={map} bumpMap={bump} bumpScale={.065} roughness={1}/>
+  </mesh>;
+}
 export function Wheat({motion=true}:{motion?:boolean}){
  const stem=useRef<T.InstancedMesh>(null),heads=useRef<T.InstancedMesh>(null),leaves=useRef<T.InstancedMesh>(null),time=useRef(0);
  const data=useMemo(()=>{
@@ -51,5 +91,13 @@ const rockFissures:Fissure[][]=[
  [{points:[[-.48,.70,-.33],[-.10,.70,-.02],[.29,.70,.19],[.56,.2,.66]],width:.024,depth:.095},{points:[[-.10,.70,-.02],[-.12,.5,.70]],width:.012,depth:.05}],
  [{points:[[-.28,.70,-.44],[.04,.70,-.08],[.27,.5,.57]],width:.014,depth:.045}]
 ];
-export function SmoothRock({position,scale,variant=0,moss=false}:{moss?:boolean;position:[number,number,number];scale:[number,number,number];variant?:number}){const geometry=useMemo(()=>{const g=new T.SphereGeometry(1,144,96),p=g.attributes.position,colors:number[]=[];const paths=rockFissures[variant].slice(0,1);for(let i=0;i<p.count;i++){const v=new T.Vector3().fromBufferAttribute(p,i),originalY=v.y;const noise=1+.14*Math.sin(v.x*4.6+v.z*3)*Math.cos(v.y*4)+.055*Math.sin(v.z*11+v.x*7),level=Math.max(-.45,originalY),taper=1-.12*(level+.45)/1.45;v.x*=noise*taper;v.z*=noise*taper;v.y=Math.max(-.2,.18+(originalY>0?.56*Math.pow(originalY,.72):originalY*.4));v.y+=Math.max(0,originalY)*(.07*Math.sin(v.x*7+v.z*3)+.045*Math.cos(v.z*9));let depth=0,shade=0;for(const path of paths)for(let j=1;j<path.points.length;j++){const a=new T.Vector3(...path.points[j-1]),b=new T.Vector3(...path.points[j]),ab=b.clone().sub(a),t=T.MathUtils.clamp(v.clone().sub(a).dot(ab)/ab.lengthSq(),0,1),near=a.addScaledVector(ab,t),d=v.distanceTo(near),endT=(j-1+t)/(path.points.length-1),width=path.width*.85*(.45+.55*Math.sin(Math.PI*endT)),cut=Math.exp(-Math.pow(d/width,2));if(cut*path.depth*.8>depth){depth=cut*path.depth*.8;shade=cut}}const normal=new T.Vector3(v.x,originalY>.4?1:Math.max(-.2,originalY),v.z).normalize();v.addScaledVector(normal,-depth);p.setXYZ(i,v.x,v.y,v.z);const col=new T.Color('#c9bfa7').lerp(new T.Color('#a99f88'),.24+.18*Math.sin(v.x*12+v.z*8+v.y*19)).multiplyScalar(1-shade*.35);if(moss){const spread=.62+.19*Math.sin(v.x*9+v.z*5)+.12*Math.cos(v.z*13-v.x*4),coat=T.MathUtils.smoothstep(v.y,.40,.66)*T.MathUtils.smoothstep(spread,.57,.76)*(1-shade*.75);col.lerp(new T.Color('#637f72').lerp(new T.Color('#8ca695'),.5+.5*Math.sin(v.x*15+v.z*11)),coat);v.addScaledVector(normal,coat*(.018+.009*Math.sin(v.x*43)*Math.cos(v.z*39)));p.setXYZ(i,v.x,v.y,v.z)}colors.push(col.r,col.g,col.b)}g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g},[variant,moss]);const material=useMemo(meadowStoneMaterial,[]);useEffect(()=>()=>geometry.dispose(),[geometry]);useEffect(()=>()=>material.dispose(),[material]);return <group position={[position[0],.012+scale[1]*.2,position[2]]} scale={scale} rotation={[0,.4,0]}><mesh geometry={geometry} material={material} castShadow receiveShadow/>{moss&&<RockMoss surface={geometry}/>}</group>}
+export function SmoothRock({position,scale,variant=0,greenPatches=false}:{greenPatches?:boolean;position:[number,number,number];scale:[number,number,number];variant?:number}){const geometry=useMemo(()=>{const g=new T.SphereGeometry(1,144,96),p=g.attributes.position,colors:number[]=[],weathering:number[]=[];const paths=rockFissures[variant].slice(0,1);for(let i=0;i<p.count;i++){const v=new T.Vector3().fromBufferAttribute(p,i),originalY=v.y;const noise=1+.14*Math.sin(v.x*4.6+v.z*3)*Math.cos(v.y*4)+.055*Math.sin(v.z*11+v.x*7),level=Math.max(-.45,originalY),taper=1-.12*(level+.45)/1.45;v.x*=noise*taper;v.z*=noise*taper;v.y=Math.max(-.2,.18+(originalY>0?.56*Math.pow(originalY,.72):originalY*.4));v.y+=Math.max(0,originalY)*(.07*Math.sin(v.x*7+v.z*3)+.045*Math.cos(v.z*9));let depth=0,shade=0;for(const path of paths)for(let j=1;j<path.points.length;j++){const a=new T.Vector3(...path.points[j-1]),b=new T.Vector3(...path.points[j]),ab=b.clone().sub(a),t=T.MathUtils.clamp(v.clone().sub(a).dot(ab)/ab.lengthSq(),0,1),near=a.addScaledVector(ab,t),d=v.distanceTo(near),endT=(j-1+t)/(path.points.length-1),width=path.width*.85*(.45+.55*Math.sin(Math.PI*endT)),cut=Math.exp(-Math.pow(d/width,2));if(cut*path.depth*.8>depth){depth=cut*path.depth*.8;shade=cut}}const normal=new T.Vector3(v.x,originalY>.4?1:Math.max(-.2,originalY),v.z).normalize();v.addScaledVector(normal,-depth);p.setXYZ(i,v.x,v.y,v.z);const col=new T.Color('#c9bfa7').lerp(new T.Color('#a99f88'),.24+.18*Math.sin(v.x*12+v.z*8+v.y*19)).multiplyScalar(1-shade*.35);const belowCrest=1-T.MathUtils.smoothstep(originalY,.62,.84);const foregroundRock=variant===2||variant===3;let coat=0;if(greenPatches||foregroundRock){const spread=.58+.22*Math.sin(v.x*5.8+.4)*Math.cos(v.z*6.3-.5)+.13*Math.sin(v.x*11.5-v.z*9.1)*Math.cos(v.z*8.2+v.x*2.1);coat=T.MathUtils.smoothstep(v.y,.26,.54)*T.MathUtils.smoothstep(spread,.38,.68)*(1-shade*.75)*belowCrest*(greenPatches?1:.57);const greenStone=new T.Color('#88906a').lerp(new T.Color('#a9ad84'),.5+.5*Math.sin(v.x*15+v.z*11));greenStone.lerp(new T.Color('#b7bb90'),T.MathUtils.smoothstep(v.y,.51,.74)*.38);col.lerp(greenStone,coat)}
+      const groovePattern=.58+.24*Math.sin(v.x*29+v.y*13)*Math.cos(v.z*24-v.y*8)+.12*Math.sin(v.z*39+v.x*17);
+      const grooveCoverage=foregroundRock
+        ?T.MathUtils.smoothstep(shade,.07,.46)
+        :T.MathUtils.smoothstep(shade,.16,.68);
+      const recess=foregroundRock?Math.max(belowCrest,T.MathUtils.smoothstep(depth,.014,.045)):belowCrest;
+      const grooveMoss=grooveCoverage*T.MathUtils.smoothstep(groovePattern,.37,.68)*recess;
+      col.lerp(new T.Color('#88936a'),grooveMoss*(foregroundRock?.92:.76));
+      weathering.push(Math.max(coat,grooveMoss));colors.push(col.r,col.g,col.b)}g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setAttribute('stoneWeathering',new T.Float32BufferAttribute(weathering,1));g.computeVertexNormals();return g},[variant,greenPatches]);const material=useMemo(meadowStoneMaterial,[]);useEffect(()=>()=>geometry.dispose(),[geometry]);useEffect(()=>()=>material.dispose(),[material]);return <group position={[position[0],.012+scale[1]*.2,position[2]]} scale={scale} rotation={[0,.4,0]}><mesh geometry={geometry} material={material} castShadow receiveShadow/></group>}
 

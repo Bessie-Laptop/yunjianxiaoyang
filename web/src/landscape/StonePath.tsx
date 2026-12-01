@@ -4,7 +4,7 @@ import type {BaseConfig,PathConfig} from './config';
 import {random} from './layout';
 import {pathGeometry} from './pathGeometry';
 
-function surfaceMaps(){
+export function surfaceMaps(){
   const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d')!;
   g.fillStyle='#d9d5c7';g.fillRect(0,0,512,512);
   for(let i=0;i<90;i++){
@@ -29,7 +29,7 @@ export default function StonePath({config,groundY,base}:{config:PathConfig;groun
     <mesh geometry={geometry.verge}><shaderMaterial transparent depthWrite={false} uniforms={vergeUniforms}
       vertexShader={'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'}
       fragmentShader={'uniform vec3 tint;varying vec2 vUv;void main(){float edge=abs(vUv.y*2.-1.);float fleck=.78+.22*sin(vUv.x*321.+sin(vUv.y*83.));float alpha=(1.-smoothstep(.65,1.,edge))*fleck*.8;gl_FragColor=vec4(tint,alpha);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}/></mesh>
-    <mesh geometry={geometry.bed}><meshStandardMaterial color={config.jointColor} roughness={1}/></mesh>
-    <mesh geometry={geometry.stones}><meshStandardMaterial vertexColors map={maps.map} bumpMap={maps.bump} bumpScale={.009} roughness={.94}/></mesh>
+    <mesh geometry={geometry.bed} receiveShadow><meshStandardMaterial color={config.jointColor} roughness={1}/></mesh>
+    <mesh geometry={geometry.stones} receiveShadow><meshStandardMaterial vertexColors map={maps.map} bumpMap={maps.bump} bumpScale={.009} roughness={.94}/></mesh>
   </group>;
 }

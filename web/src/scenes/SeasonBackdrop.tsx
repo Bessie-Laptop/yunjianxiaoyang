@@ -2,8 +2,42 @@ import {useMemo,useEffect} from 'react';
 import * as T from 'three';
 import {mountainGeometry} from '../ceramic/CeramicBackdrop';
 
-export default function SeasonBackdrop({winter}:{winter:boolean}){
-  const ridges=useMemo(()=>[0,1,2].map(i=>mountainGeometry({v:-12+i*1.35,width:11-i*.6,depth:3,base:-1.5+i*.2,profile:winter?[0,.6,1.3,2.3,1.8,3.1,4.6,3.5,2.7,3.8,2.2,1.5,.5,0]:[0,.4,1.2,1.9,1.4,.8,1.2,1.7,1,.6,1.1,.8,.3,0],color:(winter?['#d8e3ee','#bfcedd','#a7becd']:['#cbd9ce','#b7c7a8','#b5bd87'])[i]})),[winter]);
+const islandHalfDiagonal=11*Math.SQRT1_2;
+const snowRidges=[
+  {width:.92,profile:[0,.23,.55,.97,1.50,2.13,2.87,3.63,3.05,2.29,1.58,.94,.43,0]},
+  {width:.97,profile:[0,.32,1.14,2.40,3.62,3.12,2.28,1.8,2.23,2.60,1.66,.93,.38,0]},
+  {width:1,profile:[0,.23,.71,1.26,1.12,1.42,2.38,2.77,2.13,1.32,1.47,1.06,.36,0]},
+];
+
+const winterColors=['#d8e3ee','#bfcedd','#a7becd'];
+export default function SeasonBackdrop(){
+  const ridges=useMemo(()=>snowRidges.map(({width,profile},i)=>{
+    const base=-1.5+i*.2-(i===0?.30:0);
+    const geometry=mountainGeometry({
+      v:-12+i*1.35,
+      width:islandHalfDiagonal*width*1.08,
+      depth:3,
+      base,
+      profile,
+      color:winterColors[i],
+    },true);
+    if(i===0){
+      const {position:positions,color}=geometry.attributes;
+      for(let j=0;j<positions.count;j++){
+        const x=positions.getX(j),z=positions.getZ(j);
+        const horizontal=(x-z)*Math.SQRT1_2;
+        const inset=.92*1.08*T.MathUtils.smoothstep(horizontal/1.08,.9,7)*Math.SQRT1_2;
+        positions.setX(j,x-inset);
+        positions.setZ(j,z+inset);
+        const rightCover=1-T.MathUtils.smoothstep(horizontal,2.15,3.65);
+        color.setW(j,color.getW(j)*rightCover);
+      }
+      geometry.computeVertexNormals();
+    }
+    return geometry;
+  }),[]);
   useEffect(()=>()=>ridges.forEach(g=>g.dispose()),[ridges]);
-  return <group>{ridges.map((g,i)=><mesh key={i} geometry={g}><meshBasicMaterial vertexColors transparent depthWrite={false} side={T.DoubleSide}/></mesh>)}{[-5,1,6].map((u,i)=><group key={i} position={[(u-10)*Math.SQRT1_2,3.4+i*.35,(-10-u)*Math.SQRT1_2]}>{[0,1,2,3].map(j=><mesh key={j} position={[j*.65,Math.sin(j*2)*.2,0]} scale={[1.2,.35+j%2*.15,.7]}><sphereGeometry args={[.7,16,10]}/><meshBasicMaterial color={winter?'#eff5fa':'#fffdf3'} transparent opacity={.66}/></mesh>)}</group>)}</group>;
+  return <group>{ridges.map((geometry,i)=><mesh key={i} geometry={geometry} renderOrder={i-3}>
+    <meshBasicMaterial vertexColors transparent depthWrite={false} side={T.DoubleSide}/>
+  </mesh>)}</group>;
 }

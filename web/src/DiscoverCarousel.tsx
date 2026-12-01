@@ -1,17 +1,20 @@
+import NavigationChevron from './NavigationChevron';
 import {useRef, useState, type CSSProperties, type PointerEvent} from 'react';
 import type catalog from './catalog.json';
 
 import './discover.css';
 
 type Relic = typeof catalog[number];
-export const sheepArt = (id:string) => `/cards/${id}-sheep.png?v=20261115-5`;
+export const sheepArt = (id:string) => `/cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
+export const relicPhotoExtension = (id:string) => `/cards/${id}-photo.png?v=20261106-2`;
 
 function Corner(){return <svg viewBox="0 0 45 45" aria-hidden="true"><path d="M3 42V16Q3 3 16 3h26M8 38V17q0-9 9-9h21M14 31V19h12v7h-6v-4M15 36q11-3 14-13q3-10 10-8M28 12q-6 4-1 7q5 2 7-3M10 41h6m25-31v6"/><path d="m34 28 3-3 3 3-3 3Z"/></svg>}
 
 function FramePattern(){return <svg className="discover-frame-pattern" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="6" width="288" height="388" rx="17"/><path d="M56 22h60m68 0h60M56 378h60m68 0h60M22 57v109m0 68v109M278 57v109m0 68v109M125 22h8l5-5h24l5 5h8m-50 356h8l5 5h24l5-5h8M22 177v9l-5 5v18l5 5v9m256-46v9l5 5v18l-5 5v9"/><path d="m145 22 5-5 5 5-5 5Zm0 356 5-5 5 5-5 5ZM22 195l5 5-5 5-5-5Zm256 0 5 5-5 5-5-5Z"/><path d="M64 28h39m94 0h39M64 372h39m94 0h39M28 72v66m244-66v66M28 262v66m244-66v66"/></svg>}
 
-export default function DiscoverCarousel({items,found,onDiscover,onDetails}:{items:Relic[];found:string[];onDiscover:(r:Relic)=>void;onDetails:(r:Relic)=>void}){
-  const [active,setActive]=useState(0),[photo,setPhoto]=useState(false);
+export default function DiscoverCarousel({items,initialRelicId,found,onDiscover,onDetails}:{items:Relic[];initialRelicId?:string;found:string[];onDiscover:(r:Relic)=>void;onDetails:(r:Relic)=>void}){
+  const [active,setActive]=useState(()=>Math.max(0,items.findIndex(item=>item.id===initialRelicId)));
+  const [photo,setPhoto]=useState(false);
   const start=useRef<{x:number;y:number;id:number}|null>(null),swiped=useRef(false);
   const current=items[active],revealed=found.includes(current.id);
   const move=(step:number)=>{setActive(i=>(i+step+items.length)%items.length);setPhoto(false)};
@@ -44,7 +47,7 @@ export default function DiscoverCarousel({items,found,onDiscover,onDetails}:{ite
                 <span className="discover-ornaments">{[0,1,2,3].map(n=><i key={n}><Corner/></i>)}</span>
               </div>
               <div className="discover-face discover-photo" aria-hidden={!back}>
-                <img className="discover-photo-extension" src={`/cards/${r.id}-photo.png?v=20261106-2`} alt="" draggable={false}/>
+                <img className="discover-photo-extension" src={relicPhotoExtension(r.id)} alt="" draggable={false}/>
                 
                 {/* The original stays intact above the AI background extension. */}
                 <img className="discover-photo-original" src={r.image} alt={r.name+'文物原图'} draggable={false}/>
@@ -53,12 +56,12 @@ export default function DiscoverCarousel({items,found,onDiscover,onDetails}:{ite
           </button>
         </div>
       })}
-      <button className="discover-arrow discover-prev" aria-label="上一张卡牌" onClick={()=>move(-1)}>‹</button>
-      <button className="discover-arrow discover-next" aria-label="下一张卡牌" onClick={()=>move(1)}>›</button>
+      <button className="discover-arrow discover-prev" aria-label="上一张卡牌" onClick={()=>move(-1)}><NavigationChevron direction="left"/></button>
+      <button className="discover-arrow discover-next" aria-label="下一张卡牌" onClick={()=>move(1)}><NavigationChevron direction="right"/></button>
     </div>
     <div className="discover-controls">
       <div className="discover-pagination"><span>{String(active+1).padStart(2,'0')}</span><i/><span>{String(items.length).padStart(2,'0')}</span></div>
-      <p role="status" aria-live="polite">{revealed?current.name:'尚未揭晓的吉羊'}<small>{revealed?(photo?'文物原图':'创意羊羊'):'对应羊羊轮廓'}</small></p>
+      <p role="status" aria-live="polite">{revealed?current.name:'尚未揭晓的吉羊'}</p>
       <div className="discover-actions"><button onClick={flip}>{!revealed?'揭晓羊羊':photo?'↓ 返回羊羊':'↑ 查看文物'}</button><button disabled={!revealed} onClick={()=>onDetails(current)}>文物档案 ↗</button></div>
     </div>
     <p className="discover-help">左右滑动或点击两侧切换 · 点击轮廓揭晓 · 上滑查看文物原图</p>

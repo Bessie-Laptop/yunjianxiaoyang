@@ -1,5 +1,7 @@
 export const GOLD_TRIM_RADIUS=.028*1.30;
 export const GOLD_TRIM_WIDTH=GOLD_TRIM_RADIUS*2;
+export const GOLD_TILE_COLORS=['#cba448','#b88f36','#dbb85f'] as const;
+export const GOLD_TILE_ROUGHNESS=.54;
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {random} from './layout';

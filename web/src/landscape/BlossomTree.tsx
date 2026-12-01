@@ -43,8 +43,8 @@ export default function BlossomTree({config,groundY,crownOnly=false,roofConfig}:
   useEffect(()=>()=>{bloom.dispose();leaf.dispose();heart.dispose();shadow.dispose();},[bloom,leaf,heart,shadow]);
   return <group position={[config.position[0],groundY,config.position[1]]}>
     {!crownOnly&&<mesh position={[0,.002,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[config.spread*1.35,config.spread*1.35]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>}
-    {!crownOnly&&<mesh geometry={parts.wood}><meshStandardMaterial color={config.bark} roughness={.94}/></mesh>}
-    <PlantInstances geometry={bloom} items={parts.flowers} vertexColors/>
+    {!crownOnly&&<mesh geometry={parts.wood} castShadow receiveShadow><meshStandardMaterial color={config.bark} roughness={.94}/></mesh>}
+    <PlantInstances geometry={bloom} items={parts.flowers} shadows vertexColors/>
     <PlantInstances geometry={heart} items={parts.hearts}/>
     {!crownOnly&&<PlantInstances geometry={leaf} items={parts.leaves} vertexColors/>}
   </group>;

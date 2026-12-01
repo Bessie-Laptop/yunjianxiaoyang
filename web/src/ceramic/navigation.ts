@@ -14,6 +14,9 @@ export function ceramicNavigation(radius=.43,actors?:Map<string,Point2>){
     if(!insideOutline([x,z],outline)||boundaryDistance([x,z],outline)<radius+.14)return false;
     const [u,v]=toCreek(x,z);
     const onDeck=Math.abs(u-center)<=half+.005&&Math.abs(v-bridge.v)<bridge.width/2-radius-.025;
+    const acrossBridge=Math.abs(u-center);
+    const fromBridgeCenter=Math.abs(v-bridge.v);
+    if(acrossBridge<half-.03&&!onDeck&&fromBridgeCenter<bridge.width/2+radius)return false;
     if(!onDeck&&v>creekStart-radius&&v<creekEnd+radius&&Math.abs(u-creekCenter(v))<creekWidth(Math.max(creekStart,Math.min(creekEnd,v)))+radius+.13)return false;
     for(const rock of mainRocks)if(Math.hypot(u-rock.uv[0],v-rock.uv[1])<Math.max(rock.size[0],rock.size[2])*.53+radius)return false;
     for(const grove of bambooGroves)if(Math.hypot(u-grove.uv[0],v-grove.uv[1])<grove.spread+radius+.10)return false;

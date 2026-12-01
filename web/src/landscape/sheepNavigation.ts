@@ -2,16 +2,19 @@ import type {LandscapeConfig,Point2} from './config';
 import {groundOutline,insideOutline,boundaryDistance} from './footprint.ts';
 import {lakeUV,shorelineRadius,random} from './layout.ts';
 import {corridorPlacement} from './corridorLayout.ts';
+import {pathOccupancy} from './pathOccupancy.ts';
 import {pathCurve} from './pathGeometry.ts';
 
 export function sheepNavigation(scene:LandscapeConfig,radius=.19){
   const outline=groundOutline(scene.base);
   const paths=(scene.paths??[]).map(path=>({path,points:pathCurve(path).getSpacedPoints(100)}));
+  const onStonePath=pathOccupancy(scene.paths??[],-radius*.55);
   function inBox(x:number,z:number,cx:number,cz:number,w:number,d:number,rotation:number){
     const dx=x-cx,dz=z-cz,c=Math.cos(rotation),s=Math.sin(rotation);
     return Math.abs(c*dx-s*dz)<w*.5+radius&&Math.abs(s*dx+c*dz)<d*.5+radius;
   }
   function valid(x:number,z:number){
+    if(scene.paths?.some(path=>path.id==='garden-walk')&&!onStonePath(x,z))return false;
     if(!insideOutline([x,z],outline)||boundaryDistance([x,z],outline)<radius+.1)return false;
     for(const lake of scene.lakes){
       const [u,v]=lakeUV(lake,x,z),a=(u-.5)*2.3,b=(v-.5)*2.3;

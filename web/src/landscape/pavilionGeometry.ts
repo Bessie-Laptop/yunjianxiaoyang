@@ -3,14 +3,19 @@ import type {PavilionConfig} from './config';
 
 /** All roof parts derive from one section so corner ridges and fascia stay attached. */
 export function roofPoint(config:PavilionConfig,side:number,u:number,v:number,offset=0):T.Vector3{
-  const half=config.roofWidth*.5,x=u*v*half,z=v*half;
+  const half=config.roofWidth*.5,x=u*v*half*Math.tan(Math.PI/8),z=v*half;
   const base=.23+config.columnHeight;
-  const y=base+config.roofRise*(1-Math.pow(v,.7))+.09*Math.pow(v,10)+.22*Math.pow(Math.abs(u),7)*Math.pow(v,4)+offset;
-  const a=side*Math.PI*.5;return new T.Vector3(x*Math.cos(a)+z*Math.sin(a)+config.roofPeak[0]*(1-v),y,-x*Math.sin(a)+z*Math.cos(a)+config.roofPeak[1]*(1-v));
+  // Each roof bay sags gently between its two raised hip ridges.
+  const sag=.055*(1-u*u)*Math.pow(v,1.6);
+  // A flowing concave roof slope: steep near the finial, relaxed at the eave.
+  const slope=1-1.65*v+.65*v*v;
+  const cornerLift=.12*Math.pow(Math.abs(u),6)*Math.pow(v,7);
+  const y=base+config.roofRise*slope+.025*Math.pow(v,10)+cornerLift-sag+offset;
+  const a=side*Math.PI*.25;return new T.Vector3(x*Math.cos(a)+z*Math.sin(a)+config.roofPeak[0]*(1-v),y,-x*Math.sin(a)+z*Math.cos(a)+config.roofPeak[1]*(1-v));
 }
 export function pavilionRoof(config:PavilionConfig){
   const p:number[]=[],uv:number[]=[],ix:number[]=[],nx=64,ny=24;
-  for(let side=0;side<4;side++){
+  for(let side=0;side<8;side++){
     const start=p.length/3;
     for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
       const u=-1+2*i/nx,v=j/ny,point=roofPoint(config,side,u,v);
@@ -23,7 +28,7 @@ export function pavilionRoof(config:PavilionConfig){
 }
 export function roofFascia(config:PavilionConfig){
   const p:number[]=[],ix:number[]=[];
-  for(let side=0;side<4;side++){
+  for(let side=0;side<8;side++){
     const start=p.length/3;
     for(let i=0;i<=64;i++){
       const point=roofPoint(config,side,-1+i/32,1);

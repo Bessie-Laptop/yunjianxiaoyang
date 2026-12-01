@@ -1,0 +1,58 @@
+.sheep-world-map {
+  position: relative;
+  width: 100%;
+  height: clamp(316px, calc(73cqh - 24px), 616px);
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 0 auto;
+  margin-bottom: 16px;
+  background: radial-gradient(ellipse 55% 60% at 50% 40%, #e1e5ed 0%, #e8ebf066 60%, transparent 100%) no-repeat center bottom / 100% 160px;
+}
+.portal.portal-tab-1 {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 24px);
+}
+.portal-tab-1 .portal-main {
+  display: flex;
+  flex: 1;
+  margin: 0;
+  max-width: none;
+  padding: 0;
+}
+.portal-tab-1 .portal-section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+}
+.portal-tab-1 .portal-section-title {
+  width: min(90%, 1152px);
+  margin: 0 auto;
+}
+.sheep-map-portal {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.sheep-map-portal:focus-visible {
+  outline: 2px solid #597c6b;
+  outline-offset: 2px;
+}
+.sheep-map-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+.sheep-map-fallback .sheep-map-portal {
+  border: 3px solid #b38d50;
+  background: #fff4d3;
+}
+
+@media (max-width: 760px) {
+  .sheep-world-map { height: clamp(236px, calc(70vw - 24px), 476px); }
+}

@@ -1,3 +1,5 @@
+import {surfaceMaps} from './StonePath';
+import PondSurface from './PondSurface';
 import {useEffect,useMemo,useRef} from 'react';
 import * as T from 'three';
 import type {BaseConfig,LakeConfig,PathConfig} from './config';
@@ -5,6 +7,7 @@ import {basePoint} from './layout';
 import {lawnWithOpenings} from './ground';
 import Grass,{type GrassBlade} from './Grass';
 import {pathOccupancy} from './pathOccupancy';
+import GoldDustCurtains from './GoldDustCurtains';
 
 const N=192;
 const noise=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
@@ -25,6 +28,36 @@ function bodyGeometry(config:BaseConfig,rings:[number,number][],cap=false,smooth
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
   return g;
 }
+function rockFoundation(config:BaseConfig){
+  const positions:number[]=[],indices:number[]=[],uv:number[]=[];
+  const segments=48,rings=10;
+  for(let row=0;row<rings;row++){
+    const t=row/rings,relief=Math.sin(t*Math.PI);
+    for(let col=0;col<=segments;col++){
+      const u=col/segments,angle=u*Math.PI*2;
+      const jagged=(noise((col%segments)*19+row*7)-.5)*.10;
+      const shape=1-Math.pow(t,1.23)+relief*(.08*Math.sin(angle*3+row*.58)+.054*Math.cos(angle*7-row*.55)+jagged);
+      const [x,z]=basePoint(config,u,shape);
+      positions.push(x+.46*t*t,config.groundY-t*(config.depth+config.groundY)+relief*jagged*.9,z-.28*t*t);
+      uv.push(u*2,1-t);
+      if(row<rings-1&&col<segments){
+        const a=row*(segments+1)+col,b=a+segments+1;
+        indices.push(a,a+1,b,a+1,b+1,b);
+      }
+    }
+  }
+  const tip=positions.length/3,last=(rings-1)*(segments+1);
+  positions.push(.46,-config.depth,-.28);
+  uv.push(1,0);
+  for(let col=0;col<segments;col++)indices.push(last+col,last+col+1,tip);
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function makeMaps(){
   let seed=519;const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647;};
   const canvas=(w:number,h:number)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -82,23 +115,33 @@ function EdgeDetails({config,paths}:{config:BaseConfig;paths:PathConfig[]}){
   return <><instancedMesh key={`moss-${config.edge.moss}`} ref={moss} args={[undefined,undefined,config.edge.moss]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial roughness={1}/></instancedMesh><instancedMesh key={`grit-${config.edge.grit}`} ref={grit} args={[undefined,undefined,config.edge.grit]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial roughness={1}/></instancedMesh><Grass blades={blades} shape="edge"/></>;
 }
 const NO_PATHS:PathConfig[]=[];
-export default function IslandBase({config,openings=[],paths=NO_PATHS}:{config:BaseConfig;openings?:LakeConfig[];paths?:PathConfig[]}){
+export default function IslandBase({config,openings=[],paths=NO_PATHS,motion=false}:{config:BaseConfig;openings?:LakeConfig[];paths?:PathConfig[];motion?:boolean}){
   const maps=useMemo(makeMaps,[]);
+  const groundStone=useMemo(surfaceMaps,[]);
+  useEffect(()=>()=>{groundStone.map.dispose();groundStone.bump.dispose();},[groundStone]);
   const cut1=-.16-(config.depth-.16)/3,cut2=-.16-2*(config.depth-.16)/3;
-  const rock=useMemo(()=>bodyGeometry(config,[[-.16,1],[cut1,1]],false,true),[config,cut1]);
+  const rocky=config.foundation==='rock';
+  const rock=useMemo(()=>rocky?rockFoundation(config):bodyGeometry(config,[[-.16,1],[cut1,1]],false,true),[config,cut1,rocky]);
   const soil=useMemo(()=>bodyGeometry(config,[[cut1,1],[cut2,1]],false,true),[config,cut1,cut2]);
   const bottom=useMemo(()=>bodyGeometry(config,[[cut2,1],[-config.depth,1]],false,true),[config,cut2]);
   const sod=useMemo(()=>bodyGeometry(config,[[.018,1],[-.16,1]],false,true),[config]);
-  const top=useMemo(()=>lawnWithOpenings(config,openings),[config,openings]);
+  const top=useMemo(()=>lawnWithOpenings(config,config.surface==='pond'?[]:openings),[config,openings]);
   useEffect(()=>()=>Object.values(maps).forEach(t=>t.dispose()),[maps]);
   useEffect(()=>()=>{rock.dispose();sod.dispose();soil.dispose();bottom.dispose();},[rock,sod,soil,bottom]);
   useEffect(()=>()=>top.dispose(),[top]);
   return <group>
     <mesh rotation={[-Math.PI/2,0,0]} position={[.45,config.groundY-config.depth-.524,-.25]}><planeGeometry args={[config.size[0]*1.625,config.size[1]*1.625]}/><meshBasicMaterial map={maps.shade} transparent depthWrite={false} toneMapped={false}/></mesh>
-    <mesh geometry={rock}><meshStandardMaterial color="#c8b384" roughness={.97}/></mesh>
-    <mesh geometry={soil}><meshStandardMaterial color="#dfcea6" roughness={.97}/></mesh><mesh geometry={bottom}><meshStandardMaterial color="#ad9872" roughness={.97}/></mesh>
-    <mesh geometry={sod}><meshStandardMaterial color={config.colors.sod} roughness={1}/></mesh>
-    <mesh geometry={top}><meshStandardMaterial color={config.colors.lawnTint} map={maps.lawn} bumpMap={maps.lawnBump} bumpScale={.018} roughness={1}/></mesh>
-    <EdgeDetails config={config} paths={paths}/>
+    <mesh geometry={rock}>
+      {rocky?<meshStandardMaterial color="#ceb389" map={maps.stone} bumpMap={maps.bump} bumpScale={.085} roughness={.98} flatShading/>
+        :<meshStandardMaterial color="#c8b384" roughness={.97}/>}
+    </mesh>
+    {!rocky&&<>
+    <mesh geometry={soil}><meshStandardMaterial color="#dfcea6" roughness={.97}/></mesh>
+    <mesh geometry={bottom}><meshStandardMaterial color="#ad9872" roughness={.97}/></mesh>
+    <mesh geometry={sod}><meshStandardMaterial color={config.surface==='pond'?'#557e75':config.colors.sod} roughness={1}/></mesh>
+    </>}
+    {config.surface==='pond'?<PondSurface geometry={top} water={openings[0]?.water??{deep:[.035,.18,.15],middle:[.13,.36,.27],shallow:[.36,.43,.26],speed:1}} motion={motion}/>:<mesh geometry={top} receiveShadow><meshStandardMaterial color={config.colors.stoneTint} map={groundStone.map} bumpMap={groundStone.bump} bumpScale={.015} roughness={.92}/></mesh>}
+    {config.surface!=='pond'&&<EdgeDetails config={config} paths={paths}/>}
+    {config.goldDust&&<GoldDustCurtains base={config} motion={motion}/>}
   </group>;
 }

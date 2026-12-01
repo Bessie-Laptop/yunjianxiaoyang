@@ -43,25 +43,25 @@
   },
   {
     "parent": "p4",
-    "name": "卷云纹",
+    "name": "云纹·卷云纹",
     "image": "/patterns/variants/v7.png",
     "id": "v7"
   },
   {
     "parent": "p4",
-    "name": "云气纹",
+    "name": "云纹·云气纹",
     "image": "/patterns/variants/v8.png",
     "id": "v8"
   },
   {
     "parent": "p4",
-    "name": "如意云纹",
+    "name": "云纹·如意云纹",
     "image": "/patterns/variants/v9.png",
     "id": "v9"
   },
   {
     "parent": "p4",
-    "name": "团云纹",
+    "name": "云纹·团云纹",
     "image": "/patterns/variants/v10.png",
     "id": "v10"
   },

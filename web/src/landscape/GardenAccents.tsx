@@ -52,7 +52,7 @@ function GroundFlowers({config}:{config:LandscapeConfig}){
   const sphere=useMemo(()=>new T.SphereGeometry(1,7,5),[]),petal=useMemo(()=>petalGeometry(true),[]);
   const {flowers,petals}=useMemo(()=>{
     const flowers:PlantPart[]=[],petals:PlantPart[]=[];
-    const clusters=[[-.2,-3.5,.3],[3.36,-2.5,.2]];
+    const clusters=[[3.36,-2.5,.2]];
     clusters.forEach(([x,z,r],k)=>{for(let i=0;i<24;i++){
       const a=i*2.399,rr=Math.sqrt(random(k*173+i))*r;
       flowers.push({position:new T.Vector3(x+Math.cos(a)*rr,.10+random(i+19)*.12,z+Math.sin(a)*rr),quaternion:new T.Quaternion(),scale:new T.Vector3(.027,.020,.027),color:['#eee5b5','#e4bac5','#d4d9a4'][k%3]});
@@ -72,4 +72,3 @@ function GroundFlowers({config}:{config:LandscapeConfig}){
 export default function GardenAccents({config,motion=true}:{config:LandscapeConfig;motion?:boolean}){
   return <group><PondAccents config={config}/><PondFrog config={config} motion={motion}/><GroundFlowers config={config}/><group position={[0,config.base.groundY,0]}>{config.lanterns?.map(lamp=><StoneLantern key={lamp.id} lamp={lamp}/>)}</group></group>;
 }
-
