@@ -1,8 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
+import {prefetchSceneSheep} from './sceneSheepImages';
 import {discoveriesKey,discoveriesToUnlock,discoveryCount,readDiscoveries,worlds} from './worldProgress';
 import './scene-nav.css';
 
-const scenes=[...worlds.slice(1),worlds[0]];
 type World=(typeof worlds)[number];
 
 export default function SceneNav({current}: {current: string}) {
@@ -27,14 +27,16 @@ export default function SceneNav({current}: {current: string}) {
 
   return <>
     <nav className="scene-nav" aria-label="场景切换">
-      {scenes.map(scene=>{
+      {worlds.map(scene=>{
         const [id,title,group]=scene;
         const active=current===id;
         const href=`?scene=${id}`;
         if(!active&&discoveryCount(found,group)<discoveriesToUnlock){
           return <button key={id} type="button" aria-haspopup="dialog" onClick={()=>setLocked(scene)}>{title}</button>;
         }
-        return <a key={id} href={href} className={active?'active':undefined} aria-current={active?'page':undefined}>{title}</a>;
+        const prefetch=()=>prefetchSceneSheep(id);
+        return <a key={id} href={href} className={active?'active':undefined} aria-current={active?'page':undefined}
+          onPointerEnter={prefetch} onPointerDown={prefetch} onFocus={prefetch}>{title}</a>;
       })}
     </nav>
     <dialog className="scene-locked-dialog" ref={dialog} aria-labelledby="scene-locked-title"

@@ -8,7 +8,11 @@ type Relic = typeof catalog[number];
 export const sheepArt = (id:string) => `/cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
 export const relicPhotoExtension = (id:string) => `/cards/${id}-photo.png?v=20261106-2`;
 
-function Corner(){return <svg viewBox="0 0 45 45" aria-hidden="true"><path d="M3 42V16Q3 3 16 3h26M8 38V17q0-9 9-9h21M14 31V19h12v7h-6v-4M15 36q11-3 14-13q3-10 10-8M28 12q-6 4-1 7q5 2 7-3M10 41h6m25-31v6"/><path d="m34 28 3-3 3 3-3 3Z"/></svg>}
+function Corner(){
+  return <svg viewBox="0 0 45 45" aria-hidden="true">
+    <path d="M3 42V23H15V3H3V15H23V3H42"/>
+  </svg>;
+}
 
 function FramePattern(){return <svg className="discover-frame-pattern" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="6" width="288" height="388" rx="17"/><path d="M56 22h60m68 0h60M56 378h60m68 0h60M22 57v109m0 68v109M278 57v109m0 68v109M125 22h8l5-5h24l5 5h8m-50 356h8l5 5h24l5-5h8M22 177v9l-5 5v18l5 5v9m256-46v9l5 5v18l-5 5v9"/><path d="m145 22 5-5 5 5-5 5Zm0 356 5-5 5 5-5 5ZM22 195l5 5-5 5-5-5Zm256 0 5 5-5 5-5-5Z"/><path d="M64 28h39m94 0h39M64 372h39m94 0h39M28 72v66m244-66v66M28 262v66m244-66v66"/></svg>}
 

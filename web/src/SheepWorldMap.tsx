@@ -3,6 +3,7 @@ import {Html, OrbitControls} from '@react-three/drei';
 import {useEffect, useLayoutEffect, useMemo, useRef} from 'react';
 import {CatmullRomCurve3, Color, Group, Mesh, MeshStandardMaterial, Shape, Vector3} from 'three';
 import {discoveriesToUnlock, discoveryCount, worlds} from './worldProgress';
+import {prefetchSceneSheep} from './sceneSheepImages';
 import './sheep-world-map.css';
 
 type Point = [number,number,number];
@@ -240,7 +241,8 @@ function WorldPortal({index,scene,reducedMotion}:{index:number;scene:string;redu
   useFrame(({clock})=>{
     if(ring.current&&!reducedMotion)ring.current.position.y=.45+Math.sin(clock.elapsedTime*1.8+index)*.065;
   });
-  return <group position={[0,.07,.62]} onClick={event=>{
+  return <group position={[0,.07,.62]} onPointerOver={()=>prefetchSceneSheep(scene)}
+    onPointerDown={()=>prefetchSceneSheep(scene)} onClick={event=>{
     event.stopPropagation();
     if(event.delta>5)return;
     window.location.assign(`?scene=${scene}`);
@@ -253,23 +255,27 @@ function WorldPortal({index,scene,reducedMotion}:{index:number;scene:string;redu
   </group>;
 }
 
+const mapCameraOffsetY=-.4;
+
 function MapCamera() {
   const width=useThree(state=>state.size.width);
   const height=useThree(state=>state.size.height);
   const camera=useThree(state=>state.camera);
   const fitZoom=Math.min(width/19.4,height/12.8);
-  const initialZoom=fitZoom*1.10;
+  const initialZoom=fitZoom*1.21;
   useEffect(()=>{
     camera.zoom=initialZoom;
     camera.updateProjectionMatrix();
   },[camera,initialZoom]);
-  return <OrbitControls target={[0,0,-.1]} enablePan={false} enableDamping
+  return <OrbitControls target={[0,mapCameraOffsetY,-.1]} enablePan={false} enableDamping
     minPolarAngle={.26} maxPolarAngle={1.24} minZoom={fitZoom*.72} maxZoom={fitZoom*2.2}/>;
 }
 
 function PortalLink({world}:{world:typeof worlds[number]}) {
   const [id,name]=world;
-  return <a className="sheep-map-portal" aria-label={`传送至${name}`} href={`?scene=${id}`}/>;
+  return <a className="sheep-map-portal" aria-label={`传送至${name}`} href={`?scene=${id}`}
+    onPointerEnter={()=>prefetchSceneSheep(id)} onPointerDown={()=>prefetchSceneSheep(id)}
+    onFocus={()=>prefetchSceneSheep(id)}/>;
 }
 
 function RegionScenery({index,unlocked}:{index:number;unlocked:boolean}) {
@@ -311,7 +317,7 @@ export default function SheepWorldMap({found}: {found: readonly string[]}) {
     ].map(points=>new CatmullRomCurve3(points));
   },[]);
   return <section className="sheep-world-map" aria-label="羊羊世界立体地图">
-    <Canvas orthographic camera={{position:[0,15,13],near:.1,far:60}} dpr={[1,1.5]} frameloop={reducedMotion?'demand':'always'} shadows
+    <Canvas orthographic camera={{position:[0,15+mapCameraOffsetY,13],near:.1,far:60}} dpr={[1,1.5]} frameloop={reducedMotion?'demand':'always'} shadows
       fallback={<div className="sheep-map-fallback">{worlds.map((world,index)=>counts[index]>=discoveriesToUnlock&&<PortalLink key={world[0]} world={world}/>)}</div>}>
       <MapCamera/>
       <hemisphereLight args={['#fff9eb','#a78c72',1.85]}/>

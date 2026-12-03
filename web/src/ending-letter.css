@@ -1,0 +1,221 @@
+@font-face{font-family:"Ending Letter Handwriting";src:url("/ending-letter.woff2?v=7") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+.ending-celebration[open] {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  pointer-events:none;
+}
+.ending-celebration::backdrop{background:transparent}
+.ending-celebration p {
+  position:relative;
+  top:-4dvh;
+  z-index:1;
+  margin:0;
+  padding:0 1rem;
+  color:#fff1d6;
+  font:600 clamp(22px,5vw,38px)/1.5 KaiTi,STKaiti,serif;
+  text-align:center;
+  text-shadow:0 1px 3px #482e20,0 2px 8px #312219;
+  animation:ending-congratulate .6s ease-out both;
+}
+.ending-confetti{position:absolute;inset:0}
+.ending-confetti-launch{position:absolute;bottom:18%;width:0;height:0}
+.ending-confetti-left{left:12%}
+.ending-confetti-right{right:12%}
+.ending-confetti-popper {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:-13px;
+  width:26px;
+  height:64px;
+  transform-origin:50% 0;
+  transform:rotate(calc(32deg * var(--direction)));
+  border-radius:5px 5px 11px 11px;
+  background:linear-gradient(90deg,#56272255,transparent 42%,#56272270),
+    repeating-linear-gradient(-28deg,#a74b43 0 11px,#f4cc82 11px 17px,#b86150 17px 25px);
+  box-shadow:0 4px 8px #472e2855;
+}
+.ending-confetti-popper::before {
+  content:"";
+  position:absolute;
+  inset:-4px -1px auto;
+  height:9px;
+  border:2px solid #edbd77;
+  border-radius:50%;
+  background:#582c26;
+}
+.ending-confetti i {
+  position:absolute;
+  top:0;
+  left:0;
+  width:8px;
+  height:16px;
+  border-radius:2px;
+  background:var(--color);
+  animation:ending-confetti-burst var(--duration) both;
+}
+.ending-confetti i:nth-child(3n){width:5px;height:22px;border-radius:50%}
+@keyframes ending-congratulate{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@keyframes ending-confetti-burst{
+  0%{transform:translate(0,0) scale(.35);animation-timing-function:cubic-bezier(.16,.65,.52,.84)}
+  30%{transform:translate(calc(var(--direction) * var(--spread) * .56),calc(-1 * var(--rise))) rotate(calc(var(--spin) * .35)) rotateY(0deg);animation-timing-function:linear}
+  100%{transform:translate(calc(var(--direction) * var(--spread) + var(--drift) * .6),24dvh) rotate(var(--spin)) rotateY(480deg)}
+}
+@media(prefers-reduced-motion:reduce){.ending-confetti{display:none}.ending-celebration p{animation:none}}
+.ending-letter{width:min(700px,calc(100% - 26px));max-height:calc(100dvh - 28px);padding:0;border:0;background:transparent;color:#41382d;overflow:auto}
+.ending-letter:focus-visible,.ending-celebration:focus-visible{outline:none}
+.ending-letter::backdrop{background:rgba(42,36,27,.64);backdrop-filter:blur(5px);animation:ending-backdrop-enter .55s ease-out both}
+.ending-stage{position:relative;padding:8px 4px 12px;perspective:950px}
+.ending-paper {
+  position:relative;
+  padding:clamp(24px,5vw,56px);
+  border:1px solid #b49368;
+  border-radius:4px;
+  background:
+    radial-gradient(ellipse at 20% 10%,#faecc9,transparent 68%),
+    linear-gradient(155deg,#f0e1c0,#e2cba5);
+  box-shadow:
+    inset 0 0 0 7px #f6e5bf66,
+    inset 0 0 0 8px #92704955,
+    inset 0 12px 23px #fffcf18c,
+    0 2px 0 #bba27c,
+    0 4px 0 -1px #9a805c,
+    0 8px 12px -4px #30231868;
+  font-family:"Ending Letter Handwriting","Xiaoke Cheese",KaiTi,STKaiti,serif;
+  transform-origin:center bottom;
+}
+.ending-paper-ornaments{position:absolute;inset:11px;pointer-events:none;color:#a47a4390}
+.ending-paper-ornaments::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  box-shadow:inset 0 0 0 1.5px currentColor;
+  border-radius:2px;
+}
+.ending-paper-ornaments svg {
+  position:absolute;
+  width:clamp(21px,4vw,32px);
+  height:auto;
+}
+.ending-paper-ornaments svg:nth-child(1){top:0;left:0}
+.ending-paper-ornaments svg:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.ending-paper-ornaments svg:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}
+.ending-paper-ornaments svg:nth-child(4){bottom:0;right:0;transform:scale(-1)}
+.ending-paper h1{margin:0 0 1.2em;color:#835b32;font-family:inherit;font-size:clamp(22px,4vw,32px);letter-spacing:.14em}
+.ending-ruled{--letter-line:1.85em;font-size:clamp(15px,2.6vw,18px);line-height:var(--letter-line);padding-bottom:var(--letter-line);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--letter-line) - 1px),#a67d4e55 calc(var(--letter-line) - 1px),#a67d4e55 var(--letter-line))}
+.ending-ruled p{margin:0;text-indent:2em}
+.ending-ruled p+p{margin-top:var(--letter-line)}
+.ending-line{display:block;animation:ending-reveal .55s ease-out both}
+.ending-letter{--ending-character-fade:.22s}
+.ending-unsealed .ending-character{animation:ending-character-appear var(--ending-character-fade) ease-out both}
+@keyframes ending-character-appear{from{opacity:0}to{opacity:1}}
+.ending-paper .ending-blessing{color:#895129;font-weight:700}
+.ending-envelope {
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+  width:min(90%, 572.4px);
+  aspect-ratio:1.63;
+  border:2px solid #96734d;
+  border-radius:5px;
+  background:linear-gradient(145deg,#e9cf9e,#bd9460);
+  box-shadow:0 14px 26px #39261959,inset 0 0 0 1px #fff3d378;
+  pointer-events:none;
+}
+.ending-envelope-folds,.ending-flap{position:absolute;inset:0;border-radius:inherit}
+.ending-envelope-folds::before,.ending-envelope-folds::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.ending-envelope-folds::before {
+  clip-path:polygon(0 0,50% 69%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(125deg,#bb935f,#e4c79a 49%,#b99769);
+}
+.ending-envelope-folds::after {
+  clip-path:polygon(0 100%,0 99%,49% 41%,51% 41%,100% 99%,100% 100%);
+  background:linear-gradient(#a57d51 1%,#d4b483 4%,#e5c99d);
+}
+.ending-flap {
+  clip-path:polygon(0 0,100% 0,53% 65%,50% 67%,47% 65%);
+  background:linear-gradient(165deg,#efdbb1,#d6b689 48%,#ad8354 69%);
+  transform-origin:top;
+}
+.ending-oracle-sheep {
+  position:absolute;
+  top:50%;
+  left:50%;
+  translate:-50% -50%;
+  width:47%;
+  color:#c77352;
+  filter:drop-shadow(0 -1px 0 #f1aa82) drop-shadow(0 2px 1px #4f1914);
+}
+.ending-seal {
+  position:absolute;
+  top:62%;
+  left:50%;
+  translate:-50% -50%;
+  width:15%;
+  aspect-ratio:1;
+  padding:0;
+  border:0;
+  cursor:pointer;
+  pointer-events:auto;
+  border-radius:48% 53% 46% 54%;
+  background:radial-gradient(ellipse at 34% 20%,#efaa818c,transparent 34%),linear-gradient(145deg,#a64830,#782819 60%,#4c1b16);
+  box-shadow:0 3px 5px #572d23a0,inset 0 1px 2px #f2a47c,inset 0 -3px 4px #461a17;
+}
+.ending-seal:focus-visible{outline:2px solid #fff0d3;outline-offset:3px}
+.ending-seal:disabled{pointer-events:none}
+.ending-envelope-hint {
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  margin:20px 0 0;
+  color:#fff1d6;
+  font:400 18px/1.5 "Ending Letter Handwriting","Xiaoke Cheese",KaiTi,STKaiti,serif;
+  text-align:center;
+  text-shadow:0 1px 3px #482e20;
+}
+.ending-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:0 5px 3px}
+.ending-actions button{border:1px solid #bda57e;border-radius:22px;background:#faf1de;color:#674828;padding:7px 15px;font:inherit;font-family:"Ending Letter Handwriting",KaiTi,STKaiti,serif;cursor:pointer}
+.ending-actions button:focus-visible{outline:2px solid #9c6335;outline-offset:2px}
+.ending-unsealed + .ending-actions {
+  animation:ending-actions-appear .4s ease-out both;
+  animation-delay:calc(var(--ending-last-character-start) + var(--ending-character-fade));
+}
+@keyframes ending-actions-appear {
+  from{opacity:0;visibility:hidden}
+  to{opacity:1;visibility:visible}
+}
+.ending-stage:not(.ending-unsealed) .ending-paper{visibility:hidden;animation:none}
+.ending-stage:not(.ending-unsealed) .ending-line{animation:none}
+.ending-stage:not(.ending-unsealed) .ending-envelope{animation:ending-envelope-enter .95s ease-out both}
+.ending-letter:has(.ending-stage:not(.ending-unsealed)) .ending-actions{visibility:hidden}
+.ending-unsealed .ending-envelope{animation:ending-envelope 1.85s both}
+.ending-unsealed .ending-flap{animation:ending-flap 1.05s .25s ease-in-out both}
+.ending-unsealed .ending-seal{animation:ending-seal .43s both}
+.ending-unsealed .ending-paper{animation:ending-unfold 1.25s .85s both}
+.ending-unsealed .ending-paper h1{animation-delay:1.85s}
+@keyframes ending-backdrop-enter{from{opacity:0}to{opacity:1}}
+@keyframes ending-envelope-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ending-envelope{0%,58%{opacity:1;transform:none}100%{opacity:0;transform:translateY(36px) scale(.94);visibility:hidden}}
+@keyframes ending-flap{to{transform:rotateX(165deg)}}
+@keyframes ending-seal{to{opacity:0;scale:.75}}
+@keyframes ending-unfold{from{opacity:0;transform:translateY(35px) scale(.7,.23) rotateX(-23deg)}to{opacity:1;transform:none}}
+@keyframes ending-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ending-unsealed .ending-envelope{display:none}.ending-letter::backdrop,.ending-stage:not(.ending-unsealed) .ending-envelope,.ending-unsealed .ending-paper,.ending-line,.ending-unsealed .ending-character,.ending-unsealed + .ending-actions{animation:none}}

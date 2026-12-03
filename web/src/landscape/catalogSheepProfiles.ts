@@ -15,7 +15,7 @@ export const catalogSheepProfiles={
   r8:{body:'#e7d4bf',finish:'jade',width:.39,headHeight:1.01,resting:true},
   r9:{body:'#e2dcc9',finish:'jade',width:.42,headHeight:1.01},
   r10:{body:'#9d9b76',finish:'jade',width:.34,headHeight:.72,resting:true},
-  r11:{body:'#889e7c',finish:'jade',width:.34,headHeight:1.10},
+  r11:{body:'#b1aa85',finish:'jade',width:.34,headHeight:1.10},
   r12:{body:'#b4b998',finish:'jade',width:.34,headHeight:.93,resting:true},
   r13:{body:'#bdc2a4',finish:'jade',width:.38,headHeight:.84,resting:true},
   r14:{body:'#d9bb65',finish:'jade',width:.36,headHeight:1.11},

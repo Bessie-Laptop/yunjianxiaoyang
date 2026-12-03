@@ -12,9 +12,9 @@
 }
 
 .pattern-card::backdrop { background: #353d3260; }
-.pattern-quiz { width: min(440px, calc(100% - 32px)); text-align: center; }
+.pattern-quiz { width: min(400px, calc(100% - 32px)); text-align: center; }
 .pattern-quiz .pattern-card-content { padding: 20px 22px; }
-.pattern-quiz h3 { margin: 6px 24px 14px; }
+.pattern-quiz h3 { margin: 6px 24px 8px; }
 .pattern-quiz-image {
   display: block;
   width: min(160px, 25dvh, 100%);
@@ -32,7 +32,7 @@
   background: #e9eddf;
 }
 .pattern-quiz-result { min-height: 1.5em; }
-.portal .pattern-quiz-trigger { margin-block: 8px; }
+.pattern-quiz-correct { position: relative; inset-inline-start: 4px; }
 .pattern-card-content { position: relative; padding: 22px 12px 6px; }
 .portal .discover { --card-top: 30px; }
 .portal .discover-slot { top: var(--card-top); }
@@ -40,6 +40,7 @@
   top: calc(var(--card-top) + var(--card-height) / 2);
   transform: translateY(-50%);
   padding: 0;
+  border-width: 2px;
 }
 
 .portal .pattern-wheel-layout .pattern-wheel-controls button {
@@ -48,7 +49,7 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid #d5dcc4;
+  border: 2px solid #d5dcc4;
   border-radius: 24px;
   background: #faf9f0e6;
   color: #778b60;
@@ -121,6 +122,7 @@
   .portal .home-title::after { margin-top: 14px; }
   .portal .portal-section { padding: clamp(10px, 2cqh, 24px) 0 8px; border-top: 0; }
   .portal .portal-section-title { display: flex; margin-bottom: 10px; }
+  .portal-tab-1 .portal-section-title { width: min(100%, calc(1280px - 8vw)); }
   .portal .portal-section-title h2, .portal .portal-section-title p { margin-block: 0; }
   .portal .portal-filters { margin-block: 8px; gap: 7px; }
   .portal .portal-filters button { padding-block: 7px; }
@@ -141,20 +143,20 @@
   .portal .portal-worlds p { font-size: 12px; }
   .portal .portal-worlds .portal-cta { padding: 9px 11px; font-size: 11px; }
 
-  .portal-tab-4 .portal-section { padding-bottom: 4px; }
-  .portal-tab-4 .portal-section { position: relative; }
-  .portal-tab-4 .portal-section-title { margin-bottom: 2px; }
-  .portal-tab-4 .portal-section-title>p { display: none; }
-  .portal-tab-4 .pattern-quiz-trigger {
-    position: absolute;
-    top: clamp(10px, 2cqh, 24px);
-    right: 0;
-    margin: 0;
+  .portal-tab-4 .portal-section {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    padding-bottom: 4px;
   }
+  .portal-tab-4 .portal-section-title { margin-bottom: 2px; }
   .portal-tab-4 .pattern-library {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    align-items: baseline;
+    align-items: start;
+    min-height: 0;
+    container-type: size;
     column-gap: 16px;
     margin-top: 0;
   }
@@ -164,10 +166,16 @@
   }
   .portal-tab-4 .pattern-wheel-layout {
     grid-column: 1 / -1;
-    width: min(100%, max(290px, calc(100cqh - 21px)), 960px);
+    width: min(100%, calc(100cqh + 55px), 960px);
     margin: 4px auto;
   }
   .portal-tab-4 .pattern-wheel-controls p { display: none; }
+  .portal-tab-4 .pattern-wheel-actions {
+    grid-row: 1;
+    align-self: end;
+    inset-block-start: auto;
+    margin-block: 0 3px;
+  }
   .portal-tab-4 .pattern-wheel-center { gap: clamp(2px, .9cqh, 8px); }
   .portal-tab-4 .pattern-wheel { container-type: inline-size; }
   .portal-tab-4 .pattern-wheel-center strong { font-size: 4.15cqw; }

@@ -32,9 +32,24 @@
 }
 .portal-relic-media {
   min-width: 0;
+  padding-block-start: 9px;
+}
+.portal-modal .portal-relic-media > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 360px;
+}
+.portal-modal .portal-relic-media + div > h2 {
+  margin-block-start: 0;
+}
+@media (max-width: 600px) {
+  .portal-modal .portal-relic-media > img { max-height: 220px; }
 }
 .pattern-hunt > button {
   margin-top: 12px;
+  margin-inline-start: 0;
 }
 .portal-modal .pattern-hunt-photo {
   position: relative;

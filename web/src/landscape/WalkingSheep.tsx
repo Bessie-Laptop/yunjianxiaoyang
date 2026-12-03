@@ -13,6 +13,7 @@ import {greetSheep} from '../SheepDialogue';
 
 type Navigation=ReturnType<typeof sheepNavigation>;
 type NavigationProps={landscape:LandscapeConfig;navigationOverride?:Navigation}|{landscape?:never;navigationOverride:Navigation};
+const lastHoverRefresh=new WeakMap<HTMLCanvasElement,number>();
 
 export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;motion?:boolean;driveFrames?:boolean;actors:Map<string,Point2>}){
   const {config,motion=true,driveFrames=true,actors}=props;
@@ -30,6 +31,13 @@ export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;m
   const press=useRef({x:0,y:0,moved:false});
   useEffect(()=>()=>drag.current?.finish(),[]);
   const clearance=config.relicId?Math.max(.45,config.scale*1.18):.78;
+
+  function showOutline(visible:boolean){
+    body.current?.traverse(object=>{
+      if(object.userData.isSheepGoldOutline)object.visible=visible;
+    });
+    invalidate();
+  }
 
   function beginDrag(event:ThreeEvent<PointerEvent>){
     const parent=root.current?.parent;
@@ -88,7 +96,7 @@ export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;m
   useEffect(()=>()=>{actors.delete(config.id)},[actors,config.id]);
   useEffect(()=>{if(!moves||!driveFrames)return;const timer=window.setInterval(invalidate,1000/24);return()=>clearInterval(timer);},[moves,driveFrames,invalidate]);
   useEffect(()=>()=>{shadow.dispose();},[shadow]);
-  useFrame((_,delta)=>{
+  useFrame(({gl,events},delta)=>{
     const r=root.current,b=body.current;if(!r||!b)return;const s=state.current,dt=Math.min(delta,.05);
     let distanceWalked=0;
     if(moves&&!drag.current){
@@ -108,6 +116,14 @@ export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;m
     const strength=T.MathUtils.damp(gait.y,distanceWalked>0?1:0,14,dt);
     gait.set(s.phase,strength);
     r.position.set(s.x,navigation.height(s.x,s.z),s.z);r.rotation.y=s.yaw;
+    if(distanceWalked>0&&events.update){
+      const canvas=gl.domElement,now=performance.now();
+      if(now-(lastHoverRefresh.get(canvas)??-Infinity)>=32){
+        lastHoverRefresh.set(canvas,now);
+        // Recheck after the frame has applied every sheep's new world transform.
+        if(canvas.matches(':hover'))queueMicrotask(()=>events.update?.());
+      }
+    }
     b.position.y=(1-Math.cos(s.phase*4))*.0025*strength;b.rotation.z=Math.sin(s.phase)*.018*strength;
     legs.current?.children.forEach((leg,i)=>{
       const phase=s.phase+[Math.PI*.5,Math.PI*1.5,0,Math.PI][i];
@@ -119,16 +135,25 @@ export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;m
       hoof.position.y=-pose.reach;
     });
   });
+  const fallbackSheep=<GardenSheep white={config.model==='white-enamel'||config.model==='blue-white'} legs={legs}
+    finish={config.model==='celadon'?'celadon':config.model==='blue-white'?'porcelain':'enamel'}/>;
   return <group ref={root} name={`Sheep_${config.id}`} userData={{relicId:config.relicId}} position={[config.position[0],navigation.height(...config.position),config.position[1]]}>
     <mesh position={[0,.003,-.03]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[.65,.95]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>
     <group ref={body} scale={config.scale} onPointerDown={beginDrag} onPointerMove={moveDrag}
+      onPointerOver={event=>{
+        if(event.nativeEvent.pointerType!=='mouse')return;
+        event.stopPropagation();
+        showOutline(true);
+      }}
+      onPointerOut={()=>showOutline(false)}
+      onPointerCancel={()=>showOutline(false)}
       onClick={event=>{
         if(!config.relicId)return;
         event.stopPropagation();
         if(!press.current.moved&&event.delta<=5)greetSheep(config.relicId);
       }}>
-      {config.relicId?<ReferenceSheep id={config.relicId} gait={gait}/>
-        :<GardenSheep white={config.model==='white-enamel'||config.model==='blue-white'} legs={legs} finish={config.model==='celadon'?'celadon':config.model==='blue-white'?'porcelain':'enamel'}/>}
+      {config.relicId?<ReferenceSheep id={config.relicId} gait={gait} fallback={fallbackSheep}/>
+        :fallbackSheep}
     </group>
   </group>;
 }

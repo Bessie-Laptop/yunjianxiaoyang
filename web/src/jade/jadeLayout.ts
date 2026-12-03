@@ -1,0 +1,10 @@
+import {random} from '../landscape/layout.ts';
+const SQ=Math.SQRT1_2;
+export function outline(t:number,r=1){const c=Math.cos(t),s=Math.sin(t);const m=Math.max(Math.abs(c),Math.abs(s));return [4.5*c/m*r,4.5*s/m*r] as [number,number]}
+export function borderStones(){const stones:{u:number;v:number;r:number;h:number}[]=[];[.04,.65,1.31,1.94,2.72,3.43,4.15,5.22,5.82].forEach((center,k)=>{for(let j=0;j<7;j++){const t=center+(j-3)*.065,[u,v]=outline(t,.94-random(k*41+j)*.025),r=.12+random(k*79+j*11)*.27;if(stones.some(s=>Math.hypot(s.u-u,s.v-v)<s.r+r+.055))continue;stones.push({u:(u-v)*SQ,v:(u+v)*SQ,r,h:.12+random(k+j*17)*.19});}});return stones;}
+export function pathGrassBeds(){const path=[[-.8,3.45],[-1.3,3.14],[-1.8,2.81],[-2.24,2.42],[-2.55,1.95],[-2.78,1.43],[-2.87,.87],[-2.86,.32],[-2.73,-.21],[-2.50,-.73]];const beds:number[][]=[];for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);for(let j=0;j<2;j++)for(const side of [-1,1]){if(i<3&&j===1)continue;const t=j/2,offset=.39+random(i*31+j*7+side)*.035;beds.push([a[0]+dx*t-dz/length*offset*side,a[1]+dz*t+dx/length*offset*side]);}}return beds;}
+export const jadeMarkers=[[-1,-3.2,.9],[.2,-3.45,1.15],[1.45,-3.2,.8],[2.8,-2.9,1],[3.7,-1.6,.72]];
+export const jadeRocks=[[-3.1,-1.6,.5,.65],[-1.3,-1.6,.45,.6],[2.4,-1.7,.9,.2],[-.8,3.45,.45,.10],[-1.3,3.14,.46,.10],[-1.8,2.81,.46,.11],[-2.24,2.42,.45,.12],[-2.55,1.95,.44,.12],[-2.78,1.43,.45,.13],[-2.87,.87,.44,.13],[-2.86,.32,.43,.12],[-2.73,-.21,.43,.12],[-2.50,-.73,.43,.12],[-3.9,1.5,.5,.25],[3.8,2.5,.4,.35],[.4,-2.2,.65,.25]];
+export const jadeTrees=[[-3.65,-1.95,2.7,2.65],[3.4,1.7,1.85,2.15]];
+export const jadeShrubs=[[-3.8,.6],[3.7,2.5],[-3,-3],[1,-3.5]];
+export const jadeGrassClumps=()=> [[-3.7,1],[-2.9,2.4],[-.5,3.4],[1.3,3.6],[3.7,1.3],[3.7,-.6],[-3.7,-.8],[.2,-3.5],...pathGrassBeds(),[-1.35,-2.95],[-.55,-3.15],[-.15,-3.10],[.55,-3.2],[1.12,-2.95],[1.8,-3.05],[2.5,-2.7],[3.1,-2.75],[3.5,-1.2],[3.92,-1.5],[1.72,-1.55],[2.0,-.95],[2.92,-1.15],[1.83,-1.19]];

@@ -12,8 +12,17 @@ function Tube({points,r=.035,color=edge}:{points:[number,number,number][];r?:num
 }
 function Ring({radius,y,thickness=.045,color=edge}:{radius:number;y:number;thickness?:number;color?:string}){return <mesh position={[0,y,0]} rotation={[Math.PI/2,0,0]} castShadow><torusGeometry args={[radius,thickness,8,64]}/><Metal color={color}/></mesh>}
 function SnowRing({radius,y,thickness=.1}:{radius:number;y:number;thickness?:number}){return <mesh position={[0,y,0]} rotation={[Math.PI/2,0,0]} scale={[1,1,.55]} receiveShadow><torusGeometry args={[radius,thickness,10,64]}/><meshStandardMaterial color={snow} roughness={1}/></mesh>}
-function Bowl({radius=1,height=1}:{radius?:number;height?:number}){
-  const g=useMemo(()=>new T.LatheGeometry([[.12,.05],[.59,.07],[.75,.12],[.86,.22],[.91,.36],[.95,.55],[1,.9],[1,1],[.9,1],[.88,.88],[.82,.57],[.66,.3],[.3,.2],[.12,.2]].map(([x,y])=>new T.Vector2(x*radius,y*height)),64),[radius,height]);
+function Bowl({radius,height}:{radius:number;height:number}){
+  const g=useMemo(()=>{
+    const outer=[[0,.05],[.12,.05],[.59,.07],[.75,.12],[.86,.22],[.91,.36],[.95,.55],[1,.9],[1,1]]
+      .map(([r,y])=>new T.Vector2(r,y));
+    const inner=new T.Path().moveTo(.9,1)
+      .bezierCurveTo(.884,.88,.85,.70,.82,.57)
+      .bezierCurveTo(.79,.44,.743,.35,.66,.30)
+      .bezierCurveTo(.527,.22,.35,.20,0,.20);
+    const profile=[...outer,...inner.getPoints(16)];
+    return new T.LatheGeometry(profile.map(({x,y})=>new T.Vector2(x*radius,y*height)),96);
+  },[radius,height]);
   useEffect(()=>()=>g.dispose(),[g]);
   return <mesh geometry={g} castShadow receiveShadow><Metal/></mesh>;
 }
@@ -30,14 +39,17 @@ function Mask({radius,y,angle,scale=1,heightScale=1}:{radius:number;y:number;ang
 }
 export function Ding({small=false}:{small?:boolean}){
   const r=small?.68:1.6,h=small?.69:1.56,legs=small?.28:.8;
-  const jointDepth=h*.21;
+  const bowlBase=legs-.08;
+  const footBottom=legs*.02;
+  // The tapered join stays inside the shell at the feet's radial offset.
+  const footTop=bowlBase+h*.205;
   return <group name={small?'SmallRitualDing':'GreatBronzeDing'}>
     {[0,Math.PI*2/3,Math.PI*4/3].map((a,i)=><group key={i} position={[Math.sin(a)*r*.66,0,Math.cos(a)*r*.66]} rotation={[0,a,0]}>
-      <mesh position={[0,legs*.52+jointDepth/2,0]} castShadow><cylinderGeometry args={[r*.18,r*.13,legs+jointDepth,8]}/><Metal/></mesh>
+      <mesh position={[0,(footBottom+footTop)/2,0]} castShadow><cylinderGeometry args={[r*.17,r*.13,footTop-footBottom,8]}/><Metal/></mesh>
       <mesh position={[0,.07,0]} scale={[1,.4,1]} receiveShadow><sphereGeometry args={[r*.17,12,8]}/><Metal color={edge}/></mesh>
       {!small&&<Mask radius={.22} y={legs*.65} angle={0} scale={.55}/>}
     </group>)}
-    <group position={[0,legs-.08,0]}><Bowl radius={r} height={h}/>
+    <group position={[0,bowlBase,0]}><Bowl radius={r} height={h}/>
       <Ring radius={r*(small?.96:.984)} y={h*(small?.84:.78)}/>
       <Ring radius={r*(small?.88:.913)} y={h*(small?.28:.37)}/>
       {Array.from({length:small?6:9},(_,i)=><Mask key={i} radius={r*.94} y={h*.59} angle={i*Math.PI*2/(small?6:9)} scale={small?.48:.95} heightScale={small?1:.84}/>)}

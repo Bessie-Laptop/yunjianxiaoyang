@@ -46,7 +46,7 @@ export default function PatternQuiz({learned,onLearn}:{learned:string[];onLearn:
   },[question]);
 
   return <>
-    <button className="portal-cta pattern-quiz-trigger" type="button" onClick={()=>next()}>纹样小问答</button>
+    <button className="pattern-quiz-trigger" type="button" aria-haspopup="dialog" onClick={()=>next()}>纹样小问答</button>
     <dialog ref={dialog} className="pattern-card pattern-quiz" aria-labelledby={titleId}
       onClose={()=>setQuestion(null)} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
       {question&&<div className="pattern-card-content">
@@ -62,7 +62,7 @@ export default function PatternQuiz({learned,onLearn}:{learned:string[];onLearn:
               if(option.id===question.answer.id)onLearn(option.id);
             }}>{answerLabel(option)}</button>)}
         </div>
-        <p className="pattern-quiz-result" role="status">{picked&&(correct?'答对了，工坊贴纸已解锁！':'再仔细看看，可以选另一个答案。')}</p>
+        <p className="pattern-quiz-result" role="status">{picked&&(correct?<span className="pattern-quiz-correct">答对了！</span>:'再仔细看看，可以选另一个答案。')}</p>
         {correct&&<button className="portal-cta" type="button" onClick={()=>next(question.answer)}>下一题</button>}
       </div>}
     </dialog>

@@ -115,7 +115,6 @@ export default function SheepDialogue(){
     style={{'--sheep-color':body,'--sheep-card-tone':relicCardColors[id]??materialCardColors[finish]} as CSSProperties}
     onClose={()=>setId(null)} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
     <article>
-      <h2 id="scene-sheep-name" className="sheep-dialog-heading">ID Card</h2>
       <RoundClose onClick={()=>dialog.current?.close()} aria-label="关闭羊羊对话"/>
       <div className="sheep-dialog-profile">
         <button type="button" className="sheep-dialog-portrait sheep-dialog-panel"
@@ -144,7 +143,7 @@ export default function SheepDialogue(){
         </button>
         <div className="sheep-dialog-details">
           <dl className="sheep-dialog-facts">
-            <div className="sheep-dialog-fact sheep-dialog-panel"><dt>姓名</dt><dd>{relic.name}</dd></div>
+            <div className="sheep-dialog-fact sheep-dialog-panel"><dt>姓名</dt><dd id="scene-sheep-name">{relic.name}</dd></div>
             <div className="sheep-dialog-fact sheep-dialog-panel"><dt>朝代</dt><dd>{period}</dd></div>
             <div className="sheep-dialog-fact sheep-dialog-panel"><dt>外貌</dt><dd>{appearance}</dd></div>
           </dl>

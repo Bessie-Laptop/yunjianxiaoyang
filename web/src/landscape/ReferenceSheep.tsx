@@ -1,36 +1,26 @@
-import {useEffect,useMemo,useState} from 'react';
+import {use,useEffect,useMemo,useRef,type ReactNode} from 'react';
 import * as T from 'three';
 import type {RelicSheepId} from './catalogSheepProfiles';
 import {catalogSheepProfiles} from './catalogSheepProfiles';
 import {buildSheepReference} from './sheepReferenceGeometry';
-import {sheepArt} from '../DiscoverCarousel';
+import {loadSheepImage} from '../sceneSheepImages';
+import {useSheepGoldOutline} from './sheepGoldOutline';
 
 type Reference=ReturnType<typeof buildSheepReference>;
 
-function useReference(id:RelicSheepId){
-  const [loaded,setLoaded]=useState<{id:RelicSheepId;data:Reference}|null>(null);
-  useEffect(()=>{
-    const image=new Image();
-    let reference:Reference|undefined;
-    image.onload=()=>{
-      try{
-        reference=buildSheepReference(id,image);
-        setLoaded({id,data:reference});
-      }catch(error){
-        console.error(`Could not reconstruct sheep ${id}`,error);
-      }
-    };
-    image.onerror=()=>console.error(`Could not load sheep card ${id}`);
-    image.src=sheepArt(id);
-    return ()=>{
-      image.onload=null;
-      image.onerror=null;
-      reference?.geometry.dispose();
-      reference?.texture.dispose();
-      reference?.ends.dispose();
-    };
-  },[id]);
-  return loaded?.id===id?loaded.data:null;
+// World navigation loads a new document, so each scene's models are shared for its lifetime.
+const references=new Map<RelicSheepId,Promise<Reference|null>>();
+
+export function loadSheepReference(id:RelicSheepId){
+  let request=references.get(id);
+  if(!request){
+    request=loadSheepImage(id).then(image=>buildSheepReference(id,image)).catch(error=>{
+      console.error(`Could not reconstruct sheep ${id}`,error);
+      return null;
+    });
+    references.set(id,request);
+  }
+  return request;
 }
 
 function ReferenceBody({id,reference,gait}:{id:RelicSheepId;reference:Reference;gait:T.Vector2}){
@@ -45,24 +35,61 @@ function ReferenceBody({id,reference,gait}:{id:RelicSheepId;reference:Reference;
     });
     const depthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
     for(const surface of [material,depthMaterial]){
-      surface.customProgramCacheKey=()=>resting?'reference-sheep-ends':'reference-sheep-ends-walk';
+      surface.customProgramCacheKey=()=>(id==='r16'||id==='r2')&&surface===material
+        ?'reference-sheep-'+id
+        :resting?'reference-sheep-ends':'reference-sheep-ends-walk';
       surface.onBeforeCompile=shader=>{
         if(surface===material){
+;
           shader.uniforms.sheepEnds={value:ends};
-          shader.vertexShader='varying vec3 sheepLocalNormal;\n'+shader.vertexShader;
+          shader.vertexShader='varying vec3 sheepLocalNormal;\nvarying vec3 sheepLocalPosition;\n'+shader.vertexShader;
           shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
-            sheepLocalNormal=normal;`);
-          shader.fragmentShader='uniform sampler2D sheepEnds;\nvarying vec3 sheepLocalNormal;\n'+shader.fragmentShader;
+            sheepLocalNormal=normal;
+            sheepLocalPosition=position;`);
+          shader.uniforms.sheepFaceHeight={value:modelHeight};
+          shader.fragmentShader='uniform sampler2D sheepEnds;\nuniform float sheepFaceHeight;\nvarying vec3 sheepLocalNormal;\nvarying vec3 sheepLocalPosition;\n'+shader.fragmentShader;
+          if(id==='r2'){
+            shader.vertexShader='attribute float bronzeHornMask;\nvarying float hornBlend;\n'+shader.vertexShader;
+            shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nhornBlend=bronzeHornMask;');
+            shader.fragmentShader='varying float hornBlend;\n'+shader.fragmentShader;
+          }
           shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
             vec3 referenceNormal=normalize(sheepLocalNormal);
             float endDirection=referenceNormal.z;
             float endBlend=1.0-smoothstep(.34,.79,abs(referenceNormal.x));
             float endU=mix(.25,.75,smoothstep(-.25,.25,endDirection));
             vec3 endColor=texture2D(sheepEnds,vec2(endU,vMapUv.y)).rgb;
+            ${id==='r16'?`
+              float faceY=sheepLocalPosition.y/sheepFaceHeight;
+              float faceX=abs(sheepLocalPosition.x);
+              float chestPattern=smoothstep(.10,.63,referenceNormal.z)
+                *smoothstep(.28,.36,faceY)*(1.0-smoothstep(.58,.65,faceY));
+              vec2 chestUv=vec2(.157+min(faceX,.25)*.18,vMapUv.y);
+              endColor=mix(endColor,texture2D(map,chestUv).rgb,chestPattern);
+              float forwardFace=smoothstep(.18,.73,referenceNormal.z)
+                *smoothstep(.27,.41,sheepLocalPosition.z)
+                *smoothstep(.627,.668,faceY)*(1.0-smoothstep(.81,.88,faceY))
+                *(1.0-smoothstep(.072,.113,faceX));
+              float nostril=1.0-smoothstep(.62,1.0,length(vec2((faceX-.035)/.011,(faceY-.695)/.009)));
+              float mouth=(1.0-smoothstep(.001,.004,abs(faceY-.671-.010*pow(faceX/.075,2.0))))
+                *(1.0-smoothstep(.059,.079,faceX));
+              vec3 porcelain=mix(vec3(.74,.70,.58),vec3(.024,.055,.15),max(nostril,mouth)*.88);
+              endColor=mix(endColor,porcelain,forwardFace);
+              endBlend=max(endBlend,forwardFace);
+            `:''}
             diffuseColor.rgb=mix(diffuseColor.rgb,endColor*diffuse,endBlend);
+            ${id==='r2'?`
+              vec2 hornUv=vec2(
+                clamp(.433-sheepLocalPosition.z*.28,.34,.41),
+                clamp(.939+(sheepLocalPosition.y/sheepFaceHeight-.90)*.50,.925,.967));
+              vec3 hornColor=(texture2D(map,hornUv-vec2(.006,.004)).rgb
+                +texture2D(map,hornUv).rgb+texture2D(map,hornUv+vec2(.006,.004)).rgb)/3.0;
+              diffuseColor.rgb=mix(diffuseColor.rgb,hornColor*diffuse,hornBlend);
+            `:''}
           `);
           shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
             totalEmissiveRadiance=mix(totalEmissiveRadiance,endColor*emissive,endBlend);
+            ${id==='r2'?'totalEmissiveRadiance=mix(totalEmissiveRadiance,hornColor*emissive,hornBlend);':''}
           `);
         }
         if(!resting){
@@ -86,12 +113,14 @@ function ReferenceBody({id,reference,gait}:{id:RelicSheepId;reference:Reference;
     return {material,depthMaterial};
   },[id,texture,ends,gait,modelHeight]);
   useEffect(()=>()=>{material.dispose();depthMaterial.dispose()},[material,depthMaterial]);
-  return <group name={`CardReference_${id}`} dispose={null}>
+  const outlineRoot=useRef<T.Group>(null);
+  useSheepGoldOutline(outlineRoot,geometry);
+  return <group ref={outlineRoot} name={`CardReference_${id}`} dispose={null}>
     <mesh geometry={geometry} material={material} customDepthMaterial={depthMaterial} castShadow receiveShadow/>
   </group>;
 }
 
-export default function ReferenceSheep({id,gait}:{id:RelicSheepId;gait:T.Vector2}){
-  const reference=useReference(id);
-  return reference?<ReferenceBody id={id} reference={reference} gait={gait}/>:null;
+export default function ReferenceSheep({id,gait,fallback}:{id:RelicSheepId;gait:T.Vector2;fallback:ReactNode}){
+  const reference=use(loadSheepReference(id));
+  return reference?<ReferenceBody id={id} reference={reference} gait={gait}/>:fallback;
 }

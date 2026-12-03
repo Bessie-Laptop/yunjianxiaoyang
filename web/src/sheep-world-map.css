@@ -25,11 +25,10 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: 0;
 }
 .portal-tab-1 .portal-section-title {
-  width: min(90%, 1152px);
-  margin: 0 auto;
+  width: min(90%, calc(1280px - 10vw));
+  margin-inline: auto;
 }
 .sheep-map-portal {
   display: block;

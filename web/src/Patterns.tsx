@@ -61,8 +61,9 @@ export function PatternLibrary({learned,onLearn,onFind,relic,foundDetails,onOpen
       onClick={()=>onOpenPattern(p.id)}>
       <img src={p.image} alt={p.name}/><b>{p.name}</b>
     </button>:<div className="pattern-hunt-locked" key={p.id} aria-label={`纹样 ${index+1} 尚未找到`}>?</div>)}</div>:<>
-      <PatternQuiz learned={learned} onLearn={onLearn}/>
-      <PatternWheel active={active} onSelect={setActive} onOpen={id=>{setActive(id);setCardOpen(true)}}/>
+      <PatternWheel active={active} onSelect={setActive} onOpen={id=>{setActive(id);setCardOpen(true)}}>
+        <PatternQuiz learned={learned} onLearn={onLearn}/>
+      </PatternWheel>
       <dialog ref={dialog} className="pattern-card" aria-labelledby={titleId} onClose={()=>{setCardOpen(false);onCardClose()}}
         onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
         <div className="pattern-card-content">

@@ -51,6 +51,11 @@ const progressKey = 'sheep-challenges-v1';
 const detailIds = Object.entries(hotspots).flatMap(([relic, targets])=>targets.map(([pattern])=>`${relic}:${pattern}`));
 const questionIds = catalog.map(relic=>relic.id);
 type Progress = {details: string[]; answers: string[]};
+export const challengeCompletedEvent='sheep-challenges-completed';
+
+function isComplete(progress:Progress){
+  return progress.details.length===detailIds.length&&progress.answers.length===questionIds.length;
+}
 
 function readProgress():Progress{
   try {
@@ -79,12 +84,13 @@ export function useSheepChallenges(){
     if(!next[kind].includes(id))next[kind].push(id);
     localStorage.setItem(progressKey,JSON.stringify(next));
     setProgress(next);
+    if(!isComplete(saved)&&isComplete(next))window.dispatchEvent(new Event(challengeCompletedEvent));
   }
   return {progress,record};
 }
 
 export function ChallengeStatus({progress}:{progress:Progress}){
-  const complete=progress.details.length===detailIds.length&&progress.answers.length===questionIds.length;
+  const complete=isComplete(progress);
   return <p className="sheep-challenge-status" role="status">
     <span>{complete?'已通关！':'通关进度'} ·</span>
     <span className="sheep-challenge-count">纹样细节 {progress.details.length}/{detailIds.length}</span>

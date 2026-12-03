@@ -1,6 +1,7 @@
 import {roamingNavigation} from './roamingNavigation.ts';
 import {boundaryDistance,insideOutline} from './footprint.ts';
 import {wetlandBank} from '../stone/meadowWetlandLayout.ts';
+import {borderStones,jadeGrassClumps,jadeMarkers,jadeRocks,jadeShrubs,jadeTrees} from '../jade/jadeLayout.ts';
 
 const bronzePlatforms=[
   [-2.35,-2.1,2.25,1.82],[-2.35,-.17,1.31,.50],[2.5,-2.55,2.25,.85],
@@ -26,12 +27,25 @@ export function jadeTerrainHeight(u:number,v:number){
 }
 
 const jadeObstacles=[
-  [-2.25,-1.9,1.50],[2.45,-1.85,.98],[-3.65,-1.95,.52],[3.4,1.7,.48],
-  [-1,-3.2,.40],[.2,-3.45,.40],[1.45,-3.2,.40],[2.8,-2.9,.40],[3.7,-1.6,.40],
-  [-3.1,-1.6,.55],[-1.3,-1.6,.50],[2.4,-1.7,.62],[-3.9,1.5,.46],[3.8,2.5,.45],[.4,-2.2,.54],
+  ...jadeTrees.map(([u,v])=>[u,v,.25]),
+  ...jadeShrubs.map(([u,v])=>[u,v,.39]),
+  ...jadeMarkers.map(([u,v])=>[u,v,.43]),
+  ...jadeRocks.map(([u,v,width])=>[u,v,width]),
+  ...borderStones().map(({u,v,r})=>[u,v,r]),
+  ...jadeGrassClumps().map(([u,v])=>[u,v,.22]),
 ];
+const jadeRelicBounds=[
+  [-2.25,-1.77,1.62,.40], // Upright jade ring, including the bevel and base.
+  [2.45,-1.85,1.00,1.00], // Rotated jade cong, including its corners.
+];
+const jadeSheepClearance=.40;
 const jadeLocal=(x:number,z:number)=>[(x-z)*Math.SQRT1_2,(x+z)*Math.SQRT1_2] as const;
 export const jadeSheepNavigation=roamingNavigation((x,z)=>{
-  const [u,v]=jadeLocal(x,z);
-  return Math.abs(u)<4.02&&Math.abs(v)<4.02&&jadeObstacles.every(([a,b,radius])=>Math.hypot(u-a,v-b)>radius);
+  const [groundU,groundV]=jadeLocal(x,z);
+  // The ground is rotated, but the objects are placed using world(u,v) = [v,-u].
+  const u=-z,v=x;
+  return Math.abs(groundU)<4.02&&Math.abs(groundV)<4.02
+    &&jadeRelicBounds.every(([a,b,halfU,halfV])=>Math.hypot(
+      Math.max(0,Math.abs(u-a)-halfU),Math.max(0,Math.abs(v-b)-halfV))>jadeSheepClearance)
+    &&jadeObstacles.every(([a,b,radius])=>Math.hypot(u-a,v-b)>radius+jadeSheepClearance);
 },(x,z)=>jadeTerrainHeight(...jadeLocal(x,z))+.008);

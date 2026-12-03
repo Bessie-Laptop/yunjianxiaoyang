@@ -15,13 +15,15 @@
 .is-active .discover-face{border-color:#d6bc7e;box-shadow:0 5px 18px #80703e14}
 .discover-sheep:after{inset:10px;border-radius:7px;border-color:#b9be9d80}
 .discover-animal{top:18%;left:16%;width:68%;height:64%}
-.discover-ornaments{inset:12px}
-.discover-ornaments i{width:30px;height:30px}
-.discover-ornaments svg{stroke:#a3ad86;stroke-width:1}
+.discover-ornaments{inset:16px}
+.discover-ornaments i{width:25px;height:25px}
 .discover-frame-pattern{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b0b893;stroke-width:.8;pointer-events:none}
 .discover-frame-pattern rect{stroke:#bdc2a5;stroke-width:.65}
-.is-active .discover-ornaments svg,.is-active .discover-frame-pattern{stroke:#b6aa76}
-@media(max-width:700px){.discover{--card-width:174px;--spread:155px}.discover-stage{margin:0 -8px}.discover-ornaments i{width:27px;height:27px}}
+.discover-ornaments svg{stroke:#a5ad86;stroke-width:.8}
+.discover-ornaments path,.discover-frame-pattern path{vector-effect:non-scaling-stroke}
+.is-active .discover-ornaments svg{stroke:#ab9e6c}
+.is-active .discover-frame-pattern{stroke:#b6aa76}
+@media(max-width:700px){.discover{--card-width:174px;--spread:155px}.discover-stage{margin:0 -8px}.discover-ornaments i{width:22px;height:22px}}
 @media(max-width:380px){.discover{--card-width:156px;--spread:139px}}
 /* Convex arc: center faces the viewer; sides turn outward and recede. */
 .discover{--card-width:clamp(230px,24cqw,280px);--spread:calc(var(--card-width)*.63)}

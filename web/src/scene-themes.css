@@ -6,22 +6,60 @@
 .season-bronze{--page:#f8fbfc;--panel:#ffffff;--ink:#4f686d;--muted:#83979d;--line:#dce6ea;--selected:#e2edf0;--accent:#64858b}
 .ceramic-study,.base-study{background:var(--page);color:var(--ink)}
 .ceramic-study .creek-header,.ceramic-study .creek-footer,.base-study .study-header,.base-study .study-footer{background:var(--page);border-color:var(--line);color:var(--muted)}
-.ceramic-study .creek-brand,.ceramic-study .creek-title,.base-study .study-brand,.base-study .study-title{color:var(--ink)}
-.ceramic-study .creek-title p,.ceramic-study .creek-title>span,.ceramic-study .creek-category,.ceramic-study .creek-help,.ceramic-study .creek-bottom,.ceramic-study .scene-home,.base-study .study-title p,.base-study .study-title>span,.base-study .study-help,.base-study .study-caption,.base-study .study-brand span{color:var(--muted)}
+.ceramic-study .creek-brand,.ceramic-study .creek-title,.base-study .study-brand{color:var(--ink)}
+.ceramic-study .creek-title p,.ceramic-study .creek-title>span,.ceramic-study .creek-category,.ceramic-study .creek-help,.ceramic-study .creek-bottom,.ceramic-study .scene-home,.base-study .creek-title>span,.base-study .study-help,.base-study .study-brand span{color:var(--muted)}
 .ceramic-study .scene-nav,.base-study .scene-nav{border-color:var(--line);background:var(--panel)}
 .ceramic-study .scene-nav a,.base-study .scene-nav a{color:var(--muted)}
 .ceramic-study .scene-nav a.active,.base-study .scene-nav a.active{background:var(--selected);color:var(--ink)}
 .ceramic-study .creek-controls,.ceramic-study .creek-reference,.base-study .study-controls,.base-study .reservation-toggle,.base-study .scene-color-control,.base-study .peony-angle-controls,.base-study .plant-detail-buttons button{background:var(--panel);border-color:var(--line);color:var(--ink)}
 .ceramic-study .creek-controls button,.base-study button{color:var(--ink);border-color:var(--line)}
 .ceramic-study .creek-controls button:hover,.base-study button:hover,.base-study button.selected{background:var(--selected)}
-.ceramic-study .creek-status,.base-study .study-caption i{background:var(--accent)}
+.ceramic-study .creek-status i{background:var(--accent)}
 .base-study input{accent-color:var(--accent)}
 .ceramic-study .creek-brand small,.ceramic-study .creek-title i,.ceramic-study .creek-bottom>div:first-child,.ceramic-study .creek-inspector p,.ceramic-study .creek-reference p{color:var(--muted)}
 .ceramic-study .creek-title i,.ceramic-study .creek-extra-buttons{border-color:var(--line)}
-.ceramic-study .creek-inspector summary,.ceramic-study .creek-inspector>div,.ceramic-study .creek-reference>button{background:var(--panel);border-color:var(--line);color:var(--ink)}
-.ceramic-study .creek-inspector button{border-color:var(--line);color:var(--ink)}
-.ceramic-study .creek-inspector button.active,.ceramic-study .creek-inspector button:hover{background:var(--selected)}
+:is(.ceramic-study,.base-study) .creek-inspector summary,:is(.ceramic-study,.base-study) .creek-inspector>div,.ceramic-study .creek-reference>button{background:var(--panel);border-color:var(--line);color:var(--ink)}
+:is(.ceramic-study,.base-study) .creek-inspector button{border-color:var(--line);color:var(--ink)}
+:is(.ceramic-study,.base-study) .creek-inspector button.active,:is(.ceramic-study,.base-study) .creek-inspector button:hover{background:var(--selected)}
 .ceramic-study .creek-controls>span{background:var(--line)}
 .season-ceramic .creek-reference-backdrop{background:#466b6540}
 /* All five landscapes share a clear lower edge without an operation bar. */
 .base-study .study-controls,.ceramic-study .creek-bottom{display:none}
+.world-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  margin: 0;
+  place-items: center;
+  background: #f8f5ed;
+  color: #657453;
+  transition: opacity .65s ease-out;
+}
+.world-loading.is-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .65s ease-out, visibility 0s linear .65s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-loading,.world-loading.is-ready { transition: none; }
+}
+
+.creek-inspector summary {
+  padding-inline-start: 16px;
+}
+
+.creek-inspector summary > span {
+  font-size: 1.2em;
+  line-height: 1;
+  align-self: center;
+}
+
+.creek-inspector > div {
+  width: max-content;
+  max-width: 100%;
+  padding: 16px;
+  margin-block-start: 8px;
+  margin-inline-start: auto;
+}

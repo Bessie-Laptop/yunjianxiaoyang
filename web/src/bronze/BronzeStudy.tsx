@@ -1,3 +1,4 @@
+import type {SceneCloseup} from '../SceneCloseups';
 import CatalogFlock from '../landscape/CatalogFlock';
 import {bronzeSheepNavigation} from '../landscape/worldSheepNavigation';
 import {useEffect,useMemo} from 'react';
@@ -63,4 +64,5 @@ function World({motion}:{motion:boolean}){return <>
   <CatalogFlock category="青铜器" navigation={bronzeSheepNavigation} halfWidth={5} motion={motion} scale={.832}/>
 
   </>}
-export default function BronzeStudy(){return <SceneStudy season="bronze" title="吉金古墟" eyebrow="THE BRONZE SANCTUARY / 02" description={'雪压鼎耳，钟声越过千年。\n在一方青绿里，等一场慢雪。'} details="三足鼎 / 编钟 / 铜觚 / 雪阶">{motion=><World motion={motion}/>}</SceneStudy>}
+const closeups:SceneCloseup[]=[{label:'三足鼎',target:[-2.35,1.45,-2.1],fit:[4.6,4.2]},{label:'编钟',target:[2.5,1.2,-2.55],fit:[5,4]},{label:'铜觚',target:[3.25,1.1,2.4],fit:[3.2,3.1]}];
+export default function BronzeStudy(){return <SceneStudy closeups={closeups} season="bronze" title="吉金古墟" eyebrow="THE BRONZE SANCTUARY / 01" description={'雪压鼎耳，钟声越过千年。\n在一方青绿里，等一场慢雪。'} details="三足鼎 / 编钟 / 铜觚 / 雪阶">{motion=><World motion={motion}/>}</SceneStudy>}

@@ -1,4 +1,5 @@
-import {useEffect,useMemo,type RefObject} from 'react';
+import {useSheepGoldOutline} from './sheepGoldOutline';
+import {useEffect,useMemo,useRef,type RefObject} from 'react';
 import * as T from 'three';
 import {taperedBranch} from './plantGeometry';
 import {gardenSheepRig} from './gardenSheepLeg';
@@ -26,12 +27,14 @@ function Scroll({side,y,z,r,color='#c5a263',ceramic=false}:{side:number;y:number
 
 /** New garden sample. Historical sheep components and their GLB remain intact. */
 export default function GardenSheep({white,legs,finish='enamel'}:{white:boolean;legs:RefObject<T.Group|null>;finish?:'enamel'|'celadon'|'porcelain'}){
+  const outlineRoot=useRef<T.Group>(null);
+  useSheepGoldOutline(outlineRoot);
   const ceramic=finish!=='enamel';
   const enamel=finish==='celadon'?'#8eae97':finish==='porcelain'?'#eeeade':white?'#eee5d0':'#388f9c';
   const face=finish==='celadon'?'#acc3ac':finish==='porcelain'?'#f3f0e5':white?'#f5eddc':'#65b2b5';
   const gold=ceramic?(white?'#b2aa94':'#7a8d74'):'#c6a363';
   const pattern=ceramic?(white?'#37628d':'#6b947d'):'#c5a263';
-  return <group><group position={[0,-gardenSheepRig.bodyDrop,0]}>
+  return <group ref={outlineRoot}><group position={[0,-gardenSheepRig.bodyDrop,0]}>
     <Bead p={[0,.69,-.075]} s={[.35,.34,.48]} color={enamel}/>
     <Bead p={[0,.88,.26]} s={[.235,.29,.23]} color={enamel}/>
     <group rotation={[-.08,0,0]} position={[0,1.10,.43]}>

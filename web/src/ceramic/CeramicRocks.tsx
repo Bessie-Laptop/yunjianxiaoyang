@@ -5,7 +5,8 @@ import {insideOutline,groundOutline} from '../landscape/footprint';
 import {ceramicBase} from './config';
 const outline=groundOutline(ceramicBase);
 import PlantInstances,{type PlantPart} from '../landscape/PlantInstances';
-import {mainRocks,toWorld,terrainHeight,creekCenter,creekWidth,waterHeight,type CreekRock} from './config';
+import {mainRocks,toWorld,terrainHeight,creekBridge,creekCenter,creekWidth,waterHeight,type CreekRock} from './config';
+import {bridgeSurface} from './bridgeGeometry';
 
 export function weatheredRock(config:CreekRock){
   const vertices:number[]=[],indices:number[]=[],n=11;
@@ -36,12 +37,21 @@ function MainRock({config}:{config:CreekRock}){
 }
 export function shoreRockParts(){
   const rocks:PlantPart[]=[],pebbles:PlantPart[]=[];
+  const bridgeU=creekCenter(creekBridge.v),bridgeHalfLength=creekBridge.length/2+creekBridge.ramp;
   for(const side of [-1,1])for(let i=0;i<23;i++){
     if(random(i*31+side*9)>.72&&i>3)continue;
     const v=-3.9+i*.38+(random(i+43)-.5)*.18,size=.16+random(i+side*79)*.25;
-    const [x,z]=toWorld(creekCenter(v)+side*(creekWidth(v)+size*(.15+random(i+241)*.7)),v);
+    const u=creekCenter(v)+side*(creekWidth(v)+size*(.15+random(i+241)*.7));
+    const [x,z]=toWorld(u,v);
     if(!insideOutline([x,z],outline)||Math.max(Math.abs(x),Math.abs(z))>4.17)continue;
-    rocks.push({position:new T.Vector3(x,Math.max(waterHeight(v)+size*.10,terrainHeight(x,z)-size*.20),z),quaternion:new T.Quaternion().setFromEuler(new T.Euler((random(i+19)-.5)*.35,i*1.7,(random(i+37)-.5)*.2)),scale:new T.Vector3(size*(1+random(i+139)*.4),size*.65,size*(.7+random(i+73)*.4)),color:['#b8bcaa','#c7c7b0','#d5cfb6','#a7b19f'][i%4]});
+    const y=Math.max(waterHeight(v)+size*.10,terrainHeight(x,z)-size*.20);
+    const deckU=T.MathUtils.clamp(u,bridgeU-bridgeHalfLength,bridgeU+bridgeHalfLength);
+    const deckV=T.MathUtils.clamp(v,creekBridge.v-creekBridge.width/2,creekBridge.v+creekBridge.width/2);
+    if(Math.hypot(u-deckU,v-deckV)<size*1.5){
+      const deckY=bridgeSurface(deckU,deckV);
+      if(deckY!==null&&y+size*.9>=deckY-.065)continue;
+    }
+    rocks.push({position:new T.Vector3(x,y,z),quaternion:new T.Quaternion().setFromEuler(new T.Euler((random(i+19)-.5)*.35,i*1.7,(random(i+37)-.5)*.2)),scale:new T.Vector3(size*(1+random(i+139)*.4),size*.65,size*(.7+random(i+73)*.4)),color:['#b8bcaa','#c7c7b0','#d5cfb6','#a7b19f'][i%4]});
   }
   for(let i=0;i<120;i++){
     const v=-3.7+random(i+601)*8.4,u=creekCenter(v)+(random(i+619)*2-1)*creekWidth(v)*.99;
