@@ -20,7 +20,7 @@ export default function SceneHeader({current,hasMarkers=false}: {current: string
         }}>
         <span aria-hidden="true">{hasMarkers&&showMarkers?'◆':'◇'}</span> 光标
       </button>
-      <a className="scene-home" href="/?tab=worlds">返回云间 ↗</a>
+      <a className="scene-home" href="./?tab=worlds">返回云间 ↗</a>
     </div>
   </header><SheepDialogue/></>;
 }

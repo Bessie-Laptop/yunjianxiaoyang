@@ -2,7 +2,7 @@ import './home-backdrop.css';
 
 export default function HomeBackdrop() {
   return <div className="home-sheep-backdrop" aria-hidden="true">
-    {Array.from({length:30},(_,i) => <img key={i} src={`/outlines/r${i%29}-outline.png`} alt="" style={{
+    {Array.from({length:30},(_,i) => <img key={i} src={`./outlines/r${i%29}-outline.png`} alt="" style={{
       left:`${8+(i%6)*15+(Math.floor(i/6)%2)*7.5}%`,
       top:`calc(${13+Math.floor(i/6)*19+(Math.floor(i/6)===4?[-3,1,-1.5,2,-2,0][i%6]:(i%3-1)*1.5)}% + 8px)`,
       width:`min(${105+(i%4)*22}px, 14%)`,

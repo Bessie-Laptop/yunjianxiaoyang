@@ -90,7 +90,7 @@ function Oval({ at, size, material, tilt = 0 }: {
 
 export default function ImageSculptedSheep({ id, profile }: { id: string; profile: Profile }) {
   const { kind } = profile;
-  const surfaceMap = useTexture('/sculpt-surfaces/' + id + '.jpg');
+  const surfaceMap = useTexture('./sculpt-surfaces/' + id + '.jpg');
   surfaceMap.colorSpace = SRGBColorSpace;
   const jade = kind === 'jade';
   const bronze = kind === 'bronze';

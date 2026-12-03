@@ -48,7 +48,7 @@ export default function SceneStudy({season,title,eyebrow,description,details,clo
       <SceneCloseups label={season==='stone'?'近看郊原':'近看古墟'} views={closeups} selected={view} onSelect={next=>{setView(next);setReset(v=>v+1)}}/>
       <div className="creek-bottom"><div>{details}</div><div className="creek-controls"><button onClick={()=>setMotion(v=>!v)}>{motion?'暂停动态':'继续动态'}</button><button onClick={()=>setReference(true)}>对照参考图</button><button onClick={()=>{setView(null);setReset(v=>v+1)}}>复位视角 ↺</button></div></div>
       <div className="creek-help">{season==='bronze'&&'点按编钟 · '}点击羊羊对话 · 拖动羊羊移动 · 拖动空白处环顾 · 滚轮缩放</div>
-      {reference&&<div className="creek-reference-backdrop" onClick={()=>setReference(false)}><section className="creek-reference" role="dialog" aria-modal="true" aria-label={`${title}参考图`} onClick={e=>e.stopPropagation()}><RoundClose aria-label="关闭参考图" autoFocus onClick={()=>setReference(false)}/><img src={season==='stone'?'/references/stone-sunset-wetland-reference.png':'/references/bronze-reference.png?v=foundation-shape-v2-20261117'} alt={`${title}当前参考图`}/></section></div>}
+      {reference&&<div className="creek-reference-backdrop" onClick={()=>setReference(false)}><section className="creek-reference" role="dialog" aria-modal="true" aria-label={`${title}参考图`} onClick={e=>e.stopPropagation()}><RoundClose aria-label="关闭参考图" autoFocus onClick={()=>setReference(false)}/><img src={season==='stone'?'./references/stone-sunset-wetland-reference.png':'./references/bronze-reference.png?v=foundation-shape-v2-20261117'} alt={`${title}当前参考图`}/></section></div>}
     </main><footer className="creek-footer"><span>{title} · {season==='stone'?'雕塑组':'青铜器组'}</span><span>一方小境，一段珍藏</span></footer>
   </div>;
 }

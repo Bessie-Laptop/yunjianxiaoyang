@@ -138,7 +138,7 @@ export default function SheepDialogue(){
             portraitSwiped.current=false;
           }}>
           {showPhoto?<span className="sheep-dialog-photo-face">
-            <img className="sheep-dialog-relic-photo" src={`/relic-cutouts/${id}.webp`} alt={relic.name+'文物照片'} draggable={false}/>
+            <img className="sheep-dialog-relic-photo" src={`./relic-cutouts/${id}.webp`} alt={relic.name+'文物照片'} draggable={false}/>
           </span>:<img src={sheepArt(id)} alt="" draggable={false}/>}
         </button>
         <div className="sheep-dialog-details">
@@ -155,7 +155,7 @@ export default function SheepDialogue(){
             </p>
             <div className="sheep-dialog-actions">
               <SheepQuestion key={id} id={id} progress={progress} onCorrect={()=>record('answers',id)}/>
-              <a className="sheep-dialog-action" href={`/?tab=discover&relic=${id}`}>查看文物档案 <span aria-hidden="true">↗</span></a>
+              <a className="sheep-dialog-action" href={`./?tab=discover&relic=${id}`}>查看文物档案 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>

@@ -2,127 +2,127 @@
   {
     "parent": "p0",
     "name": "兽面纹",
-    "image": "/patterns/variants/v0.png",
+    "image": "./patterns/variants/v0.png",
     "id": "v0"
   },
   {
     "parent": "p1",
     "name": "云雷纹·圆旋",
-    "image": "/patterns/variants/v1.png",
+    "image": "./patterns/variants/v1.png",
     "id": "v1"
   },
   {
     "parent": "p1",
     "name": "云雷纹·方折",
-    "image": "/patterns/variants/v2.png",
+    "image": "./patterns/variants/v2.png",
     "id": "v2"
   },
   {
     "parent": "p2",
     "name": "乳钉纹",
-    "image": "/patterns/variants/v3.png",
+    "image": "./patterns/variants/v3.png",
     "id": "v3"
   },
   {
     "parent": "p3",
     "name": "龙纹·形态一",
-    "image": "/patterns/variants/v4.png",
+    "image": "./patterns/variants/v4.png",
     "id": "v4"
   },
   {
     "parent": "p3",
     "name": "龙纹·形态二",
-    "image": "/patterns/variants/v5.png",
+    "image": "./patterns/variants/v5.png",
     "id": "v5"
   },
   {
     "parent": "p3",
     "name": "龙纹·形态三",
-    "image": "/patterns/variants/v6.png",
+    "image": "./patterns/variants/v6.png",
     "id": "v6"
   },
   {
     "parent": "p4",
     "name": "云纹·卷云纹",
-    "image": "/patterns/variants/v7.png",
+    "image": "./patterns/variants/v7.png",
     "id": "v7"
   },
   {
     "parent": "p4",
     "name": "云纹·云气纹",
-    "image": "/patterns/variants/v8.png",
+    "image": "./patterns/variants/v8.png",
     "id": "v8"
   },
   {
     "parent": "p4",
     "name": "云纹·如意云纹",
-    "image": "/patterns/variants/v9.png",
+    "image": "./patterns/variants/v9.png",
     "id": "v9"
   },
   {
     "parent": "p4",
     "name": "云纹·团云纹",
-    "image": "/patterns/variants/v10.png",
+    "image": "./patterns/variants/v10.png",
     "id": "v10"
   },
   {
     "parent": "p5",
     "name": "莲花纹·侧面",
-    "image": "/patterns/variants/v11.png",
+    "image": "./patterns/variants/v11.png",
     "id": "v11"
   },
   {
     "parent": "p5",
     "name": "莲花纹·正面",
-    "image": "/patterns/variants/v12.png",
+    "image": "./patterns/variants/v12.png",
     "id": "v12"
   },
   {
     "parent": "p6",
     "name": "谷纹",
-    "image": "/patterns/variants/v13.png",
+    "image": "./patterns/variants/v13.png",
     "id": "v13"
   },
   {
     "parent": "p7",
     "name": "蕉叶纹·圆润",
-    "image": "/patterns/variants/v14.png",
+    "image": "./patterns/variants/v14.png",
     "id": "v14"
   },
   {
     "parent": "p7",
     "name": "蕉叶纹·修长",
-    "image": "/patterns/variants/v15.png",
+    "image": "./patterns/variants/v15.png",
     "id": "v15"
   },
   {
     "parent": "p8",
     "name": "松纹",
-    "image": "/patterns/variants/v16.png",
+    "image": "./patterns/variants/v16.png",
     "id": "v16"
   },
   {
     "parent": "p9",
     "name": "竹纹",
-    "image": "/patterns/variants/v17.png",
+    "image": "./patterns/variants/v17.png",
     "id": "v17"
   },
   {
     "parent": "p10",
     "name": "梅纹·形态一",
-    "image": "/patterns/variants/v18.png",
+    "image": "./patterns/variants/v18.png",
     "id": "v18"
   },
   {
     "parent": "p10",
     "name": "梅纹·形态二",
-    "image": "/patterns/variants/v19.png",
+    "image": "./patterns/variants/v19.png",
     "id": "v19"
   },
   {
     "parent": "p10",
     "name": "梅纹·形态三",
-    "image": "/patterns/variants/v20.png",
+    "image": "./patterns/variants/v20.png",
     "id": "v20"
   }
 ]

@@ -5,8 +5,8 @@ import type catalog from './catalog.json';
 import './discover.css';
 
 type Relic = typeof catalog[number];
-export const sheepArt = (id:string) => `/cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
-export const relicPhotoExtension = (id:string) => `/cards/${id}-photo.png?v=20261106-2`;
+export const sheepArt = (id:string) => `./cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
+export const relicPhotoExtension = (id:string) => `./cards/${id}-photo.png?v=20261106-2`;
 
 function Corner(){
   return <svg viewBox="0 0 45 45" aria-hidden="true">
