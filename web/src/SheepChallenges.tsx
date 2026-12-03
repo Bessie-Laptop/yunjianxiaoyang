@@ -122,6 +122,8 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   const [size,setSize]=useState({width:0,height:0});
   const [message,setMessage]=useState('');
   const targets=hotspots[relic.id]??[];
+  const relatedPatterns=patterns.some(pattern=>pattern.relics.includes(relic.id));
+  const isHunt=targets.length>0;
   const remaining=targets.filter(([id])=>!details.includes(`${relic.id}:${id}`));
   useEffect(()=>{
     const element=photo.current;
@@ -130,9 +132,10 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
     observer.observe(element);
     return ()=>observer.disconnect();
   },[open]);
-  if(!targets.length)return null;
+  if(!isHunt&&!relatedPatterns)return null;
 
   function locate(x:number,y:number){
+    if(!isHunt)return;
     const hit=remaining.find(([,cx,cy,rx,ry])=>Math.abs(x-cx)<=rx&&Math.abs(y-cy)<=ry);
     if(!hit){setMessage(remaining.length?'这里还没有找到新纹样，换个位置试试。':'这张照片的纹样已找齐。');return;}
     const name=patterns.find(pattern=>pattern.id===hit[0])?.name;
@@ -146,9 +149,11 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   }
 
   return <section className="pattern-hunt">
-    <button type="button" className="portal-cta" aria-haspopup="dialog" onClick={()=>setOpen(true)}>🔍 用放大镜找纹样 · {targets.length-remaining.length}/{targets.length}</button>
+    <button type="button" className="portal-cta" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+      🔍 用放大镜找纹样{isHunt&&` · ${targets.length-remaining.length}/${targets.length}`}
+    </button>
     {open&&<ChallengeDialog title="用放大镜找纹样" onClose={()=>setOpen(false)}>
-      <p>在照片上拖动放大镜，找到纹样后点击确认。也可用方向键移动，按 Enter 确认。</p>
+      <p>{isHunt?'在照片上拖动放大镜，找到纹样后点击确认。也可用方向键移动，按 Enter 确认。':'移动放大镜或按方向键观察文物细节。关联纹样可在文物档案里查看。'}</p>
       <div ref={photo} className="pattern-hunt-photo" tabIndex={0} role="group" aria-label="文物照片与放大镜"
         onPointerDown={moveLens}
         onPointerMove={moveLens}
@@ -172,7 +177,7 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
           backgroundPosition:`${42-size.width*aim.x/50}px ${42-size.height*aim.y/50}px`,
         } as CSSProperties}/>
       </div>
-      <p role="status">{message||remaining[0]?.[5]||'这张照片的纹样已找齐。'}</p>
+      {isHunt&&<p role="status">{message||remaining[0]?.[5]||'这张照片的纹样已找齐。'}</p>}
       {message&&remaining.length>0&&<p>找纹样提示 · {remaining[0][5]}</p>}
     </ChallengeDialog>}
   </section>;

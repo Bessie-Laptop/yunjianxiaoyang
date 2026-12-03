@@ -15,7 +15,7 @@ export function PatternLibrary({learned,onLearn,onFind,relic,foundDetails,onOpen
   const dialog=useRef<HTMLDialogElement>(null);
   const titleId=useId();
   const selectedVariant=variants.find(v=>v.id===active);
-  const list=patterns.filter(p=>!relic||canFindPattern(relic,p.id));
+  const list=patterns.filter(p=>!relic||p.relics.includes(relic)||canFindPattern(relic,p.id));
   const pattern=list.find(p=>p.id===(selectedVariant?.parent??active));
   const [patternName,variantName]=(selectedVariant?.name??pattern?.name??'').split('·');
   const stickerLearned=selectedVariant
@@ -55,9 +55,9 @@ export function PatternLibrary({learned,onLearn,onFind,relic,foundDetails,onOpen
   return <section className="pattern-library">
     {relic&&<>
       <h3>这件文物里的纹样 <small>{list.length}</small></h3>
-      <p>用放大镜在照片中找到纹样，解锁后点击查看介绍。</p>
+      <p>{list.some(p=>canFindPattern(relic,p.id))?'点击卡片查看纹样介绍。带问号的纹样需要先用放大镜找到。':'点击卡片查看图鉴关联的纹样，也可以用放大镜观察文物原图。'}</p>
     </>}
-    {relic?<div className="pattern-grid">{list.map((p,index)=>foundDetails.includes(`${relic}:${p.id}`)?<button key={p.id} aria-haspopup="dialog"
+    {relic?<div className="pattern-grid">{list.map((p,index)=>(!canFindPattern(relic,p.id)||foundDetails.includes(`${relic}:${p.id}`))?<button key={p.id} aria-haspopup="dialog"
       onClick={()=>onOpenPattern(p.id)}>
       <img src={p.image} alt={p.name}/><b>{p.name}</b>
     </button>:<div className="pattern-hunt-locked" key={p.id} aria-label={`纹样 ${index+1} 尚未找到`}>?</div>)}</div>:<>
