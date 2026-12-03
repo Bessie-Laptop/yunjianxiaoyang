@@ -192,7 +192,7 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   }
 
   return <section className="pattern-hunt">
-    <button type="button" className="portal-cta" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+    <button type="button" className="portal-cta onward-button" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
       🔍 用放大镜找纹样{isHunt&&` · ${targets.length-remaining.length}/${targets.length}`}
     </button>
     {open&&<ChallengeDialog title="用放大镜找纹样" onClose={()=>setOpen(false)}>

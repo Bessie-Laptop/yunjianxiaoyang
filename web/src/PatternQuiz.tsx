@@ -28,12 +28,14 @@ function makeQuestion(learned:string[],previous?:Pattern){
   return {answer,options:shuffled([answer,...distractors])};
 }
 
-export default function PatternQuiz({learned,onLearn}:{learned:string[];onLearn:(id:string)=>void}){
+export default function PatternQuiz({learned,onLearn,onExplore}:{learned:string[];onLearn:(id:string)=>void;onExplore:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
   const titleId=useId();
   const [question,setQuestion]=useState<ReturnType<typeof makeQuestion>|null>(null);
   const [picked,setPicked]=useState<string|null>(null);
+  const [showCompletion,setShowCompletion]=useState(false);
   const correct=question!==null&&picked===question.answer.id;
+  const allLearned=patterns.every(pattern=>learned.includes(pattern.id));
   const [imageX,imageY]=motifOffsets[question?.answer.id??'']??[0,0];
 
   function next(previous?:Pattern){
@@ -42,14 +44,18 @@ export default function PatternQuiz({learned,onLearn}:{learned:string[];onLearn:
   }
 
   useEffect(()=>{
-    if(question&&!dialog.current?.open)dialog.current?.showModal();
-  },[question]);
+    if((question||showCompletion)&&!dialog.current?.open)dialog.current?.showModal();
+  },[question,showCompletion]);
 
   return <>
-    <button className="pattern-quiz-trigger" type="button" aria-haspopup="dialog" onClick={()=>next()}>纹样小问答</button>
+    <button className="pattern-quiz-trigger" type="button" aria-haspopup="dialog" onClick={()=>allLearned?setShowCompletion(true):next()}>纹样小问答</button>
     <dialog ref={dialog} className="pattern-card pattern-quiz" aria-labelledby={titleId}
-      onClose={()=>setQuestion(null)} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
-      {question&&<div className="pattern-card-content">
+      onClose={()=>{setQuestion(null);setShowCompletion(false)}} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+      {showCompletion?<div className="pattern-card-content">
+        <RoundClose type="button" className="pattern-card-close" aria-label="关闭闯关提示" onClick={()=>dialog.current?.close()}/>
+        <h3 id={titleId} role="status">你已经熟悉了所有纹样，开始探索闯关吧！</h3>
+        <button className="portal-cta onward-button" type="button" onClick={()=>{dialog.current?.close();onExplore()}}>前往寻羊揭谜→</button>
+      </div>:question&&<div className="pattern-card-content">
         <RoundClose type="button" className="pattern-card-close" aria-label="关闭纹样问答" onClick={()=>dialog.current?.close()}/>
         <h3 id={titleId}>这是什么纹样？</h3>
         <img className="pattern-quiz-image" src={question.answer.image} alt="待识别的纹样"
@@ -59,7 +65,12 @@ export default function PatternQuiz({learned,onLearn}:{learned:string[];onLearn:
             disabled={correct||picked===option.id}
             onClick={()=>{
               setPicked(option.id);
-              if(option.id===question.answer.id)onLearn(option.id);
+              if(option.id===question.answer.id){
+                onLearn(option.id);
+                if(patterns.every(pattern=>pattern.id===option.id||learned.includes(pattern.id))){
+                  setShowCompletion(true);
+                }
+              }
             }}>{answerLabel(option)}</button>)}
         </div>
         <p className="pattern-quiz-result" role="status">{picked&&(correct?<span className="pattern-quiz-correct">答对了！</span>:'再仔细看看，可以选另一个答案。')}</p>

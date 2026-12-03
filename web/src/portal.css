@@ -53,3 +53,19 @@
 @media (prefers-reduced-motion: reduce) {
   .portal-intro-finished { animation: none; }
 }
+@media (min-width: 601px) {
+  .portal-modal > article {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    column-gap: 20px;
+  }
+}
+
+.onward-button {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.onward-button:is(:hover, :focus-visible) {
+  background-color: #d2dfbe !important;
+  border-color: #a8bb90 !important;
+  color: #3f5634 !important;
+}
