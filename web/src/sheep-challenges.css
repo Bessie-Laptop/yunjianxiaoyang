@@ -51,6 +51,15 @@
   margin-top: 12px;
   margin-inline-start: 0;
 }
+.pattern-observation-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pattern-observation-options button:disabled {
+  opacity: .55;
+  cursor: default;
+}
 .portal-modal .pattern-hunt-photo {
   position: relative;
   width: 100%;
