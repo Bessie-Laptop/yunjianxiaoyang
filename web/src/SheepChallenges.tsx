@@ -5,13 +5,28 @@ import RoundClose from './RoundClose';
 import './sheep-challenges.css';
 
 // Coordinates are percentages of the full, uncropped catalog photograph.
-const hotspots: Record<string, readonly [pattern: string, x: number, y: number, rx: number, ry: number, clue: string][]> = {
+type Hotspot=readonly [pattern:string,x:number,y:number,rx:number,ry:number,clue:string];
+const originalHotspots:Record<string,readonly Hotspot[]> = {
   r0: [['p0',50,68,22,9,'看看尊腹下半部，找一找兽面的眼睛。'],['p1',53,59,18,4,'在兽面附近找细小的回旋底纹。']],
   r1: [['p0',63,78,5,12,'看看方鼎靠前的器足上有没有兽面。'],['p1',48,47,11,6,'找方鼎腹部中央反复折转的线条。'],['p2',47,58,13,5,'看方鼎腹部，找一排凸起的小圆点。']],
   r9: [['p5',49,75,22,12,'瓶腹上一瓣瓣竖排的纹饰像什么？']],
   r10: [['p6',65,53,8,6,'仔细看右边水池开口外侧的小颗粒。']],
   r12: [['p7',37,32,10,13,'看看高处那两棵芭蕉，找到展开的叶子。']],
   r20: [['p0',52,47,11,9,'看双羊背上的方尊，找一张左右对称的脸。']],
+};
+const hotspots:Record<string,readonly Hotspot[]>={
+  ...originalHotspots,
+  r13:[
+    ['p3',55,49,3,7,'看斜放的黑漆笔杆中段，找盘曲的金色龙身。'],
+    ['p4',47,75,3,3,'看黑漆笔杆靠近下端的位置，找红色花朵上方卷曲的小云头。'],
+  ],
+  r16:[
+    ['p4',45,40,4,3,'看碗口下方、松枝左侧，找卷曲的青花云头。'],
+    ['p8',59,44,5,5,'看羊首上方偏右，找一簇簇放射状的松针。'],
+    ['p9',69,51,3,7,'看羊背右上侧，找细长枝条旁成簇的竹叶。'],
+    ['p10',65,70,3,3,'看羊腿右下侧，找散开的花瓣。'],
+  ],
+  r20:[...originalHotspots.r20,['p1',65,80,3,6,'看右下方靠前的羊腿，找方折回转的纹样。']],
 };
 
 type Question = readonly [prompt: string, first: string, second: string, third: string, correct: 0|1|2];
@@ -47,15 +62,15 @@ const questions: Record<string,Question> = {
   r28:['我和双胞胎石羊摆出了什么姿势？','站立','奔跑','跪卧',2],
 };
 
-const progressKey = 'sheep-challenges-v1';
+const previousProgressKey = 'sheep-challenges-v1';
+const progressKey = 'sheep-challenges-v2';
 const requiredPatternCount = 9;
 const detailPatterns = new Map<string,string>();
-for(const pattern of patterns){
-  for(const relic of pattern.relics)detailPatterns.set(`${relic}:${pattern.id}`,pattern.id);
-}
 for(const [relic,targets] of Object.entries(hotspots)){
   for(const [pattern] of targets)detailPatterns.set(`${relic}:${pattern}`,pattern);
 }
+const previousHotspotIds=Object.entries(originalHotspots)
+  .flatMap(([relic,targets])=>targets.map(([pattern])=>`${relic}:${pattern}`));
 const questionIds = catalog.map(relic=>relic.id);
 type Progress = {details: string[]; answers: string[]};
 export const challengeCompletedEvent='sheep-challenges-completed';
@@ -75,9 +90,11 @@ function isComplete(progress:Progress){
 
 function readProgress():Progress{
   try {
-    const saved=JSON.parse(localStorage.getItem(progressKey)??'{}');
+    const current=localStorage.getItem(progressKey);
+    const saved=JSON.parse(current??localStorage.getItem(previousProgressKey)??'{}');
+    const validDetails=current===null?previousHotspotIds:[...detailPatterns.keys()];
     return {
-      details:Array.isArray(saved.details)?[...detailPatterns.keys()].filter(id=>saved.details.includes(id)):[],
+      details:Array.isArray(saved.details)?validDetails.filter(id=>saved.details.includes(id)):[],
       answers:questionIds.filter(id=>Array.isArray(saved.answers)&&saved.answers.includes(id)),
     };
   } catch {
@@ -89,7 +106,7 @@ export function useSheepChallenges(){
   const [progress,setProgress]=useState(readProgress);
   useEffect(()=>{
     function sync(event:StorageEvent){
-      if(event.key===progressKey||event.key===null)setProgress(readProgress());
+      if(event.key===progressKey||event.key===previousProgressKey||event.key===null)setProgress(readProgress());
     }
     window.addEventListener('storage',sync);
     return ()=>window.removeEventListener('storage',sync);
@@ -138,11 +155,9 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   const [size,setSize]=useState({width:0,height:0});
   const [message,setMessage]=useState('');
   const targets=hotspots[relic.id]??[];
-  const observationPatterns=patterns.filter(pattern=>pattern.relics.includes(relic.id)&&!canFindPattern(relic.id,pattern.id));
+  const related=patterns.some(pattern=>pattern.relics.includes(relic.id));
   const isHunt=targets.length>0;
   const remaining=targets.filter(([id])=>!details.includes(`${relic.id}:${id}`));
-  const total=targets.length+observationPatterns.length;
-  const observed=observationPatterns.filter(pattern=>details.includes(`${relic.id}:${pattern.id}`)).length;
   useEffect(()=>{
     const element=photo.current;
     if(!open||!element)return;
@@ -150,19 +165,25 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
     observer.observe(element);
     return ()=>observer.disconnect();
   },[open]);
-  if(!total)return null;
-
-  function markFound(id:string,name:string){
-    onFind(`${relic.id}:${id}`);
-    setMessage(`已记录${name}。`);
-  }
+  if(!isHunt&&!related)return null;
 
   function locate(x:number,y:number){
     if(!isHunt)return;
-    const hit=remaining.find(([,cx,cy,rx,ry])=>Math.abs(x-cx)<=rx&&Math.abs(y-cy)<=ry);
+    let hit:Hotspot|undefined;
+    let closest=Infinity;
+    for(const target of remaining){
+      const [,cx,cy,rx,ry]=target;
+      const dx=(x-cx)/rx,dy=(y-cy)/ry;
+      const distance=dx*dx+dy*dy;
+      if(Math.abs(dx)<=1&&Math.abs(dy)<=1&&distance<closest){
+        hit=target;
+        closest=distance;
+      }
+    }
     if(!hit){setMessage(remaining.length?'这里还没有找到新纹样，换个位置试试。':'这张照片的纹样已找齐。');return;}
     const name=patterns.find(pattern=>pattern.id===hit[0])?.name??'纹样';
-    markFound(hit[0],name);
+    onFind(`${relic.id}:${hit[0]}`);
+    setMessage(`找到${name}了！可以打开它的介绍。`);
   }
 
   function moveLens(event:PointerEvent<HTMLDivElement>){
@@ -172,10 +193,10 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
 
   return <section className="pattern-hunt">
     <button type="button" className="portal-cta" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
-      🔍 用放大镜找纹样 · {targets.length-remaining.length+observed}/{total}
+      🔍 用放大镜找纹样{isHunt&&` · ${targets.length-remaining.length}/${targets.length}`}
     </button>
     {open&&<ChallengeDialog title="用放大镜找纹样" onClose={()=>setOpen(false)}>
-      <p>{isHunt?'在照片上拖动放大镜，找到提示中的纹样后点击确认。也可用方向键移动，按 Enter 确认。':'移动放大镜或按方向键观察文物细节。'}</p>
+      <p>{isHunt?'在照片上拖动放大镜，点击找到的纹样。也可用方向键移动，按 Enter 确认。':'这张原图暂未标出可验证的纹样位置。可以移动放大镜观察文物细节。'}</p>
       <div ref={photo} className="pattern-hunt-photo" tabIndex={0} role="group" aria-label="文物照片与放大镜"
         onPointerDown={moveLens}
         onPointerMove={moveLens}
@@ -201,16 +222,6 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
       </div>
       {(isHunt||message)&&<p role="status">{message||remaining[0]?.[5]||'照片上的定位任务已完成。'}</p>}
       {message&&remaining.length>0&&<p>找纹样提示 · {remaining[0][5]}</p>}
-      {observationPatterns.length>0&&<>
-        <p>观察原图后，可记录已辨认的关联纹样。</p>
-        <div className="pattern-observation-options" role="group" aria-label="记录已找到的纹样">
-          {observationPatterns.map(pattern=>{
-            const found=details.includes(`${relic.id}:${pattern.id}`);
-            return <button key={pattern.id} type="button" className="portal-cta" disabled={found}
-              onClick={()=>markFound(pattern.id,pattern.name)}>{found?'已记录':'已找到'}{pattern.name}</button>;
-          })}
-        </div>
-      </>}
     </ChallengeDialog>}
   </section>;
 }
