@@ -151,6 +151,11 @@
     padding-bottom: 4px;
   }
   .portal-tab-4 .portal-section-title { margin-bottom: 2px; }
+  .portal-tab-4 .portal-module {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
   .portal-tab-4 .pattern-library {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);

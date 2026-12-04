@@ -64,11 +64,11 @@ const questions: Record<string,Question> = {
 
 const previousProgressKey = 'sheep-challenges-v1';
 const progressKey = 'sheep-challenges-v2';
-const requiredPatternCount = 9;
 const detailPatterns = new Map<string,string>();
 for(const [relic,targets] of Object.entries(hotspots)){
   for(const [pattern] of targets)detailPatterns.set(`${relic}:${pattern}`,pattern);
 }
+const requiredPatternCount = new Set(detailPatterns.values()).size;
 const previousHotspotIds=Object.entries(originalHotspots)
   .flatMap(([relic,targets])=>targets.map(([pattern])=>`${relic}:${pattern}`));
 const questionIds = catalog.map(relic=>relic.id);
@@ -81,7 +81,7 @@ function foundPatternCount(details:readonly string[]){
     const pattern=detailPatterns.get(detail);
     if(pattern)found.add(pattern);
   }
-  return Math.min(found.size,requiredPatternCount);
+  return found.size;
 }
 
 function isComplete(progress:Progress){

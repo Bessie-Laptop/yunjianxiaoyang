@@ -1,9 +1,10 @@
 import {Canvas, useFrame, useThree} from '@react-three/fiber';
 import {Html, OrbitControls} from '@react-three/drei';
-import {useEffect, useLayoutEffect, useMemo, useRef} from 'react';
+import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {CatmullRomCurve3, Color, Group, Mesh, MeshStandardMaterial, Shape, Vector3} from 'three';
 import {discoveriesToUnlock, discoveryCount, worlds} from './worldProgress';
 import {prefetchSceneSheep} from './sceneSheepImages';
+import WorldFirstFrame,{WorldFirstFrameContext} from './WorldFirstFrame';
 import './sheep-world-map.css';
 
 type Point = [number,number,number];
@@ -106,7 +107,7 @@ function Terrain({index}:{index:number}) {
     return shape;
   },[index]);
   const {ground,edge}=regions[index];
-  return <mesh rotation-x={-Math.PI/2} position-y={.015} receiveShadow>
+  return <mesh rotation-x={-Math.PI/2} position-y={.015} receiveShadow={index!==3}>
     <extrudeGeometry args={[outline,{depth:.045,bevelEnabled:false}]}/>
     <meshStandardMaterial attach="material-0" color={ground} roughness={.95}/>
     <meshStandardMaterial attach="material-1" color={edge} roughness={.95}/>
@@ -166,10 +167,11 @@ function Roof({position}:{position:Point}) {
     <mesh position-y={.73} castShadow>
       <boxGeometry args={[1.17,.08,1.17]}/><meshStandardMaterial color="#a46252"/>
     </mesh>
-    <mesh position-y={.99} rotation-y={Math.PI/4} castShadow>
-      <coneGeometry args={[.93,.44,4]}/><meshStandardMaterial color="#396f66" flatShading/>
+    {/* Sink the roof cap into its trim so their faces do not share a plane. */}
+    <mesh position-y={.98} rotation-y={Math.PI/4} castShadow>
+      <coneGeometry args={[.93,.46,4]}/><meshStandardMaterial color="#396f66" flatShading/>
     </mesh>
-    <mesh position-y={.08}><boxGeometry args={[1.09,.16,1.09]}/><meshStandardMaterial color="#e3cfaa"/></mesh>
+    <mesh position-y={.07}><boxGeometry args={[1.09,.18,1.09]}/><meshStandardMaterial color="#e3cfaa"/></mesh>
   </group>;
 }
 
@@ -236,12 +238,19 @@ function Scenery({index}:{index:number}) {
   </>;
 }
 
-function WorldPortal({index,scene,reducedMotion}:{index:number;scene:string;reducedMotion:boolean}) {
+function WorldPortal({index,world,reducedMotion}:{index:number;world:typeof worlds[number];reducedMotion:boolean}) {
+  const [scene]=world;
+  const [hovered,setHovered]=useState(false);
+  const [focused,setFocused]=useState(false);
+  const active=hovered||focused;
   const ring=useRef<Group>(null);
-  useFrame(({clock})=>{
-    if(ring.current&&!reducedMotion)ring.current.position.y=.45+Math.sin(clock.elapsedTime*1.8+index)*.065;
+  useFrame(({clock},delta)=>{
+    if(!ring.current||reducedMotion)return;
+    const height=.45+Math.sin(clock.elapsedTime*1.8+index)*.065+(active?.16:0);
+    ring.current.position.y+=(height-ring.current.position.y)*(1-Math.exp(-14*delta));
   });
-  return <group position={[0,.07,.62]} onPointerOver={()=>prefetchSceneSheep(scene)}
+  return <group position={[0,.07,.62]} onPointerOver={()=>{setHovered(true);prefetchSceneSheep(scene)}}
+    onPointerOut={()=>setHovered(false)}
     onPointerDown={()=>prefetchSceneSheep(scene)} onClick={event=>{
     event.stopPropagation();
     if(event.delta>5)return;
@@ -249,9 +258,11 @@ function WorldPortal({index,scene,reducedMotion}:{index:number;scene:string;redu
   }}>
     <mesh><cylinderGeometry args={[.37,.43,.14,18]}/><meshStandardMaterial color="#f0d39e"/></mesh>
     <group ref={ring} position-y={.45}>
-      <mesh><torusGeometry args={[.29,.048,10,28]}/><meshStandardMaterial color="#fff5cb" emissive="#ffbe64" emissiveIntensity={.65}/></mesh>
-      <mesh rotation-z={Math.PI/4}><octahedronGeometry args={[.14]}/><meshStandardMaterial color="#ddfcf0" emissive="#7fdbc1" emissiveIntensity={.5}/></mesh>
+      <mesh><torusGeometry args={[.29,.048,10,28]}/><meshStandardMaterial color="#fff5cb" emissive="#ffbe64" emissiveIntensity={active?1.85:.65}/></mesh>
+      <mesh rotation-z={Math.PI/4}><octahedronGeometry args={[.14]}/><meshStandardMaterial color="#ddfcf0" emissive="#7fdbc1" emissiveIntensity={active?1.35:.5}/></mesh>
+      <pointLight color="#ffca7d" intensity={active?2.1:0} distance={1.8}/>
     </group>
+    <Html position={[0,.45,0]} center><PortalLink world={world} onHover={setHovered} onFocusChange={setFocused}/></Html>
   </group>;
 }
 
@@ -263,7 +274,7 @@ function MapCamera() {
   const camera=useThree(state=>state.camera);
   const fitZoom=Math.min(width/19.4,height/12.8);
   const initialZoom=fitZoom*1.21;
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     camera.zoom=initialZoom;
     camera.updateProjectionMatrix();
   },[camera,initialZoom]);
@@ -271,11 +282,12 @@ function MapCamera() {
     minPolarAngle={.26} maxPolarAngle={1.24} minZoom={fitZoom*.72} maxZoom={fitZoom*2.2}/>;
 }
 
-function PortalLink({world}:{world:typeof worlds[number]}) {
+function PortalLink({world,onHover,onFocusChange}:{world:typeof worlds[number];onHover?:(active:boolean)=>void;onFocusChange?:(active:boolean)=>void}) {
   const [id,name]=world;
   return <a className="sheep-map-portal" aria-label={`传送至${name}`} href={`?scene=${id}`}
-    onPointerEnter={()=>prefetchSceneSheep(id)} onPointerDown={()=>prefetchSceneSheep(id)}
-    onFocus={()=>prefetchSceneSheep(id)}/>;
+    onPointerEnter={()=>{onHover?.(true);prefetchSceneSheep(id)}} onPointerLeave={()=>onHover?.(false)}
+    onPointerDown={()=>prefetchSceneSheep(id)}
+    onFocus={()=>{onFocusChange?.(true);prefetchSceneSheep(id)}} onBlur={()=>onFocusChange?.(false)}/>;
 }
 
 function RegionScenery({index,unlocked}:{index:number;unlocked:boolean}) {
@@ -305,6 +317,7 @@ function RegionScenery({index,unlocked}:{index:number;unlocked:boolean}) {
 }
 
 export default function SheepWorldMap({found}: {found: readonly string[]}) {
+  const [firstFrame,setFirstFrame]=useState(false);
   const counts=worlds.map(([, ,group])=>discoveryCount(found,group));
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const routes=useMemo(()=>{
@@ -316,10 +329,14 @@ export default function SheepWorldMap({found}: {found: readonly string[]}) {
       [junction,new Vector3(-1.48,0,2.91),stops[4]],
     ].map(points=>new CatmullRomCurve3(points));
   },[]);
-  return <section className="sheep-world-map" aria-label="羊羊世界立体地图">
-    <Canvas orthographic camera={{position:[0,15+mapCameraOffsetY,13],near:.1,far:60}} dpr={[1,1.5]} frameloop={reducedMotion?'demand':'always'} shadows
+  return <section className={`sheep-world-map ${firstFrame?'sheep-world-map-ready':''}`} aria-label="羊羊世界立体地图">
+    <Canvas className="sheep-map-stage" style={{visibility:firstFrame||reducedMotion?'visible':'hidden'}}
+      orthographic camera={{position:[0,15+mapCameraOffsetY,13],near:.1,far:60}} dpr={[1,1.5]} frameloop={reducedMotion?'demand':'always'} shadows
       fallback={<div className="sheep-map-fallback">{worlds.map((world,index)=>counts[index]>=discoveriesToUnlock&&<PortalLink key={world[0]} world={world}/>)}</div>}>
       <MapCamera/>
+      <WorldFirstFrameContext.Provider value={()=>setFirstFrame(true)}>
+        <WorldFirstFrame ready frames={reducedMotion?1:3}/>
+      </WorldFirstFrameContext.Provider>
       <hemisphereLight args={['#fff9eb','#a78c72',1.85]}/>
       <directionalLight position={[-6,10,5]} intensity={2.05} castShadow shadow-mapSize={[1024,1024]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.025}/>
       <FloatingClouds/>
@@ -331,8 +348,7 @@ export default function SheepWorldMap({found}: {found: readonly string[]}) {
         const unlocked=counts[index]>=discoveriesToUnlock;
         return <group key={world[0]} position={regions[index].position}>
           <RegionScenery index={index} unlocked={unlocked}/>
-          {unlocked&&<WorldPortal index={index} scene={world[0]} reducedMotion={reducedMotion}/>}
-          {unlocked&&<Html position={[0,.52,.62]} center><PortalLink world={world}/></Html>}
+          {unlocked&&<WorldPortal index={index} world={world} reducedMotion={reducedMotion}/>}
         </group>;
       })}
     </Canvas>

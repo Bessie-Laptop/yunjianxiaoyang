@@ -6,6 +6,8 @@
   overflow: hidden;
   flex: 1 0 auto;
   margin-bottom: 16px;
+}
+.sheep-map-stage {
   background: radial-gradient(ellipse 55% 60% at 50% 40%, #e1e5ed 0%, #e8ebf066 60%, transparent 100%) no-repeat center bottom / 100% 160px;
 }
 .portal.portal-tab-1 {
@@ -30,11 +32,34 @@
   width: min(90%, calc(1280px - 10vw));
   margin-inline: auto;
 }
+.portal-tab-1 .portal-module {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
 .sheep-map-portal {
   display: block;
   width: 36px;
   height: 36px;
   border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheep-world-map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #f8f6ee;
+    pointer-events: none;
+  }
+  .sheep-world-map-ready::after {
+    animation: sheep-map-reveal var(--portal-module-fade) both;
+    animation-duration: 0.5s;
+  }
+}
+@keyframes sheep-map-reveal {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 .sheep-map-portal:focus-visible {
   outline: 2px solid #597c6b;
@@ -50,6 +75,17 @@
 .sheep-map-fallback .sheep-map-portal {
   border: 3px solid #b38d50;
   background: #fff4d3;
+}
+.sheep-map-fallback .sheep-map-portal:is(:hover, :focus-visible) {
+  box-shadow: 0 0 16px 4px #ffbf69d9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheep-map-fallback .sheep-map-portal {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .sheep-map-fallback .sheep-map-portal:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+  }
 }
 
 @media (max-width: 760px) {
