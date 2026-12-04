@@ -4,7 +4,7 @@ import './PatternWheel.css';
 import './interaction-marker.css';
 import NavigationChevron from './NavigationChevron';
 
-import {fullPatternImage,motifOffsets,patternPreview} from './patternStickers';
+import {motifOffsets} from './patternStickers';
 import {prefetchOriginal} from './prefetchOriginal';
 
 const outerFretCount=88;
@@ -67,7 +67,7 @@ export default function PatternWheel({active,onSelect,onOpen,children}:{active:s
     const angle=(i-turn)*Math.PI*2/variants.length-Math.PI/2;
     const position=(radius:number)=>({left:`${50+Math.cos(angle)*radius}%`,top:`${50+Math.sin(angle)*radius}%`});
     return <div key={v.id}>
-     <button className="wheel-motif" data-pattern={v.parent} style={position(39)} aria-label={v.name} aria-pressed={current===i} onClick={()=>choose(i)}><img src={patternPreview(v.id)} alt="" style={motifOffsets[v.id]&&{transform:`translate(${motifOffsets[v.id][0]}%, ${motifOffsets[v.id][1]}%)`}}/></button>
+     <button className="wheel-motif" data-pattern={v.parent} style={position(39)} aria-label={v.name} aria-pressed={current===i} onClick={()=>choose(i)}><img src={v.image} alt="" style={motifOffsets[v.id]&&{transform:`translate(${motifOffsets[v.id][0]}%, ${motifOffsets[v.id][1]}%)`}}/></button>
      <button className="wheel-name" style={position(25.6)} aria-pressed={current===i} onClick={()=>choose(i)}>{v.name.split('·').map((part,j)=><span key={j}>{part}</span>)}</button>
     </div>;
    })}
@@ -77,8 +77,8 @@ export default function PatternWheel({active,onSelect,onOpen,children}:{active:s
   <div className="pattern-wheel-controls"><button onClick={()=>move(-1)} aria-label="上一个纹样"><NavigationChevron direction="left"/></button><p>点击纹样或名称，转到眼前细看</p><button onClick={()=>move(1)} aria-label="下一个纹样"><NavigationChevron direction="right"/></button></div>
   <div className="pattern-wheel-actions">
    <button type="button" className="wheel-archive-button" aria-haspopup="dialog"
-     onPointerEnter={()=>prefetchOriginal(fullPatternImage(variants[current].image))}
-     onFocus={()=>prefetchOriginal(fullPatternImage(variants[current].image))}
+     onPointerEnter={()=>prefetchOriginal(variants[current].image)}
+     onFocus={()=>prefetchOriginal(variants[current].image)}
      onClick={()=>onOpen(variants[current].id)}>查看纹样档案 <span aria-hidden="true">↗</span></button>
    {children}
   </div>
