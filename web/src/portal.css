@@ -73,6 +73,23 @@
   --portal-module-fade: 240ms ease-out;
 }
 
+.portal-section {
+  position: relative;
+}
+
+.portal .portal-module-status {
+  position: absolute;
+  inset: 50% 0 auto;
+  margin: 0;
+  text-align: center;
+  animation: portal-loading-status 0s 350ms both;
+}
+
+@keyframes portal-loading-status {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
 .portal:not(.portal-tab-1) .portal-module-loading {
   opacity: 0;
 }

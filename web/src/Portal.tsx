@@ -29,9 +29,9 @@ function PortalModule({children}:{children:ReactNode}){
     })).then(()=>{if(active)setReady(true)});
     return ()=>{active=false};
   },[]);
-  return <div ref={content}
+  return <>{!ready&&<p className="portal-module-status" role="status">正在加载图片…</p>}<div ref={content}
     className={`portal-module ${ready?'portal-module-ready':'portal-module-loading'}`}
-    aria-busy={!ready} inert={!ready}>{children}</div>;
+    aria-busy={!ready} inert={!ready}>{children}</div></>;
 }
 
 function archiveBody(text:string,name:string){

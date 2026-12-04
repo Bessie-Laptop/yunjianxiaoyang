@@ -6,7 +6,6 @@ import './discover.css';
 
 type Relic = typeof catalog[number];
 export const sheepArt = (id:string) => `./cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
-export const relicPhotoExtension = (id:string) => `./cards/${id}-photo.png?v=20261106-2`;
 
 function Corner(){
   return <svg viewBox="0 0 45 45" aria-hidden="true">
@@ -46,15 +45,15 @@ export default function DiscoverCarousel({items,initialRelicId,found,onDiscover,
             onClick={()=>{if(swiped.current){swiped.current=false;return}if(!central){setActive(i);setPhoto(false)}else flip()}}>
             <div className="discover-flipper">
               <div className="discover-face discover-sheep" aria-hidden={back}>
-                <span className={'discover-animal '+(!known?'is-silhouette':'')}><img src={sheepArt(r.id)} alt={known?r.name+'的创意羊羊形象':''} draggable={false}/></span>
+                <span className={'discover-animal '+(!known?'is-silhouette':'')}><img src={`./previews/cards/${r.id}-sheep.webp`} fetchPriority={central?'high':'auto'} alt={known?r.name+'的创意羊羊形象':''} draggable={false}/></span>
                 <FramePattern/>
                 <span className="discover-ornaments">{[0,1,2,3].map(n=><i key={n}><Corner/></i>)}</span>
               </div>
               <div className="discover-face discover-photo" aria-hidden={!back}>
-                <img className="discover-photo-extension" src={relicPhotoExtension(r.id)} alt="" draggable={false}/>
-                
-                {/* The original stays intact above the AI background extension. */}
-                <img className="discover-photo-original" src={r.image} alt={r.name+'文物原图'} draggable={false}/>
+                {central&&known&&<>
+                  <img className="discover-photo-extension" src={`./previews/cards/${r.id}-photo.webp`} alt="" draggable={false}/>
+                  <img className="discover-photo-original" src={`./previews/relics/${r.id}.webp`} alt={r.name+'文物原图'} draggable={false}/>
+                </>}
               </div>
             </div>
           </button>
