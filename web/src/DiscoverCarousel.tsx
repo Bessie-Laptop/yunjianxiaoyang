@@ -1,6 +1,7 @@
 import NavigationChevron from './NavigationChevron';
 import {useRef, useState, type CSSProperties, type PointerEvent} from 'react';
 import catalog from './catalog.json';
+import {prefetchOriginal} from './prefetchOriginal';
 
 import './discover.css';
 
@@ -8,7 +9,7 @@ type Relic = typeof catalog[number];
 export const sheepArt = (id:string) => `./cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
 const sheepPreview=(id:string)=>`./previews/cards/${id}-sheep.webp`;
 const photoBackground=(id:string)=>`./previews/cards/${id}-photo.webp`;
-const photoPreview=(id:string)=>`./previews/relics/${id}.webp`;
+export const photoPreview=(id:string)=>`./previews/relics/${id}.webp`;
 
 let previewLoad:Promise<unknown>|undefined;
 export function loadDiscoverPreviews(priority:'auto'|'low'='auto'){
@@ -82,7 +83,9 @@ export default function DiscoverCarousel({items,initialRelicId,found,onDiscover,
     <div className="discover-controls">
       <div className="discover-pagination"><span>{String(active+1).padStart(2,'0')}</span><i/><span>{String(items.length).padStart(2,'0')}</span></div>
       <p role="status" aria-live="polite">{revealed?current.name:'尚未揭晓的吉羊'}</p>
-      <div className="discover-actions"><button onClick={flip}>{!revealed?'揭晓羊羊':photo?'↓ 返回羊羊':'↑ 查看文物'}</button><button disabled={!revealed} onClick={()=>onDetails(current)}>文物档案 ↗</button></div>
+      <div className="discover-actions"><button onClick={flip}>{!revealed?'揭晓羊羊':photo?'↓ 返回羊羊':'↑ 查看文物'}</button><button disabled={!revealed}
+        onPointerEnter={()=>{if(revealed)prefetchOriginal(current.image)}} onFocus={()=>prefetchOriginal(current.image)}
+        onClick={()=>onDetails(current)}>文物档案 ↗</button></div>
     </div>
     <p className="discover-help">左右滑动或点击两侧切换 · 点击轮廓揭晓 · 上滑查看文物原图</p>
   </div>

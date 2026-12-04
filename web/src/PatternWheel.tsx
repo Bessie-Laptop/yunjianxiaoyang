@@ -4,7 +4,8 @@ import './PatternWheel.css';
 import './interaction-marker.css';
 import NavigationChevron from './NavigationChevron';
 
-import {motifOffsets,patternPreview} from './patternStickers';
+import {fullPatternImage,motifOffsets,patternPreview} from './patternStickers';
+import {prefetchOriginal} from './prefetchOriginal';
 
 const outerFretCount=88;
 const outerFretInnerRadius=461;
@@ -76,6 +77,8 @@ export default function PatternWheel({active,onSelect,onOpen,children}:{active:s
   <div className="pattern-wheel-controls"><button onClick={()=>move(-1)} aria-label="上一个纹样"><NavigationChevron direction="left"/></button><p>点击纹样或名称，转到眼前细看</p><button onClick={()=>move(1)} aria-label="下一个纹样"><NavigationChevron direction="right"/></button></div>
   <div className="pattern-wheel-actions">
    <button type="button" className="wheel-archive-button" aria-haspopup="dialog"
+     onPointerEnter={()=>prefetchOriginal(fullPatternImage(variants[current].image))}
+     onFocus={()=>prefetchOriginal(fullPatternImage(variants[current].image))}
      onClick={()=>onOpen(variants[current].id)}>查看纹样档案 <span aria-hidden="true">↗</span></button>
    {children}
   </div>

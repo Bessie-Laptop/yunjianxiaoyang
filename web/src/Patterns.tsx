@@ -7,8 +7,17 @@ import patterns from './patterns.json';
 import catalog from './catalog.json';
 import ArchiveKeywords, {patternKeywords} from './ArchiveKeywords';
 import {canFindPattern} from './SheepChallenges';
-import {patternStickers,savedStickerCatalog} from './patternStickers';
+import {fullPatternImage,patternPreview,patternStickers,savedStickerCatalog} from './patternStickers';
 export type Sticker={id:string;pattern:string;x:number;y:number;size:number;rotation:number};
+
+function ArchivePatternImage({image,preview,alt}:{image:string;preview?:string;alt:string}){
+  const [ready,setReady]=useState(false);
+  return <img src={fullPatternImage(image)} alt={alt} fetchPriority="high"
+    style={!ready&&preview?{background:`url("${preview}") center / contain no-repeat`}:undefined}
+    onLoad={()=>setReady(true)}
+    onError={event=>{if(event.currentTarget.getAttribute('src')!==image)event.currentTarget.src=image}}/>;
+}
+
 export function PatternLibrary({learned,onLearn,onExplore,onFind,relic,foundDetails,onOpenPattern,initialPattern,onCardClose}:{learned:string[];onLearn:(id:string)=>void;onExplore:()=>void;onFind:(id:string)=>void;relic?:string;foundDetails:string[];onOpenPattern:(id:string)=>void;initialPattern?:string;onCardClose:()=>void}){
   const [active,setActive]=useState<string|null>(initialPattern??null);
   const [cardOpen,setCardOpen]=useState(Boolean(initialPattern));
@@ -30,7 +39,8 @@ export function PatternLibrary({learned,onLearn,onExplore,onFind,relic,foundDeta
   }
 
   const reading=pattern&&<article className="pattern-reading">
-    <img src={selectedVariant?.image??pattern.image} alt={selectedVariant?.name??pattern.name}/>
+    <ArchivePatternImage key={selectedVariant?.id??pattern.id} image={selectedVariant?.image??pattern.image}
+      preview={selectedVariant?patternPreview(selectedVariant.id):undefined} alt={selectedVariant?.name??pattern.name}/>
     <div>
       <h3 id={titleId}>{patternName}{variantName&&<small className="pattern-variant-name">{variantName}</small>}</h3>
       <p><ArchiveKeywords text={pattern.intro} keywords={patternKeywords[pattern.id]}/></p>
@@ -55,7 +65,7 @@ export function PatternLibrary({learned,onLearn,onExplore,onFind,relic,foundDeta
     </>}
     {relic?<div className="pattern-grid">{list.map((p,index)=>foundDetails.includes(`${relic}:${p.id}`)?<button key={p.id} aria-haspopup="dialog"
       onClick={()=>onOpenPattern(p.id)}>
-      <img src={p.image} alt={p.name}/><b>{p.name}</b>
+      <img src={fullPatternImage(p.image)} alt={p.name}/><b>{p.name}</b>
     </button>:<div className="pattern-hunt-locked" key={p.id} aria-label={`纹样 ${index+1} 尚未找到`}>?</div>)}</div>:<>
       <PatternWheel active={active} onSelect={setActive} onOpen={id=>{setActive(id);setCardOpen(true)}}>
         <PatternQuiz learned={learned} onLearn={onLearn} onExplore={onExplore}/>

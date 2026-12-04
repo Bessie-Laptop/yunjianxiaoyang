@@ -96,6 +96,20 @@
 .portal-archive-loading {
   opacity: 0;
 }
+.portal-archive-preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 20px;
+  pointer-events: none;
+  animation: portal-loading-status 0s 350ms both;
+}
+.portal-archive-preview img {
+  max-width: min(66vw, 440px);
+  max-height: min(55vh, 360px);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .portal-module-ready {
