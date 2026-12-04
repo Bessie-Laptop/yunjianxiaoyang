@@ -1,6 +1,6 @@
 import RoundClose from './RoundClose';
 import {useEffect,useId,useRef,useState} from 'react';
-import {motifOffsets,patternStickers as patterns} from './patternStickers';
+import {motifOffsets,patternPreview,patternStickers as patterns} from './patternStickers';
 
 type Pattern=(typeof patterns)[number];
 
@@ -58,7 +58,7 @@ export default function PatternQuiz({learned,onLearn,onExplore}:{learned:string[
       </div>:question&&<div className="pattern-card-content">
         <RoundClose type="button" className="pattern-card-close" aria-label="关闭纹样问答" onClick={()=>dialog.current?.close()}/>
         <h3 id={titleId}>这是什么纹样？</h3>
-        <img className="pattern-quiz-image" src={question.answer.image} alt="待识别的纹样"
+        <img className="pattern-quiz-image" src={patternPreview(question.answer.id)} alt="待识别的纹样"
           style={{transform:`translate(${imageX}%, ${imageY}%)`}}/>
         <div className="pattern-quiz-options" role="group" aria-label="纹样名称选项">
           {question.options.map(option=><button key={option.id} type="button"

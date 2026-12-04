@@ -4,8 +4,8 @@ import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {CatmullRomCurve3, Color, Group, Mesh, MeshStandardMaterial, Shape, Vector3} from 'three';
 import {discoveriesToUnlock, discoveryCount, worlds} from './worldProgress';
 import {prefetchSceneSheep} from './sceneSheepImages';
-import WorldFirstFrame,{WorldFirstFrameContext} from './WorldFirstFrame';
-import './sheep-world-map.css';
+import WorldFirstFrame from './WorldFirstFrame';
+import {WorldFirstFrameContext} from './worldFirstFrameContext';
 
 type Point = [number,number,number];
 

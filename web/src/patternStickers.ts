@@ -1,6 +1,8 @@
 import patterns from './patterns.json';
 import variants from './patternVariants.json';
 
+export const patternPreview=(id:string)=>`./previews/patterns/${id}.webp`;
+
 export const patternStickers=variants.map(variant=>{
   const parent=patterns.find(pattern=>pattern.id===variant.parent)!;
   return {...parent,...variant};

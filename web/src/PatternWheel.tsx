@@ -4,7 +4,7 @@ import './PatternWheel.css';
 import './interaction-marker.css';
 import NavigationChevron from './NavigationChevron';
 
-import {motifOffsets} from './patternStickers';
+import {motifOffsets,patternPreview} from './patternStickers';
 
 const outerFretCount=88;
 const outerFretInnerRadius=461;
@@ -66,7 +66,7 @@ export default function PatternWheel({active,onSelect,onOpen,children}:{active:s
     const angle=(i-turn)*Math.PI*2/variants.length-Math.PI/2;
     const position=(radius:number)=>({left:`${50+Math.cos(angle)*radius}%`,top:`${50+Math.sin(angle)*radius}%`});
     return <div key={v.id}>
-     <button className="wheel-motif" data-pattern={v.parent} style={position(39)} aria-label={v.name} aria-pressed={current===i} onClick={()=>choose(i)}><img src={`./previews/patterns/${v.id}.webp`} alt="" style={motifOffsets[v.id]&&{transform:`translate(${motifOffsets[v.id][0]}%, ${motifOffsets[v.id][1]}%)`}}/></button>
+     <button className="wheel-motif" data-pattern={v.parent} style={position(39)} aria-label={v.name} aria-pressed={current===i} onClick={()=>choose(i)}><img src={patternPreview(v.id)} alt="" style={motifOffsets[v.id]&&{transform:`translate(${motifOffsets[v.id][0]}%, ${motifOffsets[v.id][1]}%)`}}/></button>
      <button className="wheel-name" style={position(25.6)} aria-pressed={current===i} onClick={()=>choose(i)}>{v.name.split('·').map((part,j)=><span key={j}>{part}</span>)}</button>
     </div>;
    })}

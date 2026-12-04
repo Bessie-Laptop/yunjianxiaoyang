@@ -1,7 +1,6 @@
-import {createContext,useContext,useEffect,useRef} from 'react';
+import {useContext,useEffect,useRef} from 'react';
 import {useFrame} from '@react-three/fiber';
-
-export const WorldFirstFrameContext=createContext<(()=>void)|null>(null);
+import {WorldFirstFrameContext} from './worldFirstFrameContext';
 
 export default function WorldFirstFrame({ready,frames=1}:{ready:boolean;frames?:number}){
   const onReady=useContext(WorldFirstFrameContext);
