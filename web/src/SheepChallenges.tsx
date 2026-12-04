@@ -2,6 +2,8 @@ import {useEffect, useId, useRef, useState, type CSSProperties, type PointerEven
 import catalog from './catalog.json';
 import patterns from './patterns.json';
 import RoundClose from './RoundClose';
+import {prefetchOriginal} from './prefetchOriginal';
+import {photoPreview} from './DiscoverCarousel';
 import './sheep-challenges.css';
 
 // Coordinates are percentages of the full, uncropped catalog photograph.
@@ -150,6 +152,8 @@ function ChallengeDialog({title,onClose,children}:{title:string;onClose:()=>void
 
 export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number];details:string[];onFind:(id:string)=>void}){
   const [open,setOpen]=useState(false);
+  const [original,setOriginal]=useState<'loading'|'ready'|'failed'>('loading');
+  const [attempt,setAttempt]=useState(0);
   const [aim,setAim]=useState({x:50,y:50});
   const photo=useRef<HTMLDivElement>(null);
   const [size,setSize]=useState({width:0,height:0});
@@ -158,6 +162,20 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   const related=patterns.some(pattern=>pattern.relics.includes(relic.id));
   const isHunt=targets.length>0;
   const remaining=targets.filter(([id])=>!details.includes(`${relic.id}:${id}`));
+  useEffect(()=>{
+    if(!open)return;
+    let active=true;
+    const image=new Image();
+    image.fetchPriority='high';
+    image.src=relic.image;
+    const timeout=window.setTimeout(()=>{if(active)setOriginal('failed')},15000);
+    void image.decode().then(()=>{
+      if(active)setOriginal('ready');
+    },()=>{
+      if(active)setOriginal('failed');
+    }).finally(()=>window.clearTimeout(timeout));
+    return ()=>{active=false;window.clearTimeout(timeout)};
+  },[open,relic.image,attempt]);
   useEffect(()=>{
     const element=photo.current;
     if(!open||!element)return;
@@ -168,7 +186,7 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   if(!isHunt&&!related)return null;
 
   function locate(x:number,y:number){
-    if(!isHunt)return;
+    if(!isHunt||original!=='ready')return;
     let hit:Hotspot|undefined;
     let closest=Infinity;
     for(const target of remaining){
@@ -192,7 +210,8 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
   }
 
   return <section className="pattern-hunt">
-    <button type="button" className="portal-cta onward-button" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+    <button type="button" className="portal-cta onward-button" aria-haspopup="dialog" onClick={()=>setOpen(true)}
+      onPointerEnter={()=>prefetchOriginal(relic.image)} onFocus={()=>prefetchOriginal(relic.image)}>
       🔍 用放大镜找纹样{isHunt&&` · ${targets.length-remaining.length}/${targets.length}`}
     </button>
     {open&&<ChallengeDialog title="用放大镜找纹样" onClose={()=>setOpen(false)}>
@@ -213,13 +232,14 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
             setAim(({x,y})=>({x:Math.max(0,Math.min(100,x+step[0])),y:Math.max(0,Math.min(100,y+step[1]))}));
           }
         }}>
-        <img src={relic.image} alt={relic.name} draggable={false}/>
-        <span aria-hidden="true" className="pattern-hunt-lens" style={{
+        <img src={original==='ready'?relic.image:photoPreview(relic.id)} alt={relic.name} draggable={false}/>
+        {original==='ready'&&<span aria-hidden="true" className="pattern-hunt-lens" style={{
           '--lens-x':`${aim.x}%`,'--lens-y':`${aim.y}%`,backgroundImage:`url("${relic.image}")`,
           backgroundSize:`${size.width*2}px ${size.height*2}px`,
           backgroundPosition:`${42-size.width*aim.x/50}px ${42-size.height*aim.y/50}px`,
-        } as CSSProperties}/>
+        } as CSSProperties}/>}
       </div>
+      {original==='failed'&&<button type="button" className="portal-cta" onClick={()=>{setOriginal('loading');setAttempt(count=>count+1)}}>重试加载原图</button>}
       {(isHunt||message)&&<p role="status">{message||remaining[0]?.[5]||'照片上的定位任务已完成。'}</p>}
       {message&&remaining.length>0&&<p>找纹样提示 · {remaining[0][5]}</p>}
     </ChallengeDialog>}
