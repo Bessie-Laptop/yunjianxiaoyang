@@ -2,19 +2,74 @@ import {use,useEffect,useMemo,useRef,type ReactNode} from 'react';
 import * as T from 'three';
 import type {RelicSheepId} from './catalogSheepProfiles';
 import {catalogSheepProfiles} from './catalogSheepProfiles';
-import {buildSheepReference} from './sheepReferenceGeometry';
+import type {buildSheepReference} from './sheepReferenceGeometry';
 import {loadSheepImage} from '../sceneSheepImages';
+import {sheepArt} from '../DiscoverCarousel';
 import {useSheepGoldOutline} from './sheepGoldOutline';
+import type {SheepReferenceRequest,SheepReferenceResult} from './sheepReference.worker';
 
 type Reference=ReturnType<typeof buildSheepReference>;
 
 // World navigation loads a new document, so each scene's models are shared for its lifetime.
 const references=new Map<RelicSheepId,Promise<Reference|null>>();
+let worker:Worker|undefined;
+
+async function reconstructOnMainThread(id:RelicSheepId){
+  const [{buildSheepReference},image]=await Promise.all([
+    import('./sheepReferenceGeometry'),loadSheepImage(id),
+  ]);
+  return buildSheepReference(id,image);
+}
+
+async function reconstructReference(id:RelicSheepId):Promise<Reference>{
+  if(typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'){
+    return reconstructOnMainThread(id);
+  }
+  try {
+    const loader=worker??=new Worker(new URL('./sheepReference.worker.ts',import.meta.url),{type:'module'});
+    const result=await new Promise<SheepReferenceResult>((resolve,reject)=>{
+      function finish(){
+        window.clearTimeout(timeout);
+        loader.removeEventListener('message',receive);
+        loader.removeEventListener('error',fail);
+      }
+      function fail(){
+        finish();
+        reject(new Error(`Worker could not reconstruct ${id}`));
+      }
+      function receive({data}:MessageEvent<SheepReferenceResult|{id:RelicSheepId;error:true}>){
+        if(data.id!==id)return;
+        if('error' in data)fail();
+        else {finish();resolve(data)}
+      }
+      const timeout=window.setTimeout(fail,20000);
+      loader.addEventListener('message',receive);
+      loader.addEventListener('error',fail);
+      const request:SheepReferenceRequest={id,url:new URL(sheepArt(id),document.baseURI).href};
+      loader.postMessage(request);
+    });
+    const textureFrom=(pixels:ImageData)=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=pixels.width;
+      canvas.height=pixels.height;
+      canvas.getContext('2d')!.putImageData(pixels,0,0);
+      const texture=new T.CanvasTexture(canvas);
+      texture.colorSpace=T.SRGBColorSpace;
+      return texture;
+    };
+    const texture=textureFrom(result.texture);
+    texture.anisotropy=4;
+    return {geometry:new T.BufferGeometryLoader().parse(result.geometry),texture,
+      ends:textureFrom(result.ends),modelHeight:result.modelHeight};
+  } catch {
+    return reconstructOnMainThread(id);
+  }
+}
 
 export function loadSheepReference(id:RelicSheepId){
   let request=references.get(id);
   if(!request){
-    request=loadSheepImage(id).then(image=>buildSheepReference(id,image)).catch(error=>{
+    request=reconstructReference(id).catch(error=>{
       console.error(`Could not reconstruct sheep ${id}`,error);
       return null;
     });

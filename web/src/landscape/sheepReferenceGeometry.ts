@@ -88,7 +88,11 @@ function contourDistances(mask:Uint8Array,width:number,height:number){
   return distance;
 }
 
-function alphaBounds(canvas:HTMLCanvasElement){
+function referenceCanvas(){
+  return typeof document==='undefined'?new OffscreenCanvas(1,1):document.createElement('canvas');
+}
+
+function alphaBounds(canvas:ReturnType<typeof referenceCanvas>){
   const ctx=canvas.getContext('2d',{willReadFrequently:true})!;
   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
   let x0=canvas.width,y0=canvas.height,x1=0,y1=0;
@@ -101,11 +105,13 @@ function alphaBounds(canvas:HTMLCanvasElement){
   return {canvas,x:x0,y:y0,width:x1-x0+1,height:y1-y0+1};
 }
 
-function cropReference(id:RelicSheepId,image:HTMLImageElement){
-  const canvas=document.createElement('canvas');
-  const scale=Math.min(1,640/Math.max(image.naturalWidth,image.naturalHeight));
-  canvas.width=Math.round(image.naturalWidth*scale);
-  canvas.height=Math.round(image.naturalHeight*scale);
+function cropReference(id:RelicSheepId,image:HTMLImageElement|ImageBitmap){
+  const canvas=referenceCanvas();
+  const width='naturalWidth' in image?image.naturalWidth:image.width;
+  const height='naturalHeight' in image?image.naturalHeight:image.height;
+  const scale=Math.min(1,640/Math.max(width,height));
+  canvas.width=Math.round(width*scale);
+  canvas.height=Math.round(height*scale);
   canvas.getContext('2d',{willReadFrequently:true})!.drawImage(image,0,0,canvas.width,canvas.height);
   const crop=alphaBounds(canvas);
   const head=turnedHeads[id];
@@ -113,7 +119,7 @@ function cropReference(id:RelicSheepId,image:HTMLImageElement){
 
   // Reverse only the turned head. Feather the join at the collar before extracting the mesh.
   const padding=12;
-  const corrected=document.createElement('canvas');
+  const corrected=referenceCanvas();
   corrected.width=crop.width+padding*2;
   corrected.height=crop.height;
   const context=corrected.getContext('2d',{willReadFrequently:true})!;
@@ -142,7 +148,7 @@ function cropReference(id:RelicSheepId,image:HTMLImageElement){
 
 function endColors(crop:ReturnType<typeof alphaBounds>,flip:boolean,baseColor:string){
   const source=crop.canvas.getContext('2d')!.getImageData(crop.x,crop.y,crop.width,crop.height).data;
-  const atlas=document.createElement('canvas');
+  const atlas=referenceCanvas();
   atlas.width=2;atlas.height=crop.height;
   const context=atlas.getContext('2d')!;
   context.fillStyle=baseColor;
@@ -189,7 +195,7 @@ function endColors(crop:ReturnType<typeof alphaBounds>,flip:boolean,baseColor:st
 }
 
 function maskReference(crop:ReturnType<typeof cropReference>,columns:number,rows:number,flip:boolean){
-  const staging=document.createElement('canvas');
+  const staging=referenceCanvas();
   const width=columns+4,height=rows+4;
   staging.width=width;staging.height=height;
   const ctx=staging.getContext('2d',{willReadFrequently:true})!;
@@ -414,7 +420,7 @@ function sculptThreeJadeRams(volume:Volume,columns:number,rows:number){
   }
 }
 
-export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement){
+export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|ImageBitmap){
   const profile=catalogSheepProfiles[id],resting='resting' in profile;
   const bronzeHead=profile.finish==='bronze';
   const crop=cropReference(id,image),flip=!facesRight.has(id);
@@ -977,7 +983,7 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement){
     geometry.dispose();
     throw new Error('Empty reconstructed sheep geometry');
   }
-  const canvas=document.createElement('canvas');
+  const canvas=referenceCanvas();
   canvas.width=crop.width;canvas.height=crop.height;
   const ctx=canvas.getContext('2d')!;
   ctx.fillStyle=profile.body;

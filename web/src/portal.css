@@ -93,9 +93,15 @@
 .portal:not(.portal-tab-1) .portal-module-loading {
   opacity: 0;
 }
+.portal-archive-loading {
+  opacity: 0;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .portal-module-ready {
+    animation: portal-module-appear var(--portal-module-fade) both;
+  }
+  .portal-archive-ready {
     animation: portal-module-appear var(--portal-module-fade) both;
   }
   .portal-tab-4 .portal-module-ready {

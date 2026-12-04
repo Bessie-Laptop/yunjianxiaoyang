@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef} from 'react';
+import {Suspense,useEffect,useMemo,useRef} from 'react';
 import {useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import * as T from 'three';
 import type {LandscapeConfig,SheepConfig,Point2} from './config';
@@ -152,7 +152,7 @@ export default function WalkingSheep(props:NavigationProps&{config:SheepConfig;m
         event.stopPropagation();
         if(!press.current.moved&&event.delta<=5)greetSheep(config.relicId);
       }}>
-      {config.relicId?<ReferenceSheep id={config.relicId} gait={gait} fallback={fallbackSheep}/>
+      {config.relicId?<Suspense fallback={null}><ReferenceSheep id={config.relicId} gait={gait} fallback={fallbackSheep}/></Suspense>
         :fallbackSheep}
     </group>
   </group>;

@@ -10,7 +10,7 @@ import StoneStudy from './stone/StoneStudy';
 import Portal from './Portal';
 import JadeStudy from './jade/JadeStudy';
 import CeramicStudy from './ceramic/CeramicStudy';
-import React, {use,useRef,useState,useEffect,useMemo,useCallback,Suspense} from 'react';
+import React, {useRef,useState,useEffect,useMemo,useCallback,Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Canvas,useFrame,useThree,ThreeEvent} from '@react-three/fiber';
 import {OrbitControls,OrthographicCamera,Html,SoftShadows,useProgress} from '@react-three/drei';
@@ -156,24 +156,19 @@ const endingPreview=params.get('ending')==='preview';
 const worldScenes={bronze:BronzeStudy,jade:JadeStudy,ceramic:CeramicStudy,garden:BaseStudy,stone:StoneStudy};
 const world=scene&&Object.hasOwn(worldScenes,scene)?scene as keyof typeof worldScenes:'ceramic';
 const worldName=worlds.find(([id])=>id===world)?.[1];
-const worldReady=!endingPreview&&scene!==null&&scene!=='clay-reference'&&scene!=='legacy'
-  ?Promise.all(sceneSheepIds(world).map(loadSheepReference))
-  :null;
-
-function WorldScene(){
-  if(worldReady)use(worldReady);
-  const World=worldScenes[world];
-  return <World/>;
+if(!endingPreview&&scene!==null&&scene!=='clay-reference'&&scene!=='legacy'){
+  sceneSheepIds(world).forEach(id=>void loadSheepReference(id));
 }
 
 function WorldEntry(){
   const [ready,setReady]=useState(false);
   const onReady=useCallback(()=>setReady(true),[]);
+  const World=worldScenes[world];
   return <WorldFirstFrameContext.Provider value={onReady}>
     <p className={ready?'world-loading is-ready':'world-loading'} role={ready?undefined:'status'} aria-hidden={ready}>
       {!ready&&<>「{worldName}」加载中...</>}
     </p>
-    <Suspense fallback={null}><WorldScene/></Suspense>
+    <Suspense fallback={null}><World/></Suspense>
   </WorldFirstFrameContext.Provider>;
 }
 
