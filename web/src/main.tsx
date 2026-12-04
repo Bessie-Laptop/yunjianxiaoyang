@@ -16,24 +16,26 @@ const params=new URLSearchParams(location.search);
 const scene=params.get('scene');
 const endingPreview=params.get('ending')==='preview';
 const worldScenes={
-  bronze:lazy(()=>import('./bronze/BronzeStudy')),
-  jade:lazy(()=>import('./jade/JadeStudy')),
-  ceramic:lazy(()=>import('./ceramic/CeramicStudy')),
-  garden:lazy(()=>import('./BaseStudy')),
-  stone:lazy(()=>import('./stone/StoneStudy')),
+  bronze:()=>import('./bronze/BronzeStudy'),
+  jade:()=>import('./jade/JadeStudy'),
+  ceramic:()=>import('./ceramic/CeramicStudy'),
+  garden:()=>import('./BaseStudy'),
+  stone:()=>import('./stone/StoneStudy'),
 };
 const world=scene&&Object.hasOwn(worldScenes,scene)?scene as keyof typeof worldScenes:'ceramic';
 const worldName=worlds.find(([id])=>id===world)?.[1];
-if(!endingPreview&&scene!==null&&scene!=='clay-reference'&&scene!=='legacy'){
-  void import('./landscape/ReferenceSheep').then(({loadSheepReference})=>{
-    sceneSheepIds(world).forEach(id=>void loadSheepReference(id));
-  }).catch(()=>{});
-}
+const World=lazy(async()=>{
+  const [module]=await Promise.all([
+    worldScenes[world](),
+    import('./landscape/ReferenceSheep').then(({loadSheepReference})=>
+      Promise.all(sceneSheepIds(world).map(loadSheepReference))),
+  ]);
+  return module;
+});
 
 function WorldEntry(){
   const [ready,setReady]=useState(false);
   const onReady=useCallback(()=>setReady(true),[]);
-  const World=worldScenes[world];
   return <WorldFirstFrameContext.Provider value={onReady}>
     <p className={ready?'world-loading is-ready':'world-loading'} role={ready?undefined:'status'} aria-hidden={ready}>
       {!ready&&<>「{worldName}」加载中...</>}
