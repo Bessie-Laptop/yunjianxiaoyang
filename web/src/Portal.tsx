@@ -10,13 +10,34 @@ import ArchiveKeywords from './ArchiveKeywords';
 import DiscoverCarousel, {loadDiscoverPreviews,sheepArt} from './DiscoverCarousel';
 import './portal.css';
 import './sheep-world-map.css';
-import {migratePatternProgress} from './patternStickers';
+import {migratePatternProgress,patternPreview,patternStickers} from './patternStickers';
 import {PatternLibrary,type Sticker} from './Patterns';
 const groups=['青铜器','玉石器','陶瓷','珐琅','雕塑'];
 import {discoveriesKey,discoveriesToUnlock,discoveryCount,readDiscoveries,worlds} from './worldProgress';
 
-const SheepWorldMap=lazy(()=>import('./SheepWorldMap'));
+const loadWorldMap=()=>import('./SheepWorldMap');
+const SheepWorldMap=lazy(loadWorldMap);
 const Workshop=lazy(()=>import('./Workshop'));
+
+function useWarmPortal(){
+  useEffect(()=>{
+    const connection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+    if(connection?.saveData||connection?.effectiveType?.endsWith('2g'))return;
+    let active=true;
+    async function warm(){
+      const patterns=patternStickers.map(({id})=>{
+        const image=new Image();
+        image.fetchPriority='low';
+        image.src=patternPreview(id);
+        return image.decode();
+      });
+      await Promise.allSettled([loadDiscoverPreviews('low'),...patterns]);
+      if(active)void loadWorldMap().catch(()=>{});
+    }
+    const timer=window.setTimeout(()=>void warm(),300);
+    return ()=>{active=false;window.clearTimeout(timer)};
+  },[]);
+}
 
 function PortalModule({children,preload}:{children:ReactNode;preload?:()=>Promise<unknown>}){
   const content=useRef<HTMLDivElement>(null);
@@ -79,7 +100,7 @@ const intro=['在软软的云间小世界里，藏着来自千百年前的吉羊
 function read<T,>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)??'null')??fallback}catch{return fallback}}
 type Work={id:number;name:string;color:string;horn:number;stickers?:Sticker[]};
 function Lamb({color,horn}:{color:string;horn:number}){return <svg viewBox="0 0 400 300" role="img" aria-label="吉羊创作草稿"><ellipse cx="205" cy="253" rx="105" ry="14" fill="#cad2b1" opacity=".4"/><g stroke="#6e795d" strokeWidth="3"><path d="M148 201v43m40-37v40m61-43v40m31-48v45" strokeWidth="13" strokeLinecap="round"/><ellipse cx="211" cy="175" rx="85" ry="62" fill={color}/><ellipse cx="141" cy="123" rx="44" ry="48" fill={color}/><ellipse cx="104" cy="143" rx="26" ry="19" fill={color}/><path d="M116 88q-40-38-48-8q-6 25 25 23" fill="none" stroke="#d5b77d" strokeWidth={10+horn*2}/><path d="M166 88q37-39 44-7q4 24-23 22" fill="none" stroke="#d5b77d" strokeWidth={10+horn*2}/><circle cx="125" cy="121" r="4" fill="#465941" stroke="none"/><path d="M185 161q-24-30-37-6q-8 23 18 22m66-18q-24-30-37-6q-8 23 18 22m47 12q-24-30-37-6q-8 23 18 22" fill="none" stroke="#ffffff" strokeOpacity=".65"/></g></svg>}
-export default function Portal(){const {progress,record}=useSheepChallenges();const params=new URLSearchParams(location.search);const returningToWorlds=params.get('tab')==='worlds';const linkedRelic=params.get('tab')==='discover'?catalog.find(item=>item.id===params.get('relic')):undefined;const [showIntro,setShowIntro]=useState(!returningToWorlds&&!linkedRelic);const [introFinished,setIntroFinished]=useState(false);const [tab,setTab]=useState(linkedRelic?0:returningToWorlds?1:-1),[group,setGroup]=useState(linkedRelic?.group??'青铜器'),[found,setFound]=useState<string[]>(readDiscoveries),[selected,setSelected]=useState<typeof catalog[number]|null>(linkedRelic??null),[works,setWorks]=useState<Work[]>(()=>read('sheep-works',[])),[cardJump,setCardJump]=useState({id:'',version:0}),[patternJump,setPatternJump]=useState<string>(),[learned,setLearned]=useState<string[]>(()=>migratePatternProgress(read<string[]>('sheep-patterns',[])));useEffect(()=>{localStorage.setItem('sheep-patterns',JSON.stringify(learned))},[learned]);const unlocked=learned;const openPattern=(id:string)=>{setSelected(null);setPatternJump(id);setTab(4);window.scrollTo(0,0)};const library=(relic?:string)=><PatternLibrary relic={relic} initialPattern={relic?undefined:patternJump} onOpenPattern={openPattern} foundDetails={progress.details} onCardClose={()=>setPatternJump(undefined)} learned={learned} onLearn={id=>setLearned(v=>v.includes(id)?v:[...v,id])} onExplore={()=>{setPatternJump(undefined);setTab(0);window.scrollTo(0,0)}} onFind={id=>{const r=catalog.find(r=>r.id===id);if(r){setPatternJump(undefined);setSelected(null);setGroup(r.group);setTab(0);setCardJump(jump=>({id:r.id,version:jump.version+1}));window.scrollTo(0,0)}}}/>;useEffect(()=>{document.title='云间寻小羊｜云里慢悠悠，去找古小羊';},[]);useEffect(()=>{localStorage.setItem(discoveriesKey,JSON.stringify(found))},[found]);useEffect(()=>{localStorage.setItem('sheep-works',JSON.stringify(works))},[works]);const open=(r:typeof catalog[number])=>{setSelected(r);setFound(f=>f.includes(r.id)?f:[...f,r.id])};const count=(g:string)=>discoveryCount(found,g);const cards=(list:typeof catalog)=><div className="portal-cards">{list.map(r=><button className="portal-relic" key={r.id} onClick={()=>open(r)}><div className={'portal-photo '+(!found.includes(r.id)?'unfound':'')}>{found.includes(r.id)?<img src={sheepArt(r.id)} alt={r.name+'的创意羊羊'} loading="lazy"/>:<><span className="portal-mystery"><Lamb color="#c6ceb9" horn={2}/></span><b>?</b></>}</div><small>{r.group} · {found.includes(r.id)?'已发现':'待揭晓'}</small><h3>{found.includes(r.id)?r.name:'纹样里，藏着谁？'}</h3><span>{found.includes(r.id)?'再读文物档案 ↗':'翻开秘密档案 ↗'}</span></button>)}</div>;
+export default function Portal(){useWarmPortal();const {progress,record}=useSheepChallenges();const params=new URLSearchParams(location.search);const returningToWorlds=params.get('tab')==='worlds';const linkedRelic=params.get('tab')==='discover'?catalog.find(item=>item.id===params.get('relic')):undefined;const [showIntro,setShowIntro]=useState(!returningToWorlds&&!linkedRelic);const [introFinished,setIntroFinished]=useState(false);const [tab,setTab]=useState(linkedRelic?0:returningToWorlds?1:-1),[group,setGroup]=useState(linkedRelic?.group??'青铜器'),[found,setFound]=useState<string[]>(readDiscoveries),[selected,setSelected]=useState<typeof catalog[number]|null>(linkedRelic??null),[works,setWorks]=useState<Work[]>(()=>read('sheep-works',[])),[cardJump,setCardJump]=useState({id:'',version:0}),[patternJump,setPatternJump]=useState<string>(),[learned,setLearned]=useState<string[]>(()=>migratePatternProgress(read<string[]>('sheep-patterns',[])));useEffect(()=>{localStorage.setItem('sheep-patterns',JSON.stringify(learned))},[learned]);const unlocked=learned;const openPattern=(id:string)=>{setSelected(null);setPatternJump(id);setTab(4);window.scrollTo(0,0)};const library=(relic?:string)=><PatternLibrary relic={relic} initialPattern={relic?undefined:patternJump} onOpenPattern={openPattern} foundDetails={progress.details} onCardClose={()=>setPatternJump(undefined)} learned={learned} onLearn={id=>setLearned(v=>v.includes(id)?v:[...v,id])} onExplore={()=>{setPatternJump(undefined);setTab(0);window.scrollTo(0,0)}} onFind={id=>{const r=catalog.find(r=>r.id===id);if(r){setPatternJump(undefined);setSelected(null);setGroup(r.group);setTab(0);setCardJump(jump=>({id:r.id,version:jump.version+1}));window.scrollTo(0,0)}}}/>;useEffect(()=>{document.title='云间寻小羊｜云里慢悠悠，去找古小羊';},[]);useEffect(()=>{localStorage.setItem(discoveriesKey,JSON.stringify(found))},[found]);useEffect(()=>{localStorage.setItem('sheep-works',JSON.stringify(works))},[works]);const open=(r:typeof catalog[number])=>{setSelected(r);setFound(f=>f.includes(r.id)?f:[...f,r.id])};const count=(g:string)=>discoveryCount(found,g);const cards=(list:typeof catalog)=><div className="portal-cards">{list.map(r=><button className="portal-relic" key={r.id} onClick={()=>open(r)}><div className={'portal-photo '+(!found.includes(r.id)?'unfound':'')}>{found.includes(r.id)?<img src={sheepArt(r.id)} alt={r.name+'的创意羊羊'} loading="lazy"/>:<><span className="portal-mystery"><Lamb color="#c6ceb9" horn={2}/></span><b>?</b></>}</div><small>{r.group} · {found.includes(r.id)?'已发现':'待揭晓'}</small><h3>{found.includes(r.id)?r.name:'纹样里，藏着谁？'}</h3><span>{found.includes(r.id)?'再读文物档案 ↗':'翻开秘密档案 ↗'}</span></button>)}</div>;
 const selectedWorld=worlds.find(([, , worldGroup])=>worldGroup===selected?.group);
 const worldLockDialog=useRef<HTMLDialogElement>(null);const sourcesDialog=useRef<HTMLDialogElement>(null);
 const selectedWorldCount=selectedWorld?count(selectedWorld[2]):0;

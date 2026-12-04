@@ -11,10 +11,11 @@ const photoBackground=(id:string)=>`./previews/cards/${id}-photo.webp`;
 const photoPreview=(id:string)=>`./previews/relics/${id}.webp`;
 
 let previewLoad:Promise<unknown>|undefined;
-export function loadDiscoverPreviews(){
+export function loadDiscoverPreviews(priority:'auto'|'low'='auto'){
   if(previewLoad)return previewLoad;
   previewLoad=Promise.allSettled(catalog.flatMap(({id})=>[sheepPreview(id),photoBackground(id),photoPreview(id)]).map(src=>{
     const image=new Image();
+    image.fetchPriority=priority;
     image.src=src;
     return image.decode();
   })).then(results=>{
