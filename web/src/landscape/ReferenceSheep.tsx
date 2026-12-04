@@ -12,6 +12,7 @@ type Reference=ReturnType<typeof buildSheepReference>;
 
 // World navigation loads a new document, so each scene's models are shared for its lifetime.
 const references=new Map<RelicSheepId,Promise<Reference|null>>();
+const readyReferences=new Map<RelicSheepId,Reference|null>();
 let worker:Worker|undefined;
 
 async function reconstructOnMainThread(id:RelicSheepId){
@@ -72,6 +73,9 @@ export function loadSheepReference(id:RelicSheepId){
     request=reconstructReference(id).catch(error=>{
       console.error(`Could not reconstruct sheep ${id}`,error);
       return null;
+    }).then(reference=>{
+      readyReferences.set(id,reference);
+      return reference;
     });
     references.set(id,request);
   }
@@ -176,6 +180,6 @@ function ReferenceBody({id,reference,gait}:{id:RelicSheepId;reference:Reference;
 }
 
 export default function ReferenceSheep({id,gait,fallback}:{id:RelicSheepId;gait:T.Vector2;fallback:ReactNode}){
-  const reference=use(loadSheepReference(id));
+  const reference=readyReferences.has(id)?readyReferences.get(id):use(loadSheepReference(id));
   return reference?<ReferenceBody id={id} reference={reference} gait={gait}/>:fallback;
 }

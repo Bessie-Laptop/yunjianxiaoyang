@@ -6,12 +6,14 @@ import './discover.css';
 
 type Relic = typeof catalog[number];
 export const sheepArt = (id:string) => `./cards/${id}-sheep.png?v=${id==='r4'?'r4-back-clean':'20261115-5'}`;
-const photoBackground=(id:string)=>`./cards/${id}-photo.png?v=20261106-2`;
+const sheepPreview=(id:string)=>`./previews/cards/${id}-sheep.webp`;
+const photoBackground=(id:string)=>`./previews/cards/${id}-photo.webp`;
+export const photoPreview=(id:string)=>`./previews/relics/${id}.webp`;
 
 let discoverImageLoad:Promise<unknown>|undefined;
 export function loadDiscoverImages(priority:'auto'|'low'='auto'){
   if(discoverImageLoad)return discoverImageLoad;
-  discoverImageLoad=Promise.allSettled(catalog.flatMap(({id,image})=>[sheepArt(id),photoBackground(id),image]).map(src=>
+  discoverImageLoad=Promise.allSettled(catalog.flatMap(({id})=>[sheepPreview(id),photoBackground(id),photoPreview(id)]).map(src=>
     new Promise<void>((resolve,reject)=>{
       const image=new Image();
       image.fetchPriority=priority;
@@ -63,14 +65,14 @@ export default function DiscoverCarousel({items,initialRelicId,found,onDiscover,
             onClick={()=>{if(swiped.current){swiped.current=false;return}if(!central){setActive(i);setPhoto(false)}else flip()}}>
             <div className="discover-flipper">
               <div className="discover-face discover-sheep" aria-hidden={back}>
-                <span className={'discover-animal '+(!known?'is-silhouette':'')}><img src={sheepArt(r.id)} fetchPriority={central?'high':'auto'} alt={known?r.name+'的创意羊羊形象':''} draggable={false}/></span>
+                <span className={'discover-animal '+(!known?'is-silhouette':'')}><img src={sheepPreview(r.id)} fetchPriority={central?'high':'auto'} alt={known?r.name+'的创意羊羊形象':''} draggable={false}/></span>
                 <FramePattern/>
                 <span className="discover-ornaments">{[0,1,2,3].map(n=><i key={n}><Corner/></i>)}</span>
               </div>
               <div className="discover-face discover-photo" aria-hidden={!back}>
                 {central&&known&&<>
                   <img className="discover-photo-extension" src={photoBackground(r.id)} alt="" draggable={false}/>
-                  <img className="discover-photo-original" src={r.image} alt={r.name+'文物原图'} draggable={false}/>
+                  <img className="discover-photo-original" src={photoPreview(r.id)} alt={r.name+'文物照片'} draggable={false}/>
                 </>}
               </div>
             </div>
