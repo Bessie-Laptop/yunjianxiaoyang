@@ -6,3 +6,13 @@
 .reservation-toggle{display:none}
 .study-controls{max-width:92%;white-space:normal;justify-content:center;flex-wrap:wrap;width:max-content}.study-controls button{padding:10px 13px}
 @media(max-width:700px){.study-controls{bottom:44px;border-radius:20px;gap:0;padding:5px;max-width:94%}.study-controls button{padding:9px 10px;font-size:10px}.study-controls>span{display:none}.study-help{font-size:9px;letter-spacing:1px}.study-stage{letter-spacing:0}.study-brand span{letter-spacing:1px}}
+.base-study .creek-inspector{position:absolute;right:4.5%;top:36px;z-index:3;width:286px;font-size:11px}
+.base-study .creek-inspector summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:6px;width:max-content;margin-left:auto;padding:12px;border:1px solid #d9e1d3;border-radius:25px;background:#fffcf2ed;color:#718773}
+.base-study .creek-inspector summary::-webkit-details-marker{display:none}
+.base-study .creek-inspector[open] summary span{transform:rotate(45deg)}
+.base-study .creek-inspector>div{margin-top:10px;padding:17px;border:1px solid #dee4d5;border-radius:20px;background:#fffdf3f2;backdrop-filter:blur(12px);box-shadow:0 8px 30px #42583a12}
+.base-study .creek-view-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.base-study .creek-inspector button{padding:9px 13px;border:1px solid #dfe5d7;border-radius:25px;background:transparent;color:#72836b;font-size:10px}
+.base-study .creek-inspector button.active,.base-study .creek-inspector button:hover{background:#e3ebd9}
+@media(max-width:700px){.base-study .creek-inspector{top:28px;max-width:85%;width:264px}.base-study .creek-inspector summary{padding:10px;font-size:10px}}
+
