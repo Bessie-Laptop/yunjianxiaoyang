@@ -3,7 +3,6 @@ import catalog from './catalog.json';
 import patterns from './patterns.json';
 import RoundClose from './RoundClose';
 import {prefetchOriginal} from './prefetchOriginal';
-import {photoPreview} from './DiscoverCarousel';
 import './sheep-challenges.css';
 
 // Coordinates are percentages of the full, uncropped catalog photograph.
@@ -232,7 +231,7 @@ export function PatternHunt({relic,details,onFind}:{relic:typeof catalog[number]
             setAim(({x,y})=>({x:Math.max(0,Math.min(100,x+step[0])),y:Math.max(0,Math.min(100,y+step[1]))}));
           }
         }}>
-        <img src={original==='ready'?relic.image:photoPreview(relic.id)} alt={relic.name} draggable={false}/>
+        <img src={relic.image} alt={relic.name} draggable={false}/>
         {original==='ready'&&<span aria-hidden="true" className="pattern-hunt-lens" style={{
           '--lens-x':`${aim.x}%`,'--lens-y':`${aim.y}%`,backgroundImage:`url("${relic.image}")`,
           backgroundSize:`${size.width*2}px ${size.height*2}px`,

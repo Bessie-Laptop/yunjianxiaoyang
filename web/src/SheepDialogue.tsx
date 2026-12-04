@@ -138,7 +138,7 @@ export default function SheepDialogue(){
             portraitSwiped.current=false;
           }}>
           {showPhoto?<span className="sheep-dialog-photo-face">
-            <img className="sheep-dialog-relic-photo" src={`./relic-cutouts/${id}.webp`} alt={relic.name+'文物照片'} draggable={false}/>
+            <img className="sheep-dialog-relic-photo" src={relic.image} alt={relic.name+'文物照片'} draggable={false}/>
           </span>:<img src={sheepArt(id)} alt="" draggable={false}/>}
         </button>
         <div className="sheep-dialog-details">
