@@ -122,7 +122,6 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
     onOpenPattern={openPattern}
     foundDetails={progress.details}
     onCardClose={()=>setPatternJump(undefined)}
-    learned={learned}
     onLearn={id=>setLearned(value=>value.includes(id)?value:[...value,id])}
     onFind={id=>{
       const match=catalog.find(item=>item.id===id);
@@ -183,7 +182,7 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
               onDetails={relic=>{discover(relic);setSelected(relic)}}/>
           </>}
           {tab===2&&<Suspense>
-            <Workshop unlocked={learned} onSave={work=>setWorks(value=>[work,...value])} onQuiz={()=>switchTab(4)}/>
+            <Workshop unlocked={learned} onSave={work=>setWorks(value=>[work,...value])} onReadPatterns={()=>switchTab(4)}/>
           </Suspense>}
         </PortalModule>}
       </section>}

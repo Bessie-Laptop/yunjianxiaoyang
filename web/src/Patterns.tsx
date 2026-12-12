@@ -1,6 +1,5 @@
 import RoundClose from './RoundClose';
 import PatternWheel from './PatternWheel';
-import PatternQuiz from './PatternQuiz';
 import variants from './patternVariants.json';
 import {useEffect,useId,useRef,useState} from 'react';
 import patterns from './patterns.json';
@@ -10,7 +9,7 @@ import {canFindPattern} from './SheepChallenges';
 import {patternStickers,savedStickerCatalog} from './patternStickers';
 export type Sticker={id:string;pattern:string;x:number;y:number;size:number;rotation:number};
 
-export function PatternLibrary({learned,onLearn,onFind,relic,foundDetails,onOpenPattern,initialPattern,onCardClose}:{learned:string[];onLearn:(id:string)=>void;onFind:(id:string)=>void;relic?:string;foundDetails:string[];onOpenPattern:(id:string)=>void;initialPattern?:string;onCardClose:()=>void}){
+export function PatternLibrary({onLearn,onFind,relic,foundDetails,onOpenPattern,initialPattern,onCardClose}:{onLearn:(id:string)=>void;onFind:(id:string)=>void;relic?:string;foundDetails:string[];onOpenPattern:(id:string)=>void;initialPattern?:string;onCardClose:()=>void}){
   const [active,setActive]=useState<string|null>(initialPattern??null);
   const [cardOpen,setCardOpen]=useState(Boolean(initialPattern));
   const dialog=useRef<HTMLDialogElement>(null);
@@ -58,9 +57,11 @@ export function PatternLibrary({learned,onLearn,onFind,relic,foundDetails,onOpen
       onClick={()=>onOpenPattern(p.id)}>
       <img src={p.image} alt={p.name}/><b>{p.name}</b>
     </button>:<div className="pattern-hunt-locked" key={p.id} aria-label={`纹样 ${index+1} 尚未找到`}>?</div>)}</div>:<>
-      <PatternWheel active={active} onSelect={setActive} onOpen={id=>{setActive(id);setCardOpen(true)}}>
-        <PatternQuiz learned={learned} onLearn={onLearn}/>
-      </PatternWheel>
+      <PatternWheel active={active} onSelect={setActive} onOpen={id=>{
+        setActive(id);
+        setCardOpen(true);
+        onLearn(id);
+      }}/>
       <dialog ref={dialog} className="pattern-card" aria-labelledby={titleId} onClose={()=>{setCardOpen(false);onCardClose()}}
         onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
         <div className="pattern-card-content">

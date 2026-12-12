@@ -5,7 +5,7 @@ import RoundClose from './RoundClose';
 import SheepDialogue from './SheepDialogue';
 import {challengeTotals,unfinishedPatternRelics,useSheepChallenges} from './SheepChallenges';
 import SiteBrand,{HomeLink} from './SiteBrand';
-import {pickUnfinishedWorld,sheepDiscoveryTotal,sheepGuideTitle,unfinishedSheepRelics,useDiscoveries} from './worldProgress';
+import {pickUnfinishedWorld,sheepDiscoveryTotal,unfinishedSheepRelics,useDiscoveries} from './worldProgress';
 import './scene-header.css';
 
 import WorldMapEntry from './WorldMapEntry';
@@ -60,9 +60,8 @@ export default function SceneHeader({current}:{current:string}){
 
   return <><header className="creek-header scene-header">
     <SiteBrand/>
-    <div className="scene-library-actions" role="group" aria-label="场景资料">
-      <button type="button" aria-haspopup="dialog" onClick={()=>setLibrary('discover')}>{sheepGuideTitle}</button>
-      <button type="button" aria-haspopup="dialog" onClick={()=>setLibrary('patterns')}>纹样图鉴</button>
+    <div className="scene-library-actions" role="group" aria-label="图鉴手册">
+      <button type="button" aria-haspopup="dialog" onClick={()=>setLibrary('discover')}>图鉴手册</button>
       <button className="scene-map-toggle" type="button" aria-haspopup="dialog" onClick={()=>setMapOpen(true)}>世界地图</button>
       <div className="scene-progress-menu" ref={progressMenu}>
         <button ref={progressButton} type="button" aria-expanded={progressOpen} aria-controls={progressId}
@@ -82,11 +81,11 @@ export default function SceneHeader({current}:{current:string}){
     <HomeLink/>
   </header>
     {library&&createPortal(
-      <dialog ref={libraryDialog} className="scene-library-dialog" aria-label="场景资料"
+      <dialog ref={libraryDialog} className="scene-library-dialog" aria-label="图鉴手册"
         onClose={event=>{if(event.target===event.currentTarget)setLibrary(null)}}
         onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
         <div className="scene-library-content">
-          <RoundClose className="scene-library-close" aria-label="关闭场景资料" onClick={()=>libraryDialog.current?.close()} autoFocus/>
+          <RoundClose className="scene-library-close" aria-label="关闭图鉴手册" onClick={()=>libraryDialog.current?.close()} autoFocus/>
           <Portal embedded={{start:library,scene:current}}/>
         </div>
       </dialog>,document.body)}

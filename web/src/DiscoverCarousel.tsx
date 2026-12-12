@@ -1,4 +1,3 @@
-import NavigationChevron from './NavigationChevron';
 import {useRef, useState, type CSSProperties, type PointerEvent} from 'react';
 import catalog from './catalog.json';
 import MagnifierProgressBadge,{magnifierProgressLabel,type MagnifierProgress} from './MagnifierProgressBadge';
@@ -85,8 +84,6 @@ export default function DiscoverCarousel({items,initialRelicId,found,patternProg
           </button>
         </div>
       })}
-      <button className="discover-arrow discover-prev" aria-label="上一张卡牌" onClick={()=>move(-1)}><NavigationChevron direction="left"/></button>
-      <button className="discover-arrow discover-next" aria-label="下一张卡牌" onClick={()=>move(1)}><NavigationChevron direction="right"/></button>
     </div>
     <div className="discover-controls">
       <div className="discover-pagination"><span>{String(active+1).padStart(2,'0')}</span><i/><span>{String(items.length).padStart(2,'0')}</span></div>

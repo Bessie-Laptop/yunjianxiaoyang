@@ -74,10 +74,6 @@
 }
 .portal.portal-tab-0 .discover-slot { top: var(--card-top); }
 .portal.portal-tab-0 .discover-stage { height: calc(var(--card-height) + 38px); }
-.portal.portal-tab-0 .discover-arrow {
-  top: calc(var(--card-top) + var(--card-height) / 2);
-  transform: translateY(-50%);
-}
 .portal.portal-tab-0 .discover-controls {
   grid-template-columns: minmax(62px, 1fr) minmax(0, 1.6fr) minmax(180px, 1fr);
   gap: 9px 13px;
