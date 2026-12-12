@@ -4,7 +4,11 @@ const pairFile=path.join(root,'relics','雕塑','石羊','全（石羊2）.jpg')
 if(fs.existsSync(pairFile)){
  const first=rows.find(r=>r.id==='r22');if(first)first.name='石羊（一）';
  fs.copyFileSync(pairFile,path.join(out,'r28.jpg'));
- if(!rows.some(r=>r.id==='r28'))rows.splice(rows.indexOf(first)+1,0,{id:'r28',name:'石羊（二）',group:'雕塑',image:'/catalog/r28.jpg',text:'【石羊（二）】\n与石羊（一）为一对，对应本地原图“全（石羊2）.jpg”。两件均为跪卧石羊，羊角侧卷，体侧饰同心圆状羊毛纹。资料记载两件分别有孙仲乔造羊及“孝子徐侯”相关铭文，此处按原图编号区分，不依据照片对应铭文归属。'});
+ const secondIntro=fs.readFileSync(path.join(root,'Introduction','雕塑','石羊2.txt'),'utf8')
+  .replace(/^【石羊】/,'石羊').replace(/^(新\d+)[ \t]+简介[ \t]*$/m,'$1').trimEnd();
+ if(!rows.some(r=>r.id==='r28'))rows.splice(rows.indexOf(first)+1,0,{
+  id:'r28',name:'石羊（二）',group:'雕塑',image:'/catalog/r28.jpg',text:secondIntro,
+ });
  fs.writeFileSync('web/src/catalog.json',JSON.stringify(rows,null,2));
  console.log('含成对石羊的文物卡片',rows.length);
 }

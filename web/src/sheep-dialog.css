@@ -96,12 +96,17 @@
   overflow: hidden;
 }
 .sheep-dialog-media { background: var(--card-tint); }
+.sheep-archive-photo {
+  display: flex;
+  align-items: flex-start;
+}
 .sheep-archive-photo > img {
   display: block;
-  width: min(100%, 340px);
-  height: 100%;
+  min-width: 0;
+  max-width: min(100%, 340px);
+  max-height: 100%;
   object-fit: contain;
-  object-position: left top;
+  border-radius: 14px;
 }
 .sheep-dialog-sheet, .sheep-archive-reading { background: var(--card-surface); }
 .sheep-dialog-portrait { position: relative; }
@@ -283,8 +288,9 @@
 }
 .sheep-dialog-card-scene .sheep-dialog-archive {
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  padding-top: clamp(12px, 2.8dvh, 24px);
 }
-.sheep-dialog-card-scene :is(.sheep-dialog-media, .sheep-dialog-sheet, .sheep-archive-reading, .sheep-pattern-finds) {
+.sheep-dialog-card-scene .sheep-dialog-archive :is(.sheep-dialog-media, .sheep-pattern-finds) {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -299,7 +305,7 @@
   width: min(100%, calc(max(80px, 100cqh - 88px) * var(--hunt-photo-ratio, 1)));
   max-width: 340px;
   margin: 0;
-  border-radius: 0;
+  border-radius: 14px;
 }
 .sheep-dialog-card-scene .pattern-hunt-caption { padding: 7px 0 0; }
 .sheep-dialog-card-scene .pattern-hunt-caption [role="status"] { font-size: 14px; }
@@ -311,17 +317,28 @@
   background: var(--card-paper);
 }
 .sheep-dialog-card-scene .sheep-archive-information {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: clamp(6px, 1.8dvh, 16px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
 }
+.sheep-archive-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px clamp(18px, 3vw, 32px);
+  margin-bottom: 6px;
+}
+.sheep-dialog-card-scene .sheep-archive-heading .sheep-dialog-name { margin: 0; }
 .sheep-archive-heading p {
   margin: 0;
   color: color-mix(in srgb, var(--card-ink) 75%, var(--card-base));
 }
 .sheep-dialog-card-scene .sheep-archive-reading {
-  padding: 0 10px 0 0;
-  font-size: clamp(14px, 1.6vw, 16px);
+  padding: 7px 12px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--card-ink) 76%, var(--card-surface));
 }
+.sheep-dialog-card-scene .sheep-archive-reading strong { font-weight: 700; }
 .sheep-dialog-card-scene .sheep-pattern-finds { padding: 0; }
 .sheep-dialog-card-scene .sheep-pattern-finds h3 { font-size: 1em; }
 .sheep-dialog-card-scene .sheep-pattern-finds p { margin: 3px 0 7px; font-size: 14px; }
