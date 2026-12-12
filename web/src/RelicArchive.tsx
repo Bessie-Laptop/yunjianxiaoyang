@@ -1,24 +1,36 @@
 import type {ReactNode} from 'react';
 import type catalog from './catalog.json';
-import {PatternFinds,PatternHunt} from './SheepChallenges';
+import {PatternFinds,PatternHunt,patternHuntProgress} from './SheepChallenges';
 import {archiveBody,RelicArchiveText} from './RelicArchiveText';
 import './sheep-dialog.css';
 
-export default function RelicArchive({relic,details,onFind,onOpenPattern,children}:{
+export default function RelicArchive({relic,details,onFind,onOpenPattern,showName,children}:{
   relic:(typeof catalog)[number];
   details:string[];
   onFind:(id:string)=>void;
   onOpenPattern?:(id:string)=>void;
+  showName?:boolean;
   children?:ReactNode;
 }){
+  const hasPatterns=patternHuntProgress(relic.id,details).total>0;
+  const body=archiveBody(relic.text,relic.name);
+  const accession=showName?body.match(/^([新故]\d+)\s*(?:\r?\n|$)/):null;
+  const description=accession?body.slice(accession[0].length):body;
   return <div className="sheep-dialog-layout sheep-dialog-archive">
-    <PatternHunt inline relic={relic} details={details} onFind={onFind}/>
+    {hasPatterns?<PatternHunt inline relic={relic} details={details} onFind={onFind}/>:
+      <div className="sheep-archive-photo sheep-dialog-media">
+        <img src={relic.image} alt={relic.name+'文物原图'} decoding="async" draggable={false}/>
+      </div>}
     <div className="sheep-archive-information">
+      {showName&&<header className="sheep-archive-heading">
+        <h2 className="sheep-dialog-name">{relic.name}</h2>
+        {accession&&<p>{accession[1]}</p>}
+      </header>}
       <section className="sheep-archive-reading" aria-label="文物介绍" tabIndex={0}>
-        <p><RelicArchiveText text={archiveBody(relic.text,relic.name)||'文物介绍正在整理。'}/></p>
+        <p><RelicArchiveText text={description||'文物介绍正在整理。'}/></p>
         {children}
       </section>
-      <PatternFinds relicId={relic.id} details={details} onOpen={onOpenPattern}/>
+      <PatternFinds relicId={relic.id} details={details} onOpen={onOpenPattern} showGuide={showName}/>
     </div>
   </div>;
 }

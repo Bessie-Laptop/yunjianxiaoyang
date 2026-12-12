@@ -26,7 +26,11 @@ export default function WorldSheepExplorer({scene,children}:{scene:string;childr
     setRecent(id);
     recordDiscovery(id);
   },[recordDiscovery]);
-  const context=useMemo(()=>({highlighted,focused,setStoryFocus,meet,sheepObjects}),[highlighted,focused,meet,sheepObjects]);
+  const clearFocus=useCallback(()=>{
+    setSelected(null);
+    setStoryFocus(null);
+  },[]);
+  const context=useMemo(()=>({highlighted,focused,clearFocus,setStoryFocus,meet,sheepObjects}),[highlighted,focused,clearFocus,meet,sheepObjects]);
   const count=sheep.filter(relic=>found.includes(relic.id)).length;
 
   return <WorldSheepContext.Provider value={context}>

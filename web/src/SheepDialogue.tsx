@@ -4,7 +4,7 @@ import RoundClose from './RoundClose';
 import type {RelicSheepId} from './landscape/catalogSheepProfiles';
 import {sheepArt} from './DiscoverCarousel';
 import {patternHuntProgress,SheepQuestion,useSheepChallenges} from './SheepChallenges';
-import MagnifierProgressBadge,{magnifierProgressLabel} from './MagnifierProgressBadge';
+import MagnifierProgressBadge from './MagnifierProgressBadge';
 import RelicArchive from './RelicArchive';
 
 const introductions:Record<RelicSheepId,string>={
@@ -79,7 +79,6 @@ export function greetSheep(id:RelicSheepId){
 export default function SheepDialogue({scene}:{scene:string}){
   const [id,setId]=useState<RelicSheepId|null>(null);
   const {progress,record}=useSheepChallenges();
-  const [showPhoto,setShowPhoto]=useState(false);
   const [tab,setTab]=useState<'id'|'details'>('id');
   const [detailsOpened,setDetailsOpened]=useState(false);
   const idTab=useRef<HTMLButtonElement>(null);
@@ -88,7 +87,6 @@ export default function SheepDialogue({scene}:{scene:string}){
   const relic=catalog.find(item=>item.id===id);
   useEffect(()=>{
     function greet(event:Event){
-      setShowPhoto(false);
       setTab('id');
       setDetailsOpened(false);
       setId((event as CustomEvent<RelicSheepId>).detail);
@@ -101,7 +99,6 @@ export default function SheepDialogue({scene}:{scene:string}){
   },[id]);
   if(!id||!relic)return null;
   const hunt=patternHuntProgress(id,progress.details);
-  const portraitLabel=showPhoto?'返回羊羊画像':'查看文物照片';
   const [period,appearance]=profiles[id];
   function switchTab(next:'id'|'details'){
     setTab(next);
@@ -109,8 +106,7 @@ export default function SheepDialogue({scene}:{scene:string}){
   }
   return <dialog ref={dialog} className="scene-sheep-dialog" data-archive-scene={scene} aria-label={relic.name}
     onClose={event=>{if(event.target===event.currentTarget)setId(null)}} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
-    <article className="sheep-dialog-card">
-      <h2 className="sheep-dialog-name">{relic.name}</h2>
+    <article className="sheep-dialog-card sheep-dialog-card-scene">
       <RoundClose onClick={()=>dialog.current?.close()} aria-label="关闭羊羊档案"/>
       <div className="sheep-dialog-tabs" role="tablist" aria-label="羊羊档案"
         onKeyDown={event=>{
@@ -126,34 +122,28 @@ export default function SheepDialogue({scene}:{scene:string}){
           aria-selected={tab==='details'} tabIndex={tab==='details'?0:-1} onClick={()=>switchTab('details')}>文物档案</button>
       </div>
       <div id="sheep-id-panel" role="tabpanel" aria-labelledby="sheep-id-tab" hidden={tab!=='id'} tabIndex={0}>
-      <div className="sheep-dialog-layout">
-        <button type="button" className="sheep-dialog-portrait sheep-dialog-media"
-          aria-label={hunt.total?`${portraitLabel}，${magnifierProgressLabel(hunt)}`:portraitLabel}
-          onClick={()=>setShowPhoto(value=>!value)}>
-          {showPhoto?<span className="sheep-dialog-photo-face">
-            <img className="sheep-dialog-relic-photo" src={`./relic-cutouts/${id}.webp`} alt={relic.name+'文物照片'} draggable={false}/>
-          </span>:<img src={sheepArt(id)} alt="" draggable={false}/>}
-          <MagnifierProgressBadge progress={hunt}/>
-          <span className="sheep-portrait-switch">{portraitLabel}</span>
-        </button>
-        <div className="sheep-dialog-details sheep-dialog-sheet">
-          <dl className="sheep-dialog-facts">
-            <div className="sheep-dialog-fact"><dt>朝代</dt><dd>{period}</dd></div>
-            <div className="sheep-dialog-fact"><dt>外貌</dt><dd>{appearance}</dd></div>
-          </dl>
-          <div className="sheep-dialog-content">
-            <p>
-              {introductions[id]}
-            </p>
+        <div className="sheep-dialog-layout">
+          <div className="sheep-dialog-portrait sheep-dialog-media">
+            <img src={sheepArt(id)} alt={relic.name+'的羊羊画像'} draggable={false}/>
+            <MagnifierProgressBadge progress={hunt}/>
+          </div>
+          <div className="sheep-dialog-details sheep-dialog-sheet">
+            <div className="sheep-dialog-content">
+              <h2 className="sheep-dialog-name">{relic.name}</h2>
+              <dl className="sheep-dialog-facts">
+                <div className="sheep-dialog-fact"><dt>朝代</dt><dd>{period}</dd></div>
+                <div className="sheep-dialog-fact"><dt>外貌</dt><dd>{appearance}</dd></div>
+              </dl>
+              <p>{introductions[id]}</p>
+            </div>
             <div className="sheep-dialog-actions">
               <SheepQuestion key={id} id={id} progress={progress} onCorrect={()=>record('answers',id)}/>
             </div>
           </div>
         </div>
       </div>
-      </div>
       <div id="sheep-details-panel" role="tabpanel" aria-labelledby="sheep-details-tab" hidden={tab!=='details'} tabIndex={0}>
-        {detailsOpened&&<RelicArchive key={id} relic={relic} details={progress.details}
+        {detailsOpened&&<RelicArchive key={id} relic={relic} details={progress.details} showName
           onFind={detail=>record('details',detail)}/>}
       </div>
     </article>

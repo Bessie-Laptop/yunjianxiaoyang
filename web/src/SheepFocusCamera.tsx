@@ -1,4 +1,4 @@
-import {useContext,useEffect,useRef} from 'react';
+import {useContext,useEffect,useLayoutEffect,useRef} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
 import {MathUtils,OrthographicCamera,Spherical,Vector3} from 'three';
 import {WorldSheepContext} from './worldSheepContext';
@@ -10,16 +10,31 @@ type Orbit=OrbitLimits&{target:Vector3;minZoom:number;maxZoom:number;update:()=>
 type View={position:Vector3;target:Vector3;zoom:number};
 type SavedView=View&{orbit:Orbit;limits:OrbitLimits};
 
-export default function SheepFocusCamera(){
+export default function SheepFocusCamera({viewKey,reset}:{viewKey:object|string|null;reset:number}){
   const explorer=useContext(WorldSheepContext);
   const focused=explorer?.focused;
   const invalidate=useThree(state=>state.invalidate);
+  const camera=useThree(state=>state.camera);
   const previous=useRef<SavedView|null>(null);
   const lastFocus=useRef<RelicSheepId|null>(null);
   const goal=useRef<View|null>(null);
   const offset=useRef(new Vector3()).current;
   const arc=useRef(new Spherical()).current;
   const destinationArc=useRef(new Spherical()).current;
+  useLayoutEffect(()=>{
+    const saved=previous.current;
+    if(saved&&camera instanceof OrthographicCamera){
+      Object.assign(saved.orbit,saved.limits);
+      camera.position.copy(saved.position);
+      saved.orbit.target.copy(saved.target);
+      camera.zoom=saved.zoom;
+      camera.updateProjectionMatrix();
+      saved.orbit.update();
+    }
+    previous.current=null;
+    goal.current=null;
+    lastFocus.current=null;
+  },[viewKey,reset,camera]);
   useEffect(()=>{invalidate()},[focused,invalidate]);
   useEffect(()=>()=>{const saved=previous.current;if(saved)Object.assign(saved.orbit,saved.limits)},[]);
 

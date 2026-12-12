@@ -1,9 +1,10 @@
+import useSceneCloseupCamera from '../useSceneCloseupCamera';
 import SheepFocusCamera from '../SheepFocusCamera';
 import WorldFirstFrame from '../WorldFirstFrame';
 import RoundClose from '../RoundClose';
 import SceneHeader from '../SceneHeader';
 import SceneCloseups,{type SceneCloseup} from '../SceneCloseups';
-import {useEffect,useLayoutEffect,useState,type ReactNode} from 'react';
+import {useEffect,useState,type ReactNode} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
 import {OrbitControls} from '@react-three/drei';
 import * as T from 'three';
@@ -15,19 +16,11 @@ import '../ceramic/ceramic.css';
 import './scene-study.css';
 
 function Camera({reset,view}:{reset:number;view:SceneCloseup|null}){
-  const {camera,size,controls}=useThree();
-  useLayoutEffect(()=>{
-    const c=camera as T.OrthographicCamera;
-    const target=new T.Vector3(...(view?.target??[0,.65,0]));
-    const [width,height]=view?.fit??[14.7*11/9,13*11/9];
-    c.position.copy(target).add(new T.Vector3(17*Math.SQRT1_2,view?10:sceneOverviewRise,17*Math.SQRT1_2));
-    c.lookAt(target);
-    c.zoom=Math.min(size.width/width,size.height/height);
-    c.updateProjectionMatrix();
-    const orbit=controls as unknown as {target:T.Vector3;update:()=>void}|null;
-    orbit?.target.copy(target); orbit?.update();
-  },[camera,size,controls,reset,view]);
-  return <><SheepFocusCamera/><WorldFirstFrame ready={Boolean(controls)&&size.width>0&&size.height>0}/></>;
+  const {size,controls}=useThree();
+  const target=new T.Vector3(...(view?.target??[0,.65,0]));
+  useSceneCloseupCamera(view,reset,target,new T.Vector3(17*Math.SQRT1_2,sceneOverviewRise,17*Math.SQRT1_2),
+    view?.fit??[14.7*11/9,13*11/9]);
+  return <><SheepFocusCamera viewKey={view} reset={reset}/><WorldFirstFrame ready={Boolean(controls)&&size.width>0&&size.height>0}/></>;
 }
 
 export default function SceneStudy({season,title,eyebrow,description,details,closeups,overlay,children}:{
@@ -50,7 +43,7 @@ export default function SceneStudy({season,title,eyebrow,description,details,clo
         <Camera reset={reset} view={view}/>
       </Canvas>
       <div className="creek-title"><span>{eyebrow}</span><h1>{title}</h1><p>{description}</p><i>{season==='stone'?'夕照 · 风过金草':'冬日 · 雪落青铜'}</i></div>
-      <SceneCloseups label={season==='stone'?'近看郊原':'近看古墟'} views={closeups} selected={view} onSelect={next=>{setView(next);setReset(v=>v+1)}}/>
+      <SceneCloseups label={season==='stone'?'近看郊原':'近看古墟'} views={closeups} selected={view} onSelect={next=>{setView(next)}}/>
       <div className="creek-bottom"><div>{details}</div><div className="creek-controls"><button onClick={()=>setMotion(v=>!v)}>{motion?'暂停动态':'继续动态'}</button><button onClick={()=>setReference(true)}>对照参考图</button><button onClick={()=>{setView(null);setReset(v=>v+1)}}>复位视角 ↺</button></div></div>
       <div className="creek-help">{season==='bronze'&&'敲编钟，找头顶有问号的羊羊 · '}点击羊羊对话 · 拖动羊羊移动 · 拖动空白处环顾 · 滚轮缩放</div>
       {overlay}

@@ -62,13 +62,13 @@
   border-radius: 20px;
   background: var(--selected);
   color: var(--ink);
-  font: 600 clamp(13px, 1.5vw, 15px) system-ui, sans-serif;
+  font: 600 clamp(13px, 1.5vw, 15px)/1.35 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
 .scene-header .scene-clearance-progress button { padding: 4px 9px; font-size: 13px; }
-.scene-progress-menu > button[aria-expanded="true"] { border-color: var(--accent); }
-.scene-header .scene-library-actions .scene-map-toggle { border-color: var(--accent); }
+.scene-header .scene-library-actions > button,
+.scene-header .scene-progress-menu > button { border-color: var(--accent); }
 .scene-header .scene-library-actions button:is(:hover, :focus-visible) { background: var(--panel); }
 
 .scene-library-dialog {
@@ -107,15 +107,15 @@
   overscroll-behavior: contain;
 }
 .scene-library-nav {
-  display: flex;
-  gap: 6px;
-  align-items: center;
+  --card-line: #deded0;
+  --card-tint: #e4eadb;
+  --card-accent: #64795c;
+  align-items: flex-end;
   min-height: 54px;
-  padding: 6px 56px 6px 14px;
-  border-bottom: 1px solid #deded0;
+  margin-inline: 4%;
+  padding-right: 48px;
+  font: 14px/1.55 system-ui, "Microsoft YaHei", sans-serif;
 }
-.portal .scene-library-nav button { border-radius: 16px; padding: 8px 12px; }
-.portal .scene-library-nav button[aria-current="page"] { background: #e4eadb; color: #3f5939; }
 .scene-library-dialog .portal-embedded .portal-section { grid-template-rows: minmax(0, 1fr); }
 @container scene (max-width: 680px) {
   :is(.base-study, .ceramic-study) .scene-header.creek-header {

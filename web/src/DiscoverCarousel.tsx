@@ -35,9 +35,9 @@ function Corner(){
 
 function FramePattern(){return <svg className="discover-frame-pattern" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="6" width="288" height="388" rx="17"/><path d="M56 22h60m68 0h60M56 378h60m68 0h60M22 57v109m0 68v109M278 57v109m0 68v109M125 22h8l5-5h24l5 5h8m-50 356h8l5 5h24l5-5h8M22 177v9l-5 5v18l5 5v9m256-46v9l5 5v18l-5 5v9"/><path d="m145 22 5-5 5 5-5 5Zm0 356 5-5 5 5-5 5ZM22 195l5 5-5 5-5-5Zm256 0 5 5-5 5-5-5Z"/><path d="M64 28h39m94 0h39M64 372h39m94 0h39M28 72v66m244-66v66M28 262v66m244-66v66"/></svg>}
 
-export default function DiscoverCarousel({items,initialRelicId,found,patternProgress,onDiscover,onDetails}:{
+export default function DiscoverCarousel({items,initialRelicId,found,patternProgress,onDiscover}:{
   items:Relic[];initialRelicId?:string;found:string[];patternProgress:(id:string)=>MagnifierProgress;
-  onDiscover:(r:Relic)=>void;onDetails:(r:Relic)=>void;
+  onDiscover:(r:Relic)=>void;
 }){
   const [active,setActive]=useState(()=>Math.max(0,items.findIndex(item=>item.id===initialRelicId)));
   const [photo,setPhoto]=useState(false);
@@ -88,7 +88,7 @@ export default function DiscoverCarousel({items,initialRelicId,found,patternProg
     <div className="discover-controls">
       <div className="discover-pagination"><span>{String(active+1).padStart(2,'0')}</span><i/><span>{String(items.length).padStart(2,'0')}</span></div>
       <p role="status" aria-live="polite">{revealed?current.name:'尚未揭晓的吉羊'}</p>
-      <div className="discover-actions"><button onClick={flip}>{!revealed?'揭晓羊羊':photo?'↓ 返回羊羊':'↑ 查看文物'}</button><button disabled={!revealed} onClick={()=>onDetails(current)}>文物档案 ↗</button></div>
+      {!revealed&&<div className="discover-actions"><button type="button" onClick={flip}>揭晓羊羊</button></div>}
     </div>
     <p className="discover-help">左右滑动切换卡片，点卡片揭晓羊羊或查看原图。</p>
   </div>

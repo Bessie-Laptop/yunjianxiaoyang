@@ -9,7 +9,7 @@ import WorldMapEntry from './WorldMapEntry';
 import {mapArrivalDuration} from './mapArrival';
 import MapCloudSurround from './MapCloudSurround';
 import HomeBackdrop from './HomeBackdrop';
-import {lazy,Suspense,useCallback,useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
+import {lazy,Suspense,useCallback,useEffect,useId,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import catalog from './catalog.json';
 import RelicArchive from './RelicArchive';
 import DiscoverCarousel, {loadDiscoverImages} from './DiscoverCarousel';
@@ -89,6 +89,7 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
   const [cardJump,setCardJump]=useState({id:'',version:0});
   const [patternJump,setPatternJump]=useState<string>();
   const [learned,setLearned]=useState<string[]>(()=>migratePatternProgress(read<string[]>('sheep-patterns',[])));
+  const libraryPanelId=useId();
   const main=useRef<HTMLElement>(null);
   const archive=useRef<HTMLDialogElement>(null);
   const sources=useRef<HTMLDialogElement>(null);
@@ -140,14 +141,25 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
     {opening==='clouds'&&<CloudOpening mapReady={mapReady} onDone={finishOpening} onReveal={enterMap}/>}
     {opening==='relic'&&<RelicOpening worldReady={mapReady} onDone={finishOpening}/>}
     {showIntro&&<Intro onDone={()=>{setIntroFinished(true);setShowIntro(false)}}/>}
-    {embedded?<nav className="scene-library-nav" aria-label="场景资料分类">
-      {[0,4].map(id=><button type="button" key={id} aria-current={tab===id?'page':undefined}
+    {embedded?<div className="scene-library-nav sheep-dialog-tabs" role="tablist" aria-label="图鉴手册"
+      onKeyDown={event=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        const next=event.key==='Home'?0:event.key==='End'?4:tab===0?4:0;
+        event.currentTarget.querySelectorAll('button')[next===0?0:1]?.focus();
+        setPatternJump(undefined);
+        switchTab(next);
+      }}>
+      {[0,4].map(id=><button type="button" role="tab" key={id} id={`${libraryPanelId}-tab-${id}`}
+        aria-selected={tab===id} aria-controls={libraryPanelId} tabIndex={tab===id?0:-1}
         onClick={()=>{setPatternJump(undefined);switchTab(id)}}>{titles[id]}</button>)}
-    </nav>:<header className="portal-header">
+    </div>:<header className="portal-header">
       <SiteBrand/>
       {tab===1&&<HomeLink/>}
     </header>}
-    <main className="portal-main" ref={main}>
+    <main className="portal-main" ref={main} role={embedded?'tabpanel':undefined}
+      id={embedded?libraryPanelId:undefined} aria-labelledby={embedded?`${libraryPanelId}-tab-${tab}`:undefined}
+      tabIndex={embedded?0:undefined}>
       {tab===-1&&<section className="portal-hero">
         <HomeBackdrop/>
         <div className="portal-hero-copy">
@@ -178,8 +190,7 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
             </div>
             <DiscoverCarousel key={group+cardJump.version} initialRelicId={cardJump.id}
               items={catalog.filter(relic=>relic.group===group)} found={found}
-              patternProgress={id=>patternHuntProgress(id,progress.details)} onDiscover={discover}
-              onDetails={relic=>{discover(relic);setSelected(relic)}}/>
+              patternProgress={id=>patternHuntProgress(id,progress.details)} onDiscover={discover}/>
           </>}
           {tab===2&&<Suspense>
             <Workshop unlocked={learned} onSave={work=>setWorks(value=>[work,...value])} onReadPatterns={()=>switchTab(4)}/>

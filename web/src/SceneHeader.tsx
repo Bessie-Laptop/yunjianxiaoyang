@@ -62,7 +62,7 @@ export default function SceneHeader({current}:{current:string}){
     <SiteBrand/>
     <div className="scene-library-actions" role="group" aria-label="图鉴手册">
       <button type="button" aria-haspopup="dialog" onClick={()=>setLibrary('discover')}>图鉴手册</button>
-      <button className="scene-map-toggle" type="button" aria-haspopup="dialog" onClick={()=>setMapOpen(true)}>世界地图</button>
+      <button type="button" aria-haspopup="dialog" onClick={()=>setMapOpen(true)}>世界地图</button>
       <div className="scene-progress-menu" ref={progressMenu}>
         <button ref={progressButton} type="button" aria-expanded={progressOpen} aria-controls={progressId}
           onClick={()=>setProgressOpen(open=>!open)}>通关进度</button>

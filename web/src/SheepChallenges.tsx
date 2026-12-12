@@ -276,8 +276,7 @@ export function PatternHunt({relic,details,onFind,inline=false}:{relic:typeof ca
     <div className="pattern-hunt-fit">{picture}</div>
     <div className="pattern-hunt-caption">
       <div className="pattern-hunt-caption-heading">
-        <span>放大镜</span>
-        {isHunt&&<span>{targets.length-remaining.length} / {targets.length}</span>}
+        <span>🔍 {isHunt?'用放大镜找纹样':'用放大镜观察'}{isHunt&&` · ${targets.length-remaining.length}/${targets.length}`}</span>
         {retry}
       </div>
       <p role="status">{feedback}</p>
@@ -313,13 +312,14 @@ export function patternHuntProgress(relicId:string,details:readonly string[]){
   };
 }
 
-export function PatternFinds({relicId,details,onOpen}:{
-  relicId:string;details:readonly string[];onOpen?:(id:string)=>void;
+export function PatternFinds({relicId,details,onOpen,showGuide}:{
+  relicId:string;details:readonly string[];onOpen?:(id:string)=>void;showGuide?:boolean;
 }){
   const targets=hotspots[relicId]??[];
   if(!targets.length)return null;
   return <section className="sheep-pattern-finds" aria-label="纹样收集">
-    <h3>纹样收集</h3>
+    <h3>{showGuide?`这件文物里的纹样 ${targets.length}`:'纹样收集'}</h3>
+    {showGuide&&<p>用放大镜在照片中找到纹样，解锁后查看。</p>}
     <ul className="sheep-pattern-finds-list" aria-live="polite">
       {targets.map(([id])=>{
         const pattern=details.includes(`${relicId}:${id}`)?patterns.find(item=>item.id===id):undefined;
