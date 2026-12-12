@@ -2,14 +2,16 @@ import {useEffect,useRef} from 'react';
 import {introCloudOutline,introCloudScroll} from './introCloudShapes';
 
 const approachDuration=640;
-const fastPassageDuration=1900;
-const cloudPassageDuration=approachDuration+fastPassageDuration;
 const approachDistance=1.55;
-const bankCount=20;
+const bankCount=8;
 const bankSpacing=5.9;
 const farDepth=49;
 const nearDepth=.55;
 const flightLength=bankCount*bankSpacing+9;
+// Keep the original speed profile per unit of distance as the route gets shorter.
+const originalPassageDistance=20*bankSpacing+9-approachDistance;
+const fastPassageDuration=1900*(flightLength-approachDistance)/originalPassageDistance;
+const cloudPassageDuration=approachDuration+fastPassageDuration;
 const spriteWidth=256;
 const spriteHeight=144;
 
@@ -150,7 +152,7 @@ function drawFrame(context:CanvasRenderingContext2D,width:number,height:number,p
   const focal=Math.min(width,height)*.78;
   const centerX=width*.50,centerY=height*.48;
   const lightX=width*.57,lightY=height*.34;
-  const breakout=smooth(.87,1,progress);
+  const breakout=smooth(.70,1,passage);
   const sky=context.createLinearGradient(0,0,0,height);
   sky.addColorStop(0,'#bacfc0');
   sky.addColorStop(.58,'#e3ede0');
