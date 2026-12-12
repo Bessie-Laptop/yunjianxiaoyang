@@ -79,16 +79,14 @@ export function greetSheep(id:RelicSheepId){
 export default function SheepDialogue({scene}:{scene:string}){
   const [id,setId]=useState<RelicSheepId|null>(null);
   const {progress,record}=useSheepChallenges();
-  const [tab,setTab]=useState<'id'|'details'>('id');
-  const [detailsOpened,setDetailsOpened]=useState(false);
-  const idTab=useRef<HTMLButtonElement>(null);
-  const detailsTab=useRef<HTMLButtonElement>(null);
+  const [showArchive,setShowArchive]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
+  const idFrame=useRef<HTMLDivElement>(null);
+  const idContent=useRef<HTMLDivElement>(null);
   const relic=catalog.find(item=>item.id===id);
   useEffect(()=>{
     function greet(event:Event){
-      setTab('id');
-      setDetailsOpened(false);
+      setShowArchive(false);
       setId((event as CustomEvent<RelicSheepId>).detail);
     }
     window.addEventListener(dialogueEvent,greet);
@@ -97,54 +95,84 @@ export default function SheepDialogue({scene}:{scene:string}){
   useEffect(()=>{
     if(id&&!dialog.current?.open)dialog.current?.showModal();
   },[id]);
+  useEffect(()=>{
+    const frame=idFrame.current;
+    const content=idContent.current;
+    const panel=frame?.parentElement;
+    if(!frame||!content||!panel||showArchive)return;
+    function fit(){
+      if(!frame||!content||!panel||!content.offsetWidth||!content.offsetHeight)return;
+      const style=getComputedStyle(frame);
+      const width=frame.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+      const frameInsets=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)
+        +parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
+      const panelStyle=getComputedStyle(panel);
+      const height=panel.clientHeight-parseFloat(panelStyle.paddingTop)-parseFloat(panelStyle.paddingBottom)-frameInsets;
+      const scale=Math.min(width/content.offsetWidth,height/content.offsetHeight);
+      if(scale<=0)return;
+      content.style.setProperty('--sheep-id-scale',String(scale));
+      frame.style.setProperty('--sheep-id-frame-height',`${content.offsetHeight*scale+frameInsets}px`);
+    }
+    const observer=new ResizeObserver(fit);
+    observer.observe(panel);
+    observer.observe(content);
+    fit();
+    return ()=>observer.disconnect();
+  },[id,showArchive]);
   if(!id||!relic)return null;
   const hunt=patternHuntProgress(id,progress.details);
   const [period,appearance]=profiles[id];
-  function switchTab(next:'id'|'details'){
-    setTab(next);
-    if(next==='details')setDetailsOpened(true);
-  }
-  return <dialog ref={dialog} className="scene-sheep-dialog" data-archive-scene={scene} aria-label={relic.name}
-    onClose={event=>{if(event.target===event.currentTarget)setId(null)}} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
-    <article className="sheep-dialog-card sheep-dialog-card-scene">
-      <RoundClose onClick={()=>dialog.current?.close()} aria-label="关闭羊羊档案"/>
-      <div className="sheep-dialog-tabs" role="tablist" aria-label="羊羊档案"
-        onKeyDown={event=>{
-          if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-          event.preventDefault();
-          const next=event.key==='Home'?'id':event.key==='End'?'details':tab==='id'?'details':'id';
-          switchTab(next);
-          (next==='id'?idTab:detailsTab).current?.focus();
-        }}>
-        <button ref={idTab} type="button" role="tab" id="sheep-id-tab" aria-controls="sheep-id-panel"
-          aria-selected={tab==='id'} tabIndex={tab==='id'?0:-1} onClick={()=>switchTab('id')}>羊羊 ID</button>
-        <button ref={detailsTab} type="button" role="tab" id="sheep-details-tab" aria-controls="sheep-details-panel"
-          aria-selected={tab==='details'} tabIndex={tab==='details'?0:-1} onClick={()=>switchTab('details')}>文物档案</button>
-      </div>
-      <div id="sheep-id-panel" role="tabpanel" aria-labelledby="sheep-id-tab" hidden={tab!=='id'} tabIndex={0}>
-        <div className="sheep-dialog-layout">
-          <div className="sheep-dialog-portrait sheep-dialog-media">
-            <img src={sheepArt(id)} alt={relic.name+'的羊羊画像'} draggable={false}/>
-            <MagnifierProgressBadge progress={hunt}/>
+  return <dialog ref={dialog} className={`scene-sheep-dialog${showArchive?'':' scene-sheep-id-dialog'}`}
+    data-archive-scene={scene} aria-label={relic.name}
+    onClose={event=>{if(event.target===event.currentTarget)setId(null)}}
+    onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+    <RoundClose onClick={()=>dialog.current?.close()} aria-label="关闭羊羊档案"/>
+    <div className="sheep-dialog-tabs sheep-id-tabs" role="tablist" aria-label="羊羊档案"
+      onKeyDown={event=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        const next=event.key==='Home'?false:event.key==='End'?true:!showArchive;
+        setShowArchive(next);
+        event.currentTarget.querySelectorAll('button')[next?1:0]?.focus();
+      }}>
+      <button type="button" role="tab" id="sheep-id-tab" aria-controls="sheep-id-panel"
+        aria-selected={!showArchive} tabIndex={showArchive?-1:0} onClick={()=>setShowArchive(false)}>羊羊 ID</button>
+      <button type="button" role="tab" id="sheep-archive-tab" aria-controls="sheep-archive-panel"
+        aria-selected={showArchive} tabIndex={showArchive?0:-1} onClick={()=>setShowArchive(true)}>文物档案</button>
+    </div>
+    <article id="sheep-archive-panel" className="sheep-dialog-card sheep-dialog-card-scene sheep-archive-panel"
+      role="tabpanel" aria-labelledby="sheep-archive-tab" hidden={!showArchive} tabIndex={0}>
+      {showArchive&&<RelicArchive key={id} relic={relic} details={progress.details} showName
+        onFind={detail=>record('details',detail)}/>}
+    </article>
+    <article id="sheep-id-panel" className="sheep-id-card" role="tabpanel" aria-labelledby="sheep-id-tab"
+      hidden={showArchive} tabIndex={0}>
+      <div className="sheep-id-frame" ref={idFrame}>
+        <div className="sheep-id-composition" ref={idContent}>
+          <div className="sheep-id-portrait-slot">
+            <div className="sheep-id-portrait sheep-dialog-portrait sheep-dialog-media">
+              <img src={sheepArt(id)} alt={relic.name+'的羊羊画像'} draggable={false}/>
+              <MagnifierProgressBadge progress={hunt}/>
+            </div>
           </div>
-          <div className="sheep-dialog-details sheep-dialog-sheet">
-            <div className="sheep-dialog-content">
-              <h2 className="sheep-dialog-name">{relic.name}</h2>
+          <div className="sheep-id-information">
+            <div className="sheep-id-reading">
               <dl className="sheep-dialog-facts">
+                <div className="sheep-dialog-fact"><dt>姓名</dt><dd>{relic.name}</dd></div>
                 <div className="sheep-dialog-fact"><dt>朝代</dt><dd>{period}</dd></div>
                 <div className="sheep-dialog-fact"><dt>外貌</dt><dd>{appearance}</dd></div>
               </dl>
-              <p>{introductions[id]}</p>
+              <blockquote className="sheep-id-intro">
+                <span className="sheep-id-quote sheep-id-quote-start" aria-hidden="true"/>
+                {introductions[id]}
+                <span className="sheep-id-quote sheep-id-quote-end" aria-hidden="true"/>
+              </blockquote>
             </div>
             <div className="sheep-dialog-actions">
               <SheepQuestion key={id} id={id} progress={progress} onCorrect={()=>record('answers',id)}/>
             </div>
           </div>
         </div>
-      </div>
-      <div id="sheep-details-panel" role="tabpanel" aria-labelledby="sheep-details-tab" hidden={tab!=='details'} tabIndex={0}>
-        {detailsOpened&&<RelicArchive key={id} relic={relic} details={progress.details} showName
-          onFind={detail=>record('details',detail)}/>}
       </div>
     </article>
   </dialog>;
