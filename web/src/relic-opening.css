@@ -367,7 +367,7 @@
 }
 @keyframes relic-opening-status-in { from { opacity: 0; } to { opacity: 1; } }
 
-.relic-opening[data-opening="clouds"] { --relic-reveal-time: var(--map-arrival-time, 1.26s); }
+.relic-opening[data-opening="clouds"] { --relic-reveal-time: var(--map-arrival-time, .75s); }
 .relic-opening[data-opening="clouds"] .cloud-opening-travel {
   background: radial-gradient(ellipse at 52% 39%, #fffbee, #e8f0de);
 }
@@ -380,7 +380,7 @@
   height: 100%;
 }
 .portal:has(.relic-opening[data-opening="clouds"][data-revealing="true"]) .world-map-explorer-fullscreen {
-  animation: cloud-opening-map-in var(--map-arrival-time, 1.26s) ease-in-out both;
+  animation: cloud-opening-map-in var(--map-arrival-time, .75s) ease-in-out both;
 }
 @keyframes cloud-opening-blend-out {
   from { opacity: 1; }

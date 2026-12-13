@@ -7,7 +7,7 @@ import {catalogSheepProfiles,type RelicSheepId} from '../landscape/catalogSheepP
 import type {SheepStop} from '../landscape/WalkingSheep';
 import {jadeSheepNavigation} from '../landscape/worldSheepNavigation';
 import {mapleLeaf,mapleLeafOutline} from './MapleTree';
-import {playLeafSound} from './leafSounds';
+import {playLeafWind} from './leafSounds';
 import './golden-story-leaf.css';
 
 const fallDuration=7.8;
@@ -58,7 +58,7 @@ export default function GoldenStoryLeaf({enabled,stop,heard,onArrive}:{
     sideways.set(path.v3.z-path.v0.z,0,path.v0.x-path.v3.x).normalize();
     flight.current={id,started:performance.now()/1000,arrived:false};
     setFlying(true);
-    playLeafSound('wind',flightDuration+landingDuration+fadeDuration);
+    playLeafWind(flightDuration+landingDuration+fadeDuration);
     invalidate();
   }
 

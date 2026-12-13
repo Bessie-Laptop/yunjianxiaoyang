@@ -70,7 +70,24 @@ export function Gu(){
 
 function chime(audio:AudioContext,frequency:number){
   const now=audio.currentTime;
-  [1,2.76,5.4].forEach((ratio,i)=>{const oscillator=audio.createOscillator(),gain=audio.createGain();oscillator.type='sine';oscillator.frequency.value=frequency*ratio;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.13/(i+1),now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+2.3);oscillator.connect(gain).connect(audio.destination);oscillator.start();oscillator.stop(now+2.4)});
+  const partials=[
+    {ratio:1,level:.13},
+    {ratio:2.76,level:.059},
+    {ratio:5.4,level:.024},
+  ];
+  for(const {ratio,level} of partials){
+    const oscillator=audio.createOscillator();
+    const gain=audio.createGain();
+    oscillator.frequency.value=frequency*ratio;
+    gain.gain.setValueAtTime(0,now);
+    gain.gain.linearRampToValueAtTime(level,now+.026);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+2.3);
+    gain.gain.linearRampToValueAtTime(0,now+2.37);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+    oscillator.start(now);
+    oscillator.stop(now+2.4);
+  }
 }
 const chimeBeamY=1.9;
 const chimeBeamHeight=.26;

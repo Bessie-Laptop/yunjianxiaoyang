@@ -221,3 +221,8 @@
 @media (prefers-reduced-motion: reduce) {
   .sheep-question-confetti { display: none; }
 }
+.sheep-progress-count {
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

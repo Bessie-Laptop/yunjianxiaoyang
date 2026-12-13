@@ -6,11 +6,6 @@ import './Intro.css';
 const minimumDisplay=2500;
 const rotationInterval=5000;
 const pageKey='sheep-map-loading-page';
-const captions:Record<number,string>={
-  1:'翻开【吉羊图鉴】里的文物卡片，找找纹样藏在哪些器物上。',
-  2:'在【羊羊世界】跟着流云溪水，和慢悠悠游荡的文物小羊碰面。',
-  3:'走进【纹样图鉴】，认识古人在器物上留下的纹样。',
-};
 
 function readStartPage(){
   try{
@@ -55,15 +50,13 @@ export default function MapLoading({scene,duration,offset,label}:{
   scene:(typeof introScenes)[number];duration:number;offset:number;label:string;
 }){
   return <div className="cloud-intro map-opening">
-    <div className="intro-brand">云间寻小羊<span role="status">{label}加载中…</span></div>
     <div className="intro-stage" style={{'--scene-duration':`${duration}ms`} as CSSProperties}>
-      <div key={offset} className="intro-scene is-active is-started">
-        <AnimatedScene index={scene.artwork}/>
-        <div className="intro-caption">
-          <span className="intro-chapter">{scene.artwork===1?'吉羊图鉴':scene.title}</span>
-          <p>{captions[scene.artwork]??scene.line}</p>
+      <div className="map-loading-art">
+        <div key={offset} className="intro-scene is-active is-started">
+          <AnimatedScene index={scene.artwork}/>
         </div>
       </div>
+      <div className="intro-caption"><p role="status">「{label}」加载中…</p></div>
     </div>
   </div>;
 }

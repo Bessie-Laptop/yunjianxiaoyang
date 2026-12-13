@@ -24,7 +24,19 @@
 }
 .scene-header .portal-brand { justify-self: start; white-space: nowrap; font-size: clamp(21px, 2.2vw, 27px); }
 .scene-header .portal-brand small { font-size: 12px; }
-.scene-header > .site-home-link { width: 38px; height: 38px; justify-self: end; }
+.scene-header {
+  --header-button-font-size: clamp(13px, 1.5vw, 15px);
+  --header-button-padding-block: 6px;
+}
+.scene-header > :is(.scene-library-actions, .site-home-link) { translate: 0 4px; }
+.scene-header > .site-home-link {
+  --home-button-diameter: calc(1lh + 2 * var(--header-button-padding-block) + 2px);
+  width: var(--home-button-diameter);
+  height: var(--home-button-diameter);
+  font-size: var(--header-button-font-size);
+  line-height: 1.35;
+  justify-self: end;
+}
 
 .scene-progress-menu { position: relative; }
 .scene-clearance-progress {
@@ -49,7 +61,7 @@
   font-size: 14px;
 }
 .scene-clearance-progress li + li { border-top: 1px solid var(--line); }
-.scene-clearance-progress strong { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene-clearance-progress .sheep-progress-count { font-size: 15px; }
 .scene-progress-complete { justify-self: center; font-size: 12px; color: var(--ink); white-space: nowrap; }
 .scene-header .scene-library-actions {
   display: flex;
@@ -62,40 +74,27 @@
   border-radius: 20px;
   background: var(--selected);
   color: var(--ink);
-  font: 600 clamp(13px, 1.5vw, 15px)/1.35 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  font: 600 var(--header-button-font-size)/1.35 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
 .scene-header .scene-clearance-progress button { padding: 4px 9px; font-size: 13px; }
 .scene-header .scene-library-actions > button,
-.scene-header .scene-progress-menu > button { border-color: var(--accent); }
+.scene-header .scene-progress-menu > button { padding-block: var(--header-button-padding-block); border-color: transparent; }
 .scene-header .scene-library-actions button:is(:hover, :focus-visible) { background: var(--panel); }
+.scene-header .scene-library-actions > button[aria-expanded="true"],
+.scene-header .scene-progress-menu > button[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--panel);
+}
 
-.scene-library-dialog {
-  box-sizing: border-box;
-  width: min(980px, calc(100vw - 32px));
-  height: min(720px, calc(100dvh - 32px));
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: transparent;
-}
-.scene-library-dialog::backdrop { background: #34443d70; }
 .scene-library-content { position: relative; height: 100%; }
-.scene-library-content .scene-library-close {
-  position: absolute;
-  z-index: 2;
-  inset: 10px 12px auto auto;
-}
 .scene-library-dialog .portal.portal-embedded {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
   min-height: 0;
+  background: transparent;
 }
 .scene-library-dialog .portal-embedded .portal-main {
   container-type: size;
@@ -106,18 +105,9 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
-.scene-library-nav {
-  --card-line: #deded0;
-  --card-tint: #e4eadb;
-  --card-accent: #64795c;
-  align-items: flex-end;
-  min-height: 54px;
-  margin-inline: 4%;
-  padding-right: 48px;
-  font: 14px/1.55 system-ui, "Microsoft YaHei", sans-serif;
-}
 .scene-library-dialog .portal-embedded .portal-section { grid-template-rows: minmax(0, 1fr); }
 @container scene (max-width: 680px) {
+  .scene-header { --header-button-font-size: 13px; --header-button-padding-block: 5px; }
   :is(.base-study, .ceramic-study) .scene-header.creek-header {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 7px 9px;
@@ -126,13 +116,11 @@
   .scene-header > .site-home-link { grid-area: 1 / 2; }
   .scene-header .scene-library-actions { grid-area: 2 / 1 / 3 / -1; justify-self: stretch; justify-content: flex-end; }
   .scene-header .scene-library-actions > button,
-  .scene-header .scene-progress-menu > button { padding: 7px 8px; font-size: 13px; }
+  .scene-header .scene-progress-menu > button { padding-inline: 8px; }
 }
 @container scene (max-width: 350px) {
+  .scene-header { --header-button-font-size: 12px; }
   .scene-header .scene-library-actions { gap: 4px; }
   .scene-header .scene-library-actions > button,
-  .scene-header .scene-progress-menu > button { padding-inline: 6px; font-size: 12px; }
-}
-@media (max-width: 760px) {
-  .scene-library-dialog { width: calc(100vw - 14px); height: calc(100dvh - 14px); border-radius: 14px; }
+  .scene-header .scene-progress-menu > button { padding-inline: 6px; }
 }

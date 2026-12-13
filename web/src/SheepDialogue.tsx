@@ -40,6 +40,8 @@ const introductions:Record<RelicSheepId,string>={
 };
 
 const dialogueEvent='sheep:dialogue';
+const idCardFill=0.84;
+const idCardMaxScale=1.01;
 const profiles:Record<RelicSheepId,readonly [period:string,appearance:string]>={
   r0:['商','大口宽肩，尊肩排着三只卷角羊首。'],
   r1:['档案未注明','方身四足、双立耳，饰雷纹和乳钉纹。'],
@@ -103,15 +105,18 @@ export default function SheepDialogue({scene}:{scene:string}){
     function fit(){
       if(!frame||!content||!panel||!content.offsetWidth||!content.offsetHeight)return;
       const style=getComputedStyle(frame);
-      const width=frame.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
-      const frameInsets=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)
+      const insetsX=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)
+        +parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth);
+      const insetsY=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)
         +parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
       const panelStyle=getComputedStyle(panel);
-      const height=panel.clientHeight-parseFloat(panelStyle.paddingTop)-parseFloat(panelStyle.paddingBottom)-frameInsets;
-      const scale=Math.min(width/content.offsetWidth,height/content.offsetHeight);
+      const availWidth=panel.clientWidth-parseFloat(panelStyle.paddingLeft)-parseFloat(panelStyle.paddingRight);
+      const availHeight=panel.clientHeight-parseFloat(panelStyle.paddingTop)-parseFloat(panelStyle.paddingBottom);
+      const scale=Math.min(idCardMaxScale,(availWidth*idCardFill-insetsX)/content.offsetWidth,(availHeight*idCardFill-insetsY)/content.offsetHeight);
       if(scale<=0)return;
       content.style.setProperty('--sheep-id-scale',String(scale));
-      frame.style.setProperty('--sheep-id-frame-height',`${content.offsetHeight*scale+frameInsets}px`);
+      frame.style.setProperty('--sheep-id-frame-width',`${content.offsetWidth*scale+insetsX}px`);
+      frame.style.setProperty('--sheep-id-frame-height',`${content.offsetHeight*scale+insetsY}px`);
     }
     const observer=new ResizeObserver(fit);
     observer.observe(panel);
@@ -122,7 +127,7 @@ export default function SheepDialogue({scene}:{scene:string}){
   if(!id||!relic)return null;
   const hunt=patternHuntProgress(id,progress.details);
   const [period,appearance]=profiles[id];
-  return <dialog ref={dialog} className={`scene-sheep-dialog${showArchive?'':' scene-sheep-id-dialog'}`}
+  return <dialog ref={dialog} className={`scene-sheep-dialog scene-framed-dialog${showArchive?'':' scene-sheep-id-dialog'}`}
     data-archive-scene={scene} aria-label={relic.name}
     onClose={event=>{if(event.target===event.currentTarget)setId(null)}}
     onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>

@@ -33,6 +33,5 @@ export default function CloudOpening({mapReady,onDone,onReveal}:{mapReady:boolea
       {!reduceMotion&&<CloudPassage onExit={reachSky}/>}
     </div>
     {buffered&&!mapReady&&<p className="relic-opening-status" role="status">羊羊世界加载中…</p>}
-    <button type="button" autoFocus onClick={onDone}>跳过动画 →</button>
   </dialog>;
 }

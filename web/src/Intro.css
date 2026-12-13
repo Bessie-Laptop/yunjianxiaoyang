@@ -103,8 +103,45 @@
   .is-active .refined-1 .fine-card-back,
   .is-active .refined-1 .fine-card-front { animation: none; }
 }
-.map-opening .intro-caption { animation: none; width: 88%; }
-.map-opening .intro-caption > p { width: auto; margin-inline: 0; line-height: 1.5; }
+.map-opening {
+  --loading-art-height: 27.99dvh;
+  --loading-art-width: 44.352%;
+}
+.map-opening .intro-stage {
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+}
+.map-loading-art {
+  position: relative;
+  height: var(--loading-art-height);
+}
+.map-opening .animated-scene {
+  left: calc((100% - var(--loading-art-width)) / 2);
+  width: var(--loading-art-width);
+  height: 100%;
+}
+.map-opening .intro-caption {
+  animation: none;
+  position: static;
+  width: 88%;
+  margin-inline: auto;
+  transform: none;
+  padding: 6px 0 0;
+}
+.map-opening .intro-caption > p {
+  width: auto;
+  margin: 0;
+  font-size: calc(var(--intro-caption-size) + 4px);
+  font-weight: 800;
+  -webkit-text-stroke: 0.25px currentColor;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .map-opening {
+    --loading-art-height: 20.943dvh;
+    --loading-art-width: 63.936%;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .map-opening .intro-scene { animation: map-page-appear .28s ease-out both; }
   .map-opening .is-started :is(.fine-cloud-left,.fine-cloud-right,.fine-cloud-front),

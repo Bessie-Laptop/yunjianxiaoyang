@@ -6,7 +6,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {taperedBranch} from '../landscape/plantGeometry';
 import PlantInstances,{type PlantPart} from '../landscape/PlantInstances';
 import {random} from '../landscape/layout';
-import {playLeafSound} from './leafSounds';
+import {playLeafWind} from './leafSounds';
 
 export const mapleLeafOutline=[[-.025,0],[-.19,.12],[-.48,.16],[-.38,.28],[-.56,.38],[-.34,.41],[-.42,.60],[-.22,.52],[-.26,.78],[-.10,.66],[0,1],[.10,.66],[.26,.78],[.22,.52],[.42,.60],[.34,.41],[.56,.38],[.38,.28],[.48,.16],[.19,.12],[.025,0]];
 
@@ -39,11 +39,11 @@ export default function MapleTree({position,height,spread,seed,crownScale=1}:{po
    if(now>=rain.until){
      rain.start=now;
      rain.count=240;
+     playLeafWind(leafRainDuration);
    }else{
      rain.count=Math.min(maxRainLeaves,rain.count+64);
    }
    rain.until=now+leafRainDuration;
-   playLeafSound('rustle',leafRainDuration);
  }
  return <group position={position} onClick={e=>{if(e.delta>5)return;e.stopPropagation();extendLeafRain();}}><InteractionMarker height={height*1.19} foreground/><mesh geometry={data.wood} castShadow receiveShadow><meshStandardMaterial color="#735039" roughness={.94}/></mesh><PlantInstances geometry={leaf} items={data.leaves} vertexColors shadows roughness={.83}/><FallingLeaves geometry={leaf} sources={data.leaves.map(l=>l.position)} root={position} seed={seed} burst={burst}/></group>;
 }

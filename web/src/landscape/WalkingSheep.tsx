@@ -214,7 +214,7 @@ export default function WalkingSheep(props:NavigationProps&{
   return <group ref={root} name={`Sheep_${config.id}`} userData={{relicId:config.relicId}} position={[config.position[0],navigation.height(...config.position),config.position[1]]}>
     {story&&<Html center position={[0,config.scale*((profile?.headHeight??1)+.34),0]}
       wrapperClass="sheep-story-marker" zIndexRange={[6,4]}>
-      <button ref={storyButton} type="button" className="sheep-story-question" title={`听${story.name}讲故事`}
+      <button ref={storyButton} type="button" className="sheep-story-question sheep-question-bubble" title={`听${story.name}讲故事`}
         aria-label={`听${story.name}讲故事`} onPointerDown={event=>event.stopPropagation()}
         onClick={event=>{event.stopPropagation();openInteraction()}}>?</button>
     </Html>}

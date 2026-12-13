@@ -1,3 +1,5 @@
+import {createWaterSample} from './waterRippleSample';
+
 let audio:AudioContext|undefined;
 let creekSample:AudioBuffer|undefined;
 let lastRipple=-Infinity;
@@ -30,28 +32,34 @@ export function startSheepSignalWhenReady(start:()=>void){
   void context.resume().then(finish,finish);
 }
 
-export function playWindChimeSound(volume=1,tube=0){
+export function playWindChimeSound(){
   try{
     const context=getSheepSignalAudio();
     if(!context||context.state!=='running')return;
     const start=context.currentTime+.012;
-    const pitch=tube===0?1547:1949;
+    const pitch=1840;
+    const volumes=[1,.78,.62,.48];
+    const gaps=[.08+Math.random()*.05,.20+Math.random()*.09,.11+Math.random()*.07];
     const voices=[
-      {freq:pitch,duration:.61,level:.082},
-      {freq:pitch*2.13,duration:.24,level:.033},
-      {freq:pitch*3.02,duration:.103,level:.015},
+      {ratio:1,duration:.53,level:.074},
+      {ratio:2.13,duration:.22,level:.039},
+      {ratio:3.02,duration:.10,level:.024},
     ];
-    voices.forEach(({freq,duration,level})=>{
-      const oscillator=context.createOscillator(),gain=context.createGain();
-      oscillator.frequency.setValueAtTime(freq,start);
-      gain.gain.setValueAtTime(.0001,start);
-      gain.gain.exponentialRampToValueAtTime(level*volume,start+.004);
-      gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
-      oscillator.start(start);
-      oscillator.stop(start+duration);
-    });
+    let strikeTime=start;
+    for(const [index,volume] of volumes.entries()){
+      for(const {ratio,duration,level} of voices){
+        const oscillator=context.createOscillator(),gain=context.createGain();
+        oscillator.frequency.setValueAtTime(pitch*ratio,strikeTime);
+        gain.gain.setValueAtTime(0,strikeTime);
+        gain.gain.linearRampToValueAtTime(level*volume,strikeTime+.004);
+        gain.gain.exponentialRampToValueAtTime(.0001,strikeTime+duration);
+        oscillator.connect(gain).connect(context.destination);
+        oscillator.onended=()=>{oscillator.disconnect();gain.disconnect()};
+        oscillator.start(strikeTime);
+        oscillator.stop(strikeTime+duration);
+      }
+      strikeTime+=gaps[index]??0;
+    }
   }catch{
     // The scene interaction is also available without audio.
   }
@@ -65,26 +73,18 @@ export function playCreekRippleSound(){
     try{
       const context=getSheepSignalAudio();
       if(!context||context.state!=='running')return;
-      if(!creekSample){
-        const rate=context.sampleRate;
-        creekSample=context.createBuffer(1,Math.round(rate*.31),rate);
-        const samples=creekSample.getChannelData(0);
-        const smoothing=1-Math.exp(-2*Math.PI*1900/rate);
-        let softNoise=0;
-        for(let i=0;i<samples.length;i++){
-          const time=i/rate;
-          softNoise+=(Math.random()*2-1-softNoise)*smoothing;
-          const attack=Math.min(1,time/.007);
-          const tail=(1-time/.31)*Math.exp(-time*16);
-          const bubble=Math.sin(2*Math.PI*(485*time+540*time*time))*.049;
-          samples[i]=(softNoise*.22+bubble)*attack*tail;
-        }
-      }
-      const source=context.createBufferSource();
-      source.buffer=creekSample;
-      source.connect(context.destination);
-      source.onended=()=>source.disconnect();
-      source.start();
+      const sample=creekSample??(creekSample=createWaterSample(context));
+      const start=context.currentTime;
+      const repeatInterval=sample.duration*.85;
+      [1.079,.754,.468,.29].forEach((level,repeat)=>{
+        const source=context.createBufferSource();
+        const gain=context.createGain();
+        gain.gain.value=level;
+        source.buffer=sample;
+        source.connect(gain).connect(context.destination);
+        source.onended=()=>{source.disconnect();gain.disconnect()};
+        source.start(start+repeat*repeatInterval);
+      });
     }catch{
       // The ripple animation still runs when sound cannot be played.
     }

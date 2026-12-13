@@ -20,7 +20,7 @@ export default function PavilionWindChime({position,onRing}:{
   const anchor=useRef<Group>(null);
   const hanging=useRef<Group>(null);
   const clapper=useRef<Group>(null);
-  const swing=useRef({angle:0,speed:0,striker:0,strikerSpeed:0,lastHit:-Infinity});
+  const swing=useRef({angle:0,speed:0,striker:0,strikerSpeed:0});
   const location=useMemo(()=>new Vector3(),[]);
   const {invalidate}=useThree();
   function ring(){
@@ -34,6 +34,7 @@ export default function PavilionWindChime({position,onRing}:{
     const direction=Math.sign(state.strikerSpeed)||Math.sign(-state.striker)||1;
     state.speed=MathUtils.clamp(state.speed+direction*1.9,-3.7,3.7);
     state.strikerSpeed=MathUtils.clamp(state.strikerSpeed+direction*3.9,-6.5,6.5);
+    playWindChimeSound();
     onRing([location.x,location.z]);
     invalidate();
   }
@@ -41,21 +42,10 @@ export default function PavilionWindChime({position,onRing}:{
     if(!hanging.current||!clapper.current)return;
     const state=swing.current;
     const dt=Math.min(delta,.033);
-    const before=state.striker;
     state.speed=(state.speed-state.angle*92*dt)*Math.exp(-2.8*dt);
     state.angle+=state.speed*dt;
     state.strikerSpeed=(state.strikerSpeed-state.striker*151*dt)*Math.exp(-3.25*dt);
     state.striker+=state.strikerSpeed*dt;
-
-    const contact=.15;
-    if(Math.abs(before)<contact&&Math.abs(state.striker)>=contact){
-      const now=performance.now();
-      if(now-state.lastHit>=72){
-        state.lastHit=now;
-        const volume=MathUtils.clamp(Math.abs(state.strikerSpeed)/5.4,.19,1);
-        playWindChimeSound(volume,state.striker>0?0:1);
-      }
-    }
 
     hanging.current.rotation.z=state.angle;
     hanging.current.rotation.x=state.striker*.16;

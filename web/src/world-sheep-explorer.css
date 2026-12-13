@@ -33,7 +33,9 @@
   display: flex;
   flex-direction: column;
   padding: 26px 16px 12px;
-  border-inline-start: 1px solid var(--roster-line);
+  border-block: 3px solid var(--roster-line);
+  border-inline-start: 3px solid var(--roster-line);
+  border-radius: 12px 0 0 12px;
   background: var(--roster-paper);
   color: var(--roster-ink);
 }
@@ -58,9 +60,9 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 6px;
   align-items: center;
-  padding: 6px;
+  padding: 2px;
   margin-bottom: 7px;
-  border: 1px solid var(--roster-line);
+  border: 2px solid var(--roster-line);
   border-radius: 12px;
   background: #ffffff66;
 }
@@ -110,6 +112,7 @@
 .world-sheep-roster .world-sheep-view {
   font-size: 11px;
   min-height: 32px;
+  margin-inline-end: 4px;
   padding: 4px 6px;
   border: 1px solid var(--roster-line);
   border-radius: 8px;
@@ -118,7 +121,7 @@
 .world-sheep-roster .world-sheep-view:disabled { opacity: .65; background: transparent; cursor: default; }
 @media (max-width: 760px) {
   .world-explorer { --roster-width: 0px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-  .world-sheep-roster { padding: 8px 12px; border-inline-start: 0; border-top: 1px solid var(--roster-line); }
+  .world-sheep-roster { padding: 8px 12px; border-inline-start: 0; }
   .world-sheep-roster h2 { font-size: 15px; }
   .world-sheep-roster p { margin: 3px 0 6px; }
   .world-sheep-roster ul { display: flex; gap: 7px; overflow-x: auto; overflow-y: hidden; }
@@ -142,7 +145,8 @@
   width: 31px;
   height: 50px;
   padding: 0 0 0 2px;
-  border: 1px solid var(--roster-line);
+  border: 3px solid var(--roster-line);
+  border-right: 0;
   border-radius: 12px 0 0 12px;
   background: var(--roster-paper);
   color: var(--roster-ink);

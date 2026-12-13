@@ -86,11 +86,12 @@ export default function DiscoverCarousel({items,initialRelicId,found,patternProg
       })}
     </div>
     <div className="discover-controls">
-      <div className="discover-pagination"><span>{String(active+1).padStart(2,'0')}</span><i/><span>{String(items.length).padStart(2,'0')}</span></div>
       <p role="status" aria-live="polite">{revealed?current.name:'尚未揭晓的吉羊'}</p>
-      {!revealed&&<div className="discover-actions"><button type="button" onClick={flip}>揭晓羊羊</button></div>}
     </div>
-    <p className="discover-help">左右滑动切换卡片，点卡片揭晓羊羊或查看原图。</p>
+    <div className="discover-footer">
+      <div className="discover-pagination"><span>{String(active+1).padStart(2,'0')}</span><i/><span>{String(items.length).padStart(2,'0')}</span></div>
+      <p className="discover-help">左右滑动切换卡片，点卡片揭晓羊羊或查看原图。</p>
+    </div>
   </div>
 }
 

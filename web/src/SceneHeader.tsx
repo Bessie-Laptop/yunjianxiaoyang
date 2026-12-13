@@ -61,8 +61,8 @@ export default function SceneHeader({current}:{current:string}){
   return <><header className="creek-header scene-header">
     <SiteBrand/>
     <div className="scene-library-actions" role="group" aria-label="图鉴手册">
-      <button type="button" aria-haspopup="dialog" onClick={()=>setLibrary('discover')}>图鉴手册</button>
-      <button type="button" aria-haspopup="dialog" onClick={()=>setMapOpen(true)}>世界地图</button>
+      <button type="button" aria-haspopup="dialog" aria-expanded={library!==null} onClick={()=>setLibrary('discover')}>图鉴手册</button>
+      <button type="button" aria-haspopup="dialog" aria-expanded={mapOpen} onClick={()=>setMapOpen(true)}>世界地图</button>
       <div className="scene-progress-menu" ref={progressMenu}>
         <button ref={progressButton} type="button" aria-expanded={progressOpen} aria-controls={progressId}
           onClick={()=>setProgressOpen(open=>!open)}>通关进度</button>
@@ -70,7 +70,7 @@ export default function SceneHeader({current}:{current:string}){
           <ul>
             {counters.map(({label,found,total,pending})=><li key={label}>
               <span>{label}</span>
-              <strong>{found} / {total}</strong>
+              <strong className="sheep-progress-count">{found} / {total}</strong>
               {found>=total?<span className="scene-progress-complete">已完成</span>:
                 <button type="button" aria-label={`前往完成${label}`} onClick={()=>visitUnfinished(pending())}>前往</button>}
             </li>)}
@@ -81,16 +81,18 @@ export default function SceneHeader({current}:{current:string}){
     <HomeLink/>
   </header>
     {library&&createPortal(
-      <dialog ref={libraryDialog} className="scene-library-dialog" aria-label="图鉴手册"
+      <dialog ref={libraryDialog} className="scene-library-dialog scene-sheep-dialog scene-framed-dialog"
+        data-archive-scene="garden" aria-label="图鉴手册"
         onClose={event=>{if(event.target===event.currentTarget)setLibrary(null)}}
         onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+        <RoundClose aria-label="关闭图鉴手册" onClick={()=>libraryDialog.current?.close()} autoFocus/>
         <div className="scene-library-content">
-          <RoundClose className="scene-library-close" aria-label="关闭图鉴手册" onClick={()=>libraryDialog.current?.close()} autoFocus/>
           <Portal embedded={{start:library,scene:current}}/>
         </div>
       </dialog>,document.body)}
     {mapOpen&&createPortal(
-      <dialog ref={mapDialog} className="world-map-dialog" aria-labelledby="world-map-title"
+      <dialog ref={mapDialog} className="world-map-dialog scene-sheep-dialog scene-framed-dialog"
+        data-archive-scene="garden" aria-labelledby="world-map-title"
         onClose={event=>{if(event.target===event.currentTarget)setMapOpen(false)}}
         onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
         <div className="world-map-dialog-content">

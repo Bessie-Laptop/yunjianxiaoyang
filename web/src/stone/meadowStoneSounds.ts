@@ -1,44 +1,16 @@
+import {createWaterSample} from '../waterRippleSample';
+
 type StoneSound='pickup'|'roll'|'ground'|'water';
 
 const soundSettings={
-  pickup:{duration:.13,filter:1700,tone:610,level:.045},
-  roll:{duration:.16,filter:960,tone:290,level:.045},
-  ground:{duration:.21,filter:560,tone:135,level:.066},
+  pickup:{duration:.13,filter:950,tone:390,level:.037},
+  roll:{duration:.16,filter:690,tone:230,level:.038},
+  ground:{duration:.21,filter:440,tone:122,level:.057},
 };
 
 let context:AudioContext|undefined;
 let texture:AudioBuffer|undefined;
 let waterSample:AudioBuffer|undefined;
-
-function createWaterSample(audio:AudioContext){
-  const rate=audio.sampleRate;
-  const sample=audio.createBuffer(1,Math.round(rate*.48),rate);
-  const channel=sample.getChannelData(0);
-  const droplets=[
-    {start:.006,pitch:290,length:.11,level:.17},
-    {start:.052,pitch:468,length:.065,level:.035},
-    {start:.098,pitch:680,length:.045,level:.023},
-    {start:.148,pitch:520,length:.072,level:.019},
-    {start:.21,pitch:810,length:.065,level:.011},
-  ];
-  let softNoise=0,lowNoise=0;
-  for(let i=0;i<channel.length;i++){
-    const t=i/rate;
-    const noise=Math.random()*2-1;
-    softNoise+=(noise-softNoise)*(1-Math.exp(-2*Math.PI*3000/rate));
-    lowNoise+=(softNoise-lowNoise)*(1-Math.exp(-2*Math.PI*680/rate));
-    const swell=Math.min(t/.009,1)*Math.exp(-t*14);
-    channel[i]=(softNoise-lowNoise)*swell*.32+lowNoise*swell*.22;
-    for(const {start,pitch,length,level} of droplets){
-      const age=t-start;
-      if(age<0||age>=length)continue;
-      const envelope=Math.min(1,age/.003)*Math.exp(-age/length*5)*(1-age/length);
-      const phase=2*Math.PI*pitch*(age+.34*age**2/length);
-      channel[i]+=Math.sin(phase)*envelope*level;
-    }
-  }
-  return sample;
-}
 
 export function playMeadowStoneSound(sound:StoneSound){
   if(typeof AudioContext==='undefined')return;
@@ -47,9 +19,13 @@ export function playMeadowStoneSound(sound:StoneSound){
     if(audio.state==='suspended')void audio.resume().catch(()=>{});
     if(sound==='water'){
       const source=audio.createBufferSource();
-      source.buffer=waterSample??(waterSample=createWaterSample(audio));
-      source.connect(audio.destination);
-      source.onended=()=>source.disconnect();
+      const filter=audio.createBiquadFilter();
+      filter.type='highpass';
+      filter.frequency.value=230;
+      filter.Q.value=.65;
+      source.buffer=waterSample??(waterSample=createWaterSample(audio,{textureLevel:.055,duration:1.2}));
+      source.connect(filter).connect(audio.destination);
+      source.onended=()=>{source.disconnect();filter.disconnect()};
       source.start();
       return;
     }
@@ -74,7 +50,7 @@ export function playMeadowStoneSound(sound:StoneSound){
     voice.frequency.exponentialRampToValueAtTime(tone*.58,start+duration*.62);
     voiceGain.gain.value=.49;
     envelope.gain.setValueAtTime(.0001,start);
-    envelope.gain.exponentialRampToValueAtTime(level,start+.009);
+    envelope.gain.exponentialRampToValueAtTime(level,start+.02);
     envelope.gain.exponentialRampToValueAtTime(.0001,start+duration);
     noise.connect(noiseFilter).connect(envelope);
     voice.connect(voiceGain).connect(envelope);

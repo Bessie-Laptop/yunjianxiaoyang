@@ -45,14 +45,6 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
   const [unsealed,setUnsealed]=useState(false);
   const [fullyShown,setFullyShown]=useState(false);
 
-  function skipPlayback(){
-    window.clearTimeout(celebrationTimer.current);
-    setCelebrating(false);
-    setOpen(true);
-    setUnsealed(true);
-    setFullyShown(true);
-  }
-
   function unseal(){
     setUnsealed(true);
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setFullyShown(true);
@@ -88,7 +80,6 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
   if(!open)return celebrating?<dialog ref={celebrationDialog} className="ending-celebration"
     aria-labelledby="ending-congratulations" onCancel={event=>event.preventDefault()}>
       <p id="ending-congratulations">恭喜你，成功通关啦！</p>
-      <button className="ending-skip" type="button" onClick={skipPlayback}>跳过动画 →</button>
       <div className="ending-confetti" aria-hidden="true">
         {confettiPaths.map(({direction,ribbons})=><div key={direction}
           className={direction===1?'ending-confetti-launch ending-confetti-left':'ending-confetti-launch ending-confetti-right'}
@@ -100,9 +91,6 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
   </dialog>:null;
   return <dialog ref={dialog} className="ending-letter" aria-labelledby="ending-letter-title"
     onClose={()=>{setOpen(false);setUnsealed(false);setFullyShown(false)}}>
-    {!fullyShown&&<div className="ending-skip-row">
-      <button className="ending-skip" type="button" onClick={skipPlayback}>跳过动画 →</button>
-    </div>}
     <div className={`ending-stage${unsealed?' ending-unsealed':''}${fullyShown?' ending-instant':''}`}>
       <div className="ending-envelope">
         <div className="ending-envelope-folds" aria-hidden="true"/>

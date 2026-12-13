@@ -141,7 +141,7 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
     {opening==='clouds'&&<CloudOpening mapReady={mapReady} onDone={finishOpening} onReveal={enterMap}/>}
     {opening==='relic'&&<RelicOpening worldReady={mapReady} onDone={finishOpening}/>}
     {showIntro&&<Intro onDone={()=>{setIntroFinished(true);setShowIntro(false)}}/>}
-    {embedded?<div className="scene-library-nav sheep-dialog-tabs" role="tablist" aria-label="图鉴手册"
+    {embedded?<div className="sheep-dialog-tabs sheep-id-tabs" role="tablist" aria-label="图鉴手册"
       onKeyDown={event=>{
         if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
         event.preventDefault();
