@@ -10,8 +10,6 @@
   gap: 6px;
 }
 
-.portal-world-lock { width: min(360px, calc(100% - 32px)); box-sizing: border-box; padding: 24px; border: 1px solid #c7cfbb; border-radius: 18px; background: #fffaf2; color: #465941; text-align: center; }
-.portal-world-lock::backdrop { background: #26352666; }
 
 .portal-footer .portal-sources-button {
   align-self: flex-start;
@@ -109,4 +107,39 @@
 @keyframes portal-module-appear {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+.portal.portal-tab-1 {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 39%, #faf9ef 26%, #ebf2e9 74%, #e7efea 100%);
+}
+.portal-map-cloud-surround {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.portal-map-cloud-surround svg {
+  position: absolute;
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.portal-map-cloud-left,
+.portal-map-cloud-right {
+  top: 13%;
+  width: clamp(195px, 34vw, 550px);
+}
+.portal-map-cloud-left { left: -4%; }
+.portal-map-cloud-right { right: -4%; }
+.portal-map-cloud-bottom {
+  bottom: -5%;
+  left: 0;
+  width: 100%;
+}
+@media (max-width: 650px) {
+  .portal-map-cloud-left { top: 17%; left: -14%; }
+  .portal-map-cloud-right { top: 42%; right: -14%; }
+  .portal-map-cloud-bottom { bottom: 4%; }
 }

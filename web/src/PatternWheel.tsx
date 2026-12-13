@@ -1,8 +1,7 @@
-import {useState,type ReactNode} from 'react';
+import {useState} from 'react';
 import variants from './patternVariants.json';
 import './PatternWheel.css';
 import './interaction-marker.css';
-import NavigationChevron from './NavigationChevron';
 
 import {motifOffsets} from './patternStickers';
 import {prefetchOriginal} from './prefetchOriginal';
@@ -39,12 +38,16 @@ const innerFretPath=Array.from({length:innerFretCount},(_,index)=>
  }).join(' ')
 ).join(' ')+' Z';
 
-export default function PatternWheel({active,onSelect,onOpen,children}:{active:string|null;onSelect:(id:string)=>void;onOpen:(id:string)=>void;children:ReactNode}){
+export default function PatternWheel({active,onSelect,onOpen}:{active:string|null;onSelect:(id:string)=>void;onOpen:(id:string)=>void}){
  const [turn,setTurn]=useState(()=>Math.max(0,variants.findIndex(v=>v.id===active||v.parent===active)));
  const current=((turn%variants.length)+variants.length)%variants.length;
  function move(direction:number){
   const next=turn+direction;setTurn(next);
   onSelect(variants[((next%variants.length)+variants.length)%variants.length].id);
+ }
+ function spinRandomly(){
+  const offset=1+Math.floor(Math.random()*(variants.length-1));
+  choose((current+offset)%variants.length);
  }
  function choose(index:number){
   let delta=index-current;
@@ -53,34 +56,35 @@ export default function PatternWheel({active,onSelect,onOpen,children}:{active:s
   setTurn(turn+delta);onSelect(variants[index].id);
  }
  return <div className="pattern-wheel-layout">
-  <div className="pattern-wheel" role="group" aria-label="双环纹样转盘，使用左右方向键旋转" onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}}>
-   <svg className="pattern-wheel-inner-dashes" viewBox="0 0 1000 1000" aria-hidden="true">
-    <circle cx="500" cy="500" r="203.5" vectorEffect="non-scaling-stroke"/>
-   </svg>
-   <svg className="pattern-wheel-fret" viewBox="0 0 1000 1000" aria-hidden="true">
-    <circle cx="500" cy="500" r={outerFretInnerRadius}/>
-    <circle cx="500" cy="500" r={outerFretOuterRadius}/>
-    <path d={outerFretPath}/>
-   </svg>
-   <span className="pattern-wheel-pointer" aria-hidden="true"><span className="interaction-marker"/></span>
-   {variants.map((v,i)=>{
-    const angle=(i-turn)*Math.PI*2/variants.length-Math.PI/2;
-    const position=(radius:number)=>({left:`${50+Math.cos(angle)*radius}%`,top:`${50+Math.sin(angle)*radius}%`});
-    return <div key={v.id}>
-     <button className="wheel-motif" data-pattern={v.parent} style={position(39)} aria-label={v.name} aria-pressed={current===i} onClick={()=>choose(i)}><img src={v.image} alt="" style={motifOffsets[v.id]&&{transform:`translate(${motifOffsets[v.id][0]}%, ${motifOffsets[v.id][1]}%)`}}/></button>
-     <button className="wheel-name" style={position(25.6)} aria-pressed={current===i} onClick={()=>choose(i)}>{v.name.split('·').map((part,j)=><span key={j}>{part}</span>)}</button>
-    </div>;
-   })}
-   <svg className="pattern-wheel-inner-fret" viewBox="0 0 240 240" aria-hidden="true"><path d={innerFretPath}/></svg>
-   <div className="pattern-wheel-center"><strong>转一转</strong></div>
+  <div className="pattern-wheel-stage">
+   <div className="pattern-wheel" role="group" aria-label="双环纹样转盘，使用左右方向键旋转" onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}}>
+    <svg className="pattern-wheel-inner-dashes" viewBox="0 0 1000 1000" aria-hidden="true">
+     <circle cx="500" cy="500" r="203.5" vectorEffect="non-scaling-stroke"/>
+    </svg>
+    <svg className="pattern-wheel-fret" viewBox="0 0 1000 1000" aria-hidden="true">
+     <circle cx="500" cy="500" r={outerFretInnerRadius}/>
+     <circle cx="500" cy="500" r={outerFretOuterRadius}/>
+     <path d={outerFretPath}/>
+    </svg>
+    <span className="pattern-wheel-pointer" aria-hidden="true"><span className="interaction-marker"/></span>
+    {variants.map((v,i)=>{
+     const angle=(i-turn)*Math.PI*2/variants.length-Math.PI/2;
+     const position=(radius:number)=>({left:`${50+Math.cos(angle)*radius}%`,top:`${50+Math.sin(angle)*radius}%`});
+     return <div key={v.id}>
+      <button className="wheel-motif" data-pattern={v.parent} style={position(39)} aria-label={v.name} aria-pressed={current===i} onClick={()=>choose(i)}><img src={v.image} alt="" style={motifOffsets[v.id]&&{transform:`translate(${motifOffsets[v.id][0]}%, ${motifOffsets[v.id][1]}%)`}}/></button>
+      <button className="wheel-name" style={position(25.6)} aria-pressed={current===i} onClick={()=>choose(i)}>{v.name.split('·').map((part,j)=><span key={j}>{part}</span>)}</button>
+     </div>;
+    })}
+    <svg className="pattern-wheel-inner-fret" viewBox="0 0 240 240" aria-hidden="true"><path d={innerFretPath}/></svg>
+    <button type="button" className="pattern-wheel-center" onClick={spinRandomly} aria-label="随机旋转纹样转盘"><strong>转一转</strong></button>
+   </div>
   </div>
-  <div className="pattern-wheel-controls"><button onClick={()=>move(-1)} aria-label="上一个纹样"><NavigationChevron direction="left"/></button><p>点击纹样或名称，转到眼前细看</p><button onClick={()=>move(1)} aria-label="下一个纹样"><NavigationChevron direction="right"/></button></div>
+  <div className="pattern-wheel-controls"><p>点击纹样选中，或随机转一转</p></div>
   <div className="pattern-wheel-actions">
    <button type="button" className="wheel-archive-button" aria-haspopup="dialog"
      onPointerEnter={()=>prefetchOriginal(variants[current].image)}
      onFocus={()=>prefetchOriginal(variants[current].image)}
      onClick={()=>onOpen(variants[current].id)}>查看纹样档案 <span aria-hidden="true">↗</span></button>
-   {children}
   </div>
  </div>;
 }

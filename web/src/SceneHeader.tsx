@@ -1,26 +1,105 @@
-import {useState} from 'react';
-import SceneNav from './SceneNav';
+import {useEffect,useId,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import Portal,{type SceneLibraryTab} from './Portal';
+import RoundClose from './RoundClose';
 import SheepDialogue from './SheepDialogue';
-import SiteBrand from './SiteBrand';
+import {challengeTotals,unfinishedPatternRelics,useSheepChallenges} from './SheepChallenges';
+import SiteBrand,{HomeLink} from './SiteBrand';
+import {pickUnfinishedWorld,sheepDiscoveryTotal,unfinishedSheepRelics,useDiscoveries} from './worldProgress';
 import './scene-header.css';
 
-export default function SceneHeader({current,hasMarkers=false}: {current: string;hasMarkers?: boolean}) {
-  const [showMarkers,setShowMarkers]=useState(()=>localStorage.getItem('sheep-interaction-markers')!=='hidden');
+import WorldMapEntry from './WorldMapEntry';
+
+export default function SceneHeader({current}:{current:string}){
+  const [library,setLibrary]=useState<SceneLibraryTab|null>(null);
+  const [mapOpen,setMapOpen]=useState(false);
+  const [progressOpen,setProgressOpen]=useState(false);
+  const progressMenu=useRef<HTMLDivElement>(null);
+  const progressButton=useRef<HTMLButtonElement>(null);
+  const progressId=useId();
+  const {found}=useDiscoveries();
+  const {progress}=useSheepChallenges();
+  const totals=challengeTotals(progress);
+  const counters=[
+    {label:'吉羊',found:found.length,total:sheepDiscoveryTotal,pending:()=>unfinishedSheepRelics(found)},
+    {label:'纹样细节',...totals.patterns,pending:()=>unfinishedPatternRelics(progress.details)},
+    {label:'羊羊问答',...totals.answers,pending:()=>unfinishedSheepRelics(progress.answers)},
+  ];
+  const libraryDialog=useRef<HTMLDialogElement>(null);
+  const mapDialog=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    if(library&&!libraryDialog.current?.open)libraryDialog.current?.showModal();
+  },[library]);
+  useEffect(()=>{
+    if(mapOpen&&!mapDialog.current?.open)mapDialog.current?.showModal();
+  },[mapOpen]);
+  useEffect(()=>{
+    if(!progressOpen)return;
+    function dismissOutside(event:PointerEvent){
+      if(event.target instanceof Node&&!progressMenu.current?.contains(event.target))setProgressOpen(false);
+    }
+    function dismissOnEscape(event:KeyboardEvent){
+      if(event.key!=='Escape')return;
+      setProgressOpen(false);
+      progressButton.current?.focus();
+    }
+    document.addEventListener('pointerdown',dismissOutside,true);
+    document.addEventListener('keydown',dismissOnEscape);
+    return ()=>{
+      document.removeEventListener('pointerdown',dismissOutside,true);
+      document.removeEventListener('keydown',dismissOnEscape);
+    };
+  },[progressOpen]);
+
+  function visitUnfinished(relics:string[]){
+    const next=pickUnfinishedWorld(relics,current);
+    setProgressOpen(false);
+    if(next)window.location.assign(`?scene=${next}`);
+    else progressButton.current?.focus();
+  }
+
   return <><header className="creek-header scene-header">
     <SiteBrand/>
-    <SceneNav current={current}/>
-    <div className="scene-header-actions">
-      <button type="button" className="scene-marker-toggle" aria-label="显示互动光标"
-        disabled={!hasMarkers} aria-pressed={hasMarkers&&showMarkers}
-        title={!hasMarkers?'此场景没有互动光标':showMarkers?'隐藏互动光标':'显示互动光标'}
-        onClick={()=>{
-          const next=!showMarkers;
-          setShowMarkers(next);
-          localStorage.setItem('sheep-interaction-markers',next?'visible':'hidden');
-        }}>
-        <span aria-hidden="true">{hasMarkers&&showMarkers?'◆':'◇'}</span> 光标
-      </button>
-      <a className="scene-home" href="./?tab=worlds">返回云间 ↗</a>
+    <div className="scene-library-actions" role="group" aria-label="图鉴手册">
+      <button type="button" aria-haspopup="dialog" onClick={()=>setLibrary('discover')}>图鉴手册</button>
+      <button type="button" aria-haspopup="dialog" onClick={()=>setMapOpen(true)}>世界地图</button>
+      <div className="scene-progress-menu" ref={progressMenu}>
+        <button ref={progressButton} type="button" aria-expanded={progressOpen} aria-controls={progressId}
+          onClick={()=>setProgressOpen(open=>!open)}>通关进度</button>
+        <div className="scene-clearance-progress" id={progressId} role="region" aria-label="通关进度" hidden={!progressOpen}>
+          <ul>
+            {counters.map(({label,found,total,pending})=><li key={label}>
+              <span>{label}</span>
+              <strong>{found} / {total}</strong>
+              {found>=total?<span className="scene-progress-complete">已完成</span>:
+                <button type="button" aria-label={`前往完成${label}`} onClick={()=>visitUnfinished(pending())}>前往</button>}
+            </li>)}
+          </ul>
+        </div>
+      </div>
     </div>
-  </header><SheepDialogue/></>;
+    <HomeLink/>
+  </header>
+    {library&&createPortal(
+      <dialog ref={libraryDialog} className="scene-library-dialog" aria-label="图鉴手册"
+        onClose={event=>{if(event.target===event.currentTarget)setLibrary(null)}}
+        onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+        <div className="scene-library-content">
+          <RoundClose className="scene-library-close" aria-label="关闭图鉴手册" onClick={()=>libraryDialog.current?.close()} autoFocus/>
+          <Portal embedded={{start:library,scene:current}}/>
+        </div>
+      </dialog>,document.body)}
+    {mapOpen&&createPortal(
+      <dialog ref={mapDialog} className="world-map-dialog" aria-labelledby="world-map-title"
+        onClose={event=>{if(event.target===event.currentTarget)setMapOpen(false)}}
+        onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+        <div className="world-map-dialog-content">
+          <h2 id="world-map-title">世界地图</h2>
+          <RoundClose className="world-map-close" aria-label="关闭世界地图"
+            onClick={()=>mapDialog.current?.close()} autoFocus/>
+          <WorldMapEntry current={current} onReturn={()=>mapDialog.current?.close()}/>
+        </div>
+      </dialog>,document.body)}
+    <SheepDialogue scene={current}/>
+  </>;
 }

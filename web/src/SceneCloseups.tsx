@@ -18,7 +18,7 @@ export default function SceneCloseups<View extends {label:string}>({label,views,
           aria-pressed={selected===null} onClick={()=>onSelect(null)}>全景</button>
         {views.map(view=><button key={view.label} type="button"
           className={selected===view?'active':undefined} aria-pressed={selected===view}
-          onClick={()=>onSelect(view)}>{view.label}</button>)}
+          onClick={()=>onSelect(selected===view?null:view)}>{view.label}</button>)}
       </div>
     </div>
   </details>;

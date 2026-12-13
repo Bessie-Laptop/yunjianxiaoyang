@@ -1,11 +1,15 @@
 import {Canvas, useFrame, useThree} from '@react-three/fiber';
-import {Html, OrbitControls} from '@react-three/drei';
-import {useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {CatmullRomCurve3, Color, Group, Mesh, MeshStandardMaterial, Shape, Vector3} from 'three';
-import {discoveriesToUnlock, discoveryCount, worlds} from './worldProgress';
+import {OrbitControls} from '@react-three/drei';
+import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject} from 'react';
+import {CatmullRomCurve3, Group, MathUtils, Shape, Vector3} from 'three';
+import {useDiscoveries,worlds} from './worldProgress';
+import catalog from './catalog.json';
+import {patternHuntProgress,useSheepChallenges} from './SheepChallenges';
 import {prefetchSceneSheep} from './sceneSheepImages';
 import WorldFirstFrame from './WorldFirstFrame';
+import RoundClose from './RoundClose';
 import {WorldFirstFrameContext} from './worldFirstFrameContext';
+import {mapArrivalDuration,type MapArrival} from './mapArrival';
 
 type Point = [number,number,number];
 
@@ -238,97 +242,182 @@ function Scenery({index}:{index:number}) {
   </>;
 }
 
-function WorldPortal({index,world,reducedMotion}:{index:number;world:typeof worlds[number];reducedMotion:boolean}) {
-  const [scene]=world;
+type World=(typeof worlds)[number];
+type WorldId=World[0];
+
+const worldDescriptions:Record<WorldId,string>={
+  bronze:'在雪山脚下看三足鼎、编钟与铜觚，认识青铜器里的吉羊。',
+  jade:'沿着秋日草坡找羊，看看玉石上的角、耳朵和细细的羊毛。',
+  ceramic:'顺着竹林里的溪流和木桥走，看青釉与青花文物里的小羊。',
+  garden:'穿过亭廊和花园，找找珐琅吉羊身上的金线和彩纹。',
+  stone:'在夕阳下的郊原与湿地边寻找石雕、陶塑和其他雕塑羊羊。',
+};
+
+function WorldPortal({index,current,selected,reducedMotion,onSelect}:{
+  index:number;current:boolean;selected:boolean;reducedMotion:boolean;onSelect:()=>void;
+}){
   const [hovered,setHovered]=useState(false);
-  const [focused,setFocused]=useState(false);
-  const active=hovered||focused;
+  const active=current||selected||hovered;
   const ring=useRef<Group>(null);
   useFrame(({clock},delta)=>{
     if(!ring.current||reducedMotion)return;
-    const height=.45+Math.sin(clock.elapsedTime*1.8+index)*.065+(active?.16:0);
+    const height=.45+Math.sin(clock.elapsedTime*1.8+index)*.065;
     ring.current.position.y+=(height-ring.current.position.y)*(1-Math.exp(-14*delta));
   });
-  return <group position={[0,.07,.62]} onPointerOver={()=>{setHovered(true);prefetchSceneSheep(scene)}}
-    onPointerOut={()=>setHovered(false)}
-    onPointerDown={()=>prefetchSceneSheep(scene)} onClick={event=>{
-    event.stopPropagation();
-    if(event.delta>5)return;
-    window.location.assign(`?scene=${scene}`);
-  }}>
-    <mesh><cylinderGeometry args={[.37,.43,.14,18]}/><meshStandardMaterial color="#f0d39e"/></mesh>
+  return <group position={[0,.07,.62]} onPointerOver={()=>setHovered(true)} onPointerOut={()=>setHovered(false)}
+    onClick={event=>{
+      event.stopPropagation();
+      if(event.delta<=5)onSelect();
+    }}>
+    <mesh><cylinderGeometry args={[.37,.43,.14,18]}/><meshStandardMaterial color={current?'#e5b764':'#f0d39e'}/></mesh>
+    {active&&<mesh position-y={.075} rotation-x={-Math.PI/2}>
+      <ringGeometry args={[.48,.58,36]}/><meshBasicMaterial color={current?'#ffc864':'#a0cfa7'}/>
+    </mesh>}
     <group ref={ring} position-y={.45}>
+      <mesh><sphereGeometry args={[.33,8,6]}/><meshBasicMaterial transparent opacity={0} depthWrite={false}/></mesh>
       <mesh><torusGeometry args={[.29,.048,10,28]}/><meshStandardMaterial color="#fff5cb" emissive="#ffbe64" emissiveIntensity={active?1.85:.65}/></mesh>
       <mesh rotation-z={Math.PI/4}><octahedronGeometry args={[.14]}/><meshStandardMaterial color="#ddfcf0" emissive="#7fdbc1" emissiveIntensity={active?1.35:.5}/></mesh>
       <pointLight color="#ffca7d" intensity={active?2.1:0} distance={1.8}/>
     </group>
-    <Html position={[0,.45,0]} center><PortalLink world={world} onHover={setHovered} onFocusChange={setFocused}/></Html>
   </group>;
 }
 
 const mapCameraOffsetY=-.4;
+const mapTarget:Point=[0,mapCameraOffsetY,-.1];
+const fullMapTarget:Point=[.09,mapCameraOffsetY,-.1];
+const fullMapHeading=.65*Math.PI/180;
+const fullMapTilt=31.8*Math.PI/180;
+const fullMapCameraPosition:Point=[
+  fullMapTarget[0]+Math.sin(fullMapHeading)*13,
+  fullMapTarget[1]+Math.tan(fullMapTilt)*13,
+  fullMapTarget[2]+Math.cos(fullMapHeading)*13,
+];
 
-function MapCamera() {
-  const width=useThree(state=>state.size.width);
-  const height=useThree(state=>state.size.height);
-  const camera=useThree(state=>state.camera);
+const arrivalTarget=new Vector3(.09,.42,-.1);
+const arrivalPosition=new Vector3(-2.2,5.95,14.55);
+const settledTarget=new Vector3(...fullMapTarget);
+const settledPosition=new Vector3(...fullMapCameraPosition);
+
+function MapCamera({large,arrival}:{large:boolean;arrival?:MapArrival}) {
+  const {camera,controls,invalidate,size:{width,height}}=useThree();
+  const orbit=controls as {target:Vector3;update:()=>void}|null;
   const fitZoom=Math.min(width/19.4,height/12.8);
-  const initialZoom=fitZoom*1.21;
+  const initialZoom=large?Math.min(width/13.8,height/8.1):fitZoom*1.24;
+  const startTime=useRef<number|null>(null);
+  const visitedArrival=useRef(false);
+  const target=useMemo(()=>new Vector3(),[]);
+
   useLayoutEffect(()=>{
-    camera.zoom=initialZoom;
+    if(arrival==='waiting'){
+      visitedArrival.current=true;
+      startTime.current=null;
+      camera.position.copy(arrivalPosition);
+      camera.lookAt(arrivalTarget);
+      orbit?.target.copy(arrivalTarget);
+      camera.zoom=initialZoom*.77;
+    }else if(arrival==='settling'){
+      startTime.current??=performance.now();
+    }else{
+      camera.zoom=initialZoom;
+      if(visitedArrival.current){
+        camera.position.copy(settledPosition);
+        camera.lookAt(settledTarget);
+        orbit?.target.copy(settledTarget);
+        visitedArrival.current=false;
+      }
+    }
     camera.updateProjectionMatrix();
-  },[camera,initialZoom]);
-  return <OrbitControls target={[0,mapCameraOffsetY,-.1]} enablePan={false} enableDamping
+    orbit?.update();
+    invalidate();
+  },[arrival,camera,initialZoom,invalidate,orbit]);
+
+  useFrame(()=>{
+    if(arrival!=='settling'||startTime.current===null)return;
+    const elapsed=performance.now()-startTime.current;
+    const t=MathUtils.smoothstep(elapsed,0,mapArrivalDuration);
+    camera.position.lerpVectors(arrivalPosition,settledPosition,t);
+    target.lerpVectors(arrivalTarget,settledTarget,t);
+    camera.lookAt(target);
+    orbit?.target.copy(target);
+    camera.zoom=initialZoom*MathUtils.lerp(.77,1,t);
+    camera.updateProjectionMatrix();
+    orbit?.update();
+    if(t<1)invalidate();
+  },-.5);
+
+  return <OrbitControls makeDefault target={large?fullMapTarget:mapTarget} enabled={!arrival} enablePan={false} enableDamping
     minPolarAngle={.26} maxPolarAngle={1.24} minZoom={fitZoom*.72} maxZoom={fitZoom*2.2}/>;
 }
 
-function PortalLink({world,onHover,onFocusChange}:{world:typeof worlds[number];onHover?:(active:boolean)=>void;onFocusChange?:(active:boolean)=>void}) {
-  const [id,name]=world;
-  return <a className="sheep-map-portal" aria-label={`传送至${name}`} href={`?scene=${id}`}
-    onPointerEnter={()=>{onHover?.(true);prefetchSceneSheep(id)}} onPointerLeave={()=>onHover?.(false)}
-    onPointerDown={()=>prefetchSceneSheep(id)}
-    onFocus={()=>{onFocusChange?.(true);prefetchSceneSheep(id)}} onBlur={()=>onFocusChange?.(false)}/>;
-}
-
-function RegionScenery({index,unlocked}:{index:number;unlocked:boolean}) {
-  const group=useRef<Group>(null);
-  const invalidate=useThree(state=>state.invalidate);
-  useLayoutEffect(()=>{
-    if(unlocked||!group.current)return;
-    const originalMaterials=new Map<MeshStandardMaterial,{color:Color;compile:MeshStandardMaterial['onBeforeCompile']}>();
-    group.current.traverse(object=>{
-      if(!(object instanceof Mesh))return;
-      const materials=Array.isArray(object.material)?object.material:[object.material];
-      for(const material of materials){
-        if(!(material instanceof MeshStandardMaterial)||originalMaterials.has(material))continue;
-        originalMaterials.set(material,{color:material.color.clone(),compile:material.onBeforeCompile});
-        const color=material.color;
-        const lightness=color.r*.2126+color.g*.7152+color.b*.0722;
-        color.setScalar(.12+lightness*.68);
-        material.onBeforeCompile=shader=>{
-          shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>',
-            'gl_FragColor.rgb = vec3(dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722)));\n#include <colorspace_fragment>');
-        };
-        material.needsUpdate=true;
+function MapRegionLabels({labels}:{labels:RefObject<(HTMLElement|null)[]>}){
+  const anchors=useMemo(()=>regions.map(({position:[x,y,z]})=>new Vector3(x,y+.93,z+.62)),[]);
+  const point=useRef(new Vector3());
+  useFrame(({camera,size:{width,height}})=>{
+    camera.updateMatrixWorld();
+    const placed:{x:number;y:number}[]=[];
+    const xMargin=Math.min(48,width/2),yMargin=Math.min(26,height/2);
+    anchors.forEach((anchor,index)=>{
+      const label=labels.current[index];
+      if(!label)return;
+      point.current.copy(anchor).project(camera);
+      const x=Math.min(width-xMargin,Math.max(xMargin,(point.current.x+1)*width/2));
+      let y=Math.min(height-yMargin,Math.max(yMargin,(1-point.current.y)*height/2));
+      const overlaps=(candidate:number)=>placed.some(other=>Math.abs(other.x-x)<96&&Math.abs(other.y-candidate)<36);
+      if(overlaps(y)){
+        for(const offset of [-38,38,-76,76,-114,114,-152,152]){
+          const shifted=y+offset;
+          if(shifted>=yMargin&&shifted<=height-yMargin&&!overlaps(shifted)){y=shifted;break}
+        }
       }
+      placed.push({x,y});
+      label.style.left=`${x}px`;
+      label.style.top=`${y}px`;
     });
-    invalidate();
-    return ()=>{
-      originalMaterials.forEach((original,material)=>{
-        material.color.copy(original.color);
-        material.onBeforeCompile=original.compile;
-        material.needsUpdate=true;
-      });
-      invalidate();
-    };
-  },[unlocked,invalidate]);
-  return <group ref={group}><Terrain index={index}/><Scenery index={index}/></group>;
+  });
+  return null;
 }
 
-export default function SheepWorldMap({found}: {found: readonly string[]}) {
+export default function SheepWorldMap({current,onReturn,onReady,arrival,fullscreen=false}:{
+  current?:string;onReturn?:()=>void;onReady?:()=>void;fullscreen?:boolean;arrival?:MapArrival;
+}){
   const [firstFrame,setFirstFrame]=useState(false);
-  const counts=worlds.map(([, ,group])=>discoveryCount(found,group));
-  const allLocked=counts.every(count=>count<discoveriesToUnlock);
+  const preparingFirstFrame=Boolean(onReady);
+  useEffect(()=>{if(firstFrame)onReady?.()},[firstFrame,onReady]);
+  const regionLabels=useRef<(HTMLElement|null)[]>([]);
+  const [selected,setSelected]=useState<WorldId|null>(()=>fullscreen?null:worlds.find(([id])=>id===current)?.[0]??worlds[0][0]);
+  const [confirming,setConfirming]=useState<WorldId|null>(null);
+  const confirmDialog=useRef<HTMLDialogElement>(null);
+  const confirmTitle=useId();
+  const {found}=useDiscoveries();
+  const {progress}=useSheepChallenges();
+  const selectedWorld=worlds.find(([id])=>id===selected)??worlds[0];
+  const destination=worlds.find(([id])=>id===confirming);
+  const stats=fullscreen?[]:worlds.map(([id,name,group])=>{
+    const relics=catalog.filter(relic=>relic.group===group);
+    const patterns=relics.reduce((sum,relic)=>{
+      const hunt=patternHuntProgress(relic.id,progress.details);
+      return {found:sum.found+hunt.found,total:sum.total+hunt.total};
+    },{found:0,total:0});
+    return {
+      id,name,
+      sheepFound:relics.filter(relic=>found.includes(relic.id)).length,
+      sheepTotal:relics.length,
+      answered:relics.filter(relic=>progress.answers.includes(relic.id)).length,
+      patterns,
+    };
+  });
+  function requestTravel(scene:WorldId){
+    if(fullscreen){
+      window.location.assign(`?scene=${scene}`);
+      return;
+    }
+    setSelected(scene);
+    setConfirming(scene);
+    if(scene!==current)prefetchSceneSheep(scene);
+  }
+  useEffect(()=>{
+    if(confirming&&!confirmDialog.current?.open)confirmDialog.current?.showModal();
+  },[confirming]);
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const routes=useMemo(()=>{
     const stops=regions.map(({position:[x,,z]})=>new Vector3(x,0,z+.62));
@@ -339,28 +428,89 @@ export default function SheepWorldMap({found}: {found: readonly string[]}) {
       [junction,new Vector3(-1.48,0,2.91),stops[4]],
     ].map(points=>new CatmullRomCurve3(points));
   },[]);
-  return <section className={`sheep-world-map ${firstFrame?'sheep-world-map-ready':''}`} aria-label="羊羊世界立体地图">
-    <Canvas className="sheep-map-stage" style={{visibility:firstFrame||reducedMotion?'visible':'hidden',filter:allLocked?'grayscale(1)':undefined}}
-      orthographic camera={{position:[0,15+mapCameraOffsetY,13],near:.1,far:60}} dpr={[1,1.5]} frameloop={reducedMotion?'demand':'always'} shadows
-      fallback={<div className="sheep-map-fallback">{worlds.map((world,index)=>counts[index]>=discoveriesToUnlock&&<PortalLink key={world[0]} world={world}/>)}</div>}>
-      <MapCamera/>
-      <WorldFirstFrameContext.Provider value={()=>setFirstFrame(true)}>
-        <WorldFirstFrame ready frames={reducedMotion?1:3}/>
-      </WorldFirstFrameContext.Provider>
-      <hemisphereLight args={['#fff9eb','#a78c72',1.85]}/>
-      <directionalLight position={[-6,10,5]} intensity={2.05} castShadow shadow-mapSize={[1024,1024]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.025}/>
-      <FloatingClouds/>
-      <ClayBase/>
-      {routes.map((route,index)=><mesh key={index} position-y={.071} scale-y={.14} receiveShadow>
-        <tubeGeometry args={[route,72,.15,8,false]}/><meshStandardMaterial color="#dcb882" roughness={.96}/>
-      </mesh>)}
-      {worlds.map((world,index)=>{
-        const unlocked=counts[index]>=discoveriesToUnlock;
-        return <group key={world[0]} position={regions[index].position}>
-          <RegionScenery index={index} unlocked={unlocked}/>
-          {unlocked&&<WorldPortal index={index} world={world} reducedMotion={reducedMotion}/>}
-        </group>;
-      })}
-    </Canvas>
+  return <section className={`world-map-explorer${fullscreen?' world-map-explorer-fullscreen':''}`} aria-label="羊羊世界地图">
+    <div className="sheep-world-map">
+      <Canvas className="sheep-map-stage" style={{visibility:firstFrame||reducedMotion?'visible':'hidden'}}
+        orthographic camera={{position:fullscreen?fullMapCameraPosition:[0,11+mapCameraOffsetY,13],near:.1,far:60}}
+        dpr={[1,1.5]} frameloop={reducedMotion||preparingFirstFrame?'demand':'always'} shadows
+        fallback={fullscreen?<nav className="sheep-map-fallback" aria-label="选择目的地">
+          {worlds.map(([id,name])=><a key={id} href={`?scene=${id}`}>{name}</a>)}
+        </nav>:<p className="sheep-map-fallback">请从场景列表选择目的地。</p>}>
+        <MapCamera large={fullscreen} arrival={reducedMotion?undefined:arrival}/>
+        <MapRegionLabels labels={regionLabels}/>
+        <WorldFirstFrameContext.Provider value={()=>setFirstFrame(true)}>
+          <WorldFirstFrame ready frames={reducedMotion||preparingFirstFrame?1:3}/>
+        </WorldFirstFrameContext.Provider>
+        <hemisphereLight args={['#fff9eb','#a78c72',1.85]}/>
+        <directionalLight position={[-6,10,5]} intensity={2.05} castShadow shadow-mapSize={[1024,1024]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.025}/>
+        {!fullscreen&&<FloatingClouds/>}
+        <ClayBase/>
+        {routes.map((route,index)=><mesh key={index} position-y={.071} scale-y={.14} receiveShadow>
+          <tubeGeometry args={[route,72,.15,8,false]}/><meshStandardMaterial color="#dcb882" roughness={.96}/>
+        </mesh>)}
+        {worlds.map((world,index)=><group key={world[0]} position={regions[index].position}>
+          <Terrain index={index}/>
+          <Scenery index={index}/>
+          <WorldPortal index={index} current={!fullscreen&&world[0]===current} selected={world[0]===selected}
+            reducedMotion={reducedMotion} onSelect={()=>requestTravel(world[0])}/>
+        </group>)}
+      </Canvas>
+      <nav className="sheep-map-labels" aria-label="地图地区" hidden={!firstFrame}>
+        {worlds.map(([id,name],index)=>fullscreen
+          ?<a key={id} ref={element=>{regionLabels.current[index]=element}} data-region={id}
+            className="sheep-map-portal" href={`?scene=${id}`} onPointerEnter={()=>prefetchSceneSheep(id)}
+            onFocus={()=>prefetchSceneSheep(id)}>{name}</a>
+          :<button key={id} ref={element=>{regionLabels.current[index]=element}} data-region={id}
+            className="sheep-map-portal" type="button" aria-current={id===current?'location':undefined}
+            aria-label={`前往${name}`} aria-haspopup="dialog" aria-pressed={id===selected}
+            onClick={()=>requestTravel(id)}>
+            {name}{id===current&&<span>当前位置</span>}
+          </button>)}
+      </nav>
+    </div>
+    {!fullscreen&&selected&&<div className="world-map-information">
+      <ul className="world-map-regions" aria-label="场景进度">
+        {stats.map(({id,name,sheepFound,sheepTotal,answered,patterns})=><li key={id}>
+          <button type="button" aria-pressed={selected===id} aria-current={current===id?'location':undefined}
+            onClick={()=>{setSelected(id);setConfirming(null)}}>
+            <span className="world-map-region-name">{name}{current===id&&<small>当前位置</small>}</span>
+            <span className="world-map-region-counts">
+              <span>吉羊 {sheepFound}/{sheepTotal}</span>
+              <span>{patterns.total?`纹样 ${patterns.found}/${patterns.total}`:'纹样 —'}</span>
+              <span>问答 {answered}/{sheepTotal}</span>
+            </span>
+          </button>
+        </li>)}
+      </ul>
+      <div className="world-map-destination">
+        <p>{worldDescriptions[selected]}</p>
+        {selected===current&&onReturn
+          ?<button type="button" className="world-map-enter" onClick={onReturn}>返回当前场景</button>
+          :<button type="button" className="world-map-enter" aria-haspopup="dialog" onClick={()=>requestTravel(selected)}
+            onPointerEnter={()=>prefetchSceneSheep(selected)} onFocus={()=>prefetchSceneSheep(selected)}>
+            进入{selectedWorld[1]} <span aria-hidden="true">→</span>
+          </button>}
+      </div>
+    </div>}
+    {destination&&<dialog ref={confirmDialog} className="world-map-confirm-dialog" aria-labelledby={confirmTitle}
+      onClose={event=>{
+        if(event.target!==event.currentTarget)return;
+        event.stopPropagation();
+        setConfirming(null);
+      }}
+      onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
+      <div className="world-map-confirm-content">
+        <h3 id={confirmTitle}>{destination[0]===current?'返回':'前往'}{destination[1]}？</h3>
+        <RoundClose aria-label="关闭前往确认" onClick={()=>confirmDialog.current?.close()} autoFocus/>
+        <p>{worldDescriptions[destination[0]]}</p>
+        <div className="world-map-confirm-actions">
+          <button type="button" className="world-map-cancel" onClick={()=>confirmDialog.current?.close()}>继续看地图</button>
+          {destination[0]===current&&onReturn
+            ?<button type="button" className="world-map-enter"
+              onClick={()=>{confirmDialog.current?.close();onReturn()}}>确认返回</button>
+            :<a className="world-map-enter" href={`?scene=${destination[0]}`}>确认前往</a>}
+        </div>
+      </div>
+    </dialog>}
   </section>;
 }

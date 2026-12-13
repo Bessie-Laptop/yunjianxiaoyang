@@ -34,7 +34,8 @@
   min-width: 0;
   padding-block-start: 9px;
 }
-.portal-modal .portal-relic-media > img {
+.portal-modal .portal-relic-media > .magnifier-progress-image { width: fit-content; max-width: 100%; }
+.portal-modal .portal-relic-media > .magnifier-progress-image > img {
   display: block;
   width: auto;
   height: auto;
@@ -45,13 +46,13 @@
   margin-block-start: 0;
 }
 @media (max-width: 600px) {
-  .portal-modal .portal-relic-media > img { max-height: 220px; }
+  .portal-modal .portal-relic-media > .magnifier-progress-image > img { max-height: 220px; }
 }
 .pattern-hunt > button {
   margin-top: 12px;
   margin-inline-start: 0;
 }
-.portal-modal .pattern-hunt-photo {
+.pattern-hunt-photo {
   position: relative;
   width: 100%;
   max-width: 420px;
@@ -61,7 +62,7 @@
   cursor: crosshair;
   touch-action: none;
 }
-.portal-modal .pattern-hunt-photo img {
+.pattern-hunt-photo img {
   display: block;
   width: 100%;
   height: auto;
@@ -92,6 +93,18 @@
   border-radius: 50%;
   box-shadow: 0 0 0 1px #3f553a;
 }
+.pattern-hunt-highlight {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  min-width: 20px;
+  min-height: 20px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffdf55;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #654913, 0 0 8px 3px #ffda5366;
+  pointer-events: none;
+}
 .pattern-hunt-locked {
   display: grid;
   min-height: 84px;
@@ -102,37 +115,10 @@
   color: #54654b;
   font-size: 25px;
 }
-.sheep-challenge-status {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: .4em;
-  margin: 10px 0;
-  font-weight: 700;
-  text-align: start;
-}
-.sheep-challenge-count {
-  grid-column: 2;
-}
-.portal-header-progress {
-  display: grid;
-  justify-items: end;
-  gap: 4px;
-  margin-inline-start: auto;
-  text-align: right;
-}
-.portal-header-progress .sheep-challenge-status {
-  margin: 0;
-  color: #52644b;
-  font-size: 12px;
-  line-height: 1.45;
-}
 .portal .portal-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-}
-.portal-header-progress {
-  justify-self: end;
 }
 @media (max-width: 760px) {
   .portal .portal-header {
