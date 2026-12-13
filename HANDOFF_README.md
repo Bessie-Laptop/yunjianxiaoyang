@@ -1,52 +1,48 @@
-# 云间寻小羊｜接续包说明
+# 云间寻小羊｜接续说明
 
-打包日期：2026-11-05。此文件是当前交接入口，优先于旧计划、旧资产说明中的历史状态。
-
-2026-11-06 补充：默认 `/` 现为四模块网页，场景仍通过 `?scene=jade / ceramic / garden / legacy` 进入。本轮28只羊羊卡牌的最新要求、保留版本与否决项见 `docs/2026-11-06-寻羊揭谜卡牌制作与自审.md`，优先于下文关于默认陶瓷和画廊未实现的历史状态。卡面内及羊羊素材不放文字；不要恢复大眼卡通版或有文字、重复器物的旧扩图。
-
-## 先读哪些文档
-
-2026-11-06 场景参考追加：见 `docs/2026-11-06-两场景参考图风格对齐.md`。玉器已改名「玉环牧场」，当前参考为秋日红黄彩林；吉金古墟为冬日飘雪及局部积雪。两图已统一插画式3D质感及方形厚地块视角。注意：此次参考图及预览更新不代表已有实时3D地形和季节效果已经重建。
-
-1. 本文件：运行入口、当前状态与限制。
-2. `docs/2026-11-05-自动场景制作复盘与提示词.md`：用户提醒过的问题及后续制作规则。
-3. `docs/给AI的场景制作提示词.txt`：可以直接发送给接手AI的完整要求。
-4. `docs/2026-11-05-青釉溪坞制作与自审.md`：陶瓷场景布局、实现与自审记录。
-5. `docs/2026-11-05-庭院造型与点景修订.md`：珐琅改造与最新短腿修复。
-6. `PROJECT_OUTLINE.md`、`项目记录与问题清单.md`：总体需求和历史问题；留意日期，旧记录不覆盖最新实现。
+更新时间：2026-12-13。本文件是当前接续入口，优先于旧计划、旧资产说明中的历史状态。项目总览、URL 入口与文案位置索引见根目录 `README.md`；当前资料清单见 `最新资料入口.md`。
 
 ## 当前实际状态
 
-- 已有两个独立可运行的实时3D样片：陶瓷“青釉溪坞”和珐琅“锦彩芳苑”；均未获用户对最终美术效果的明确验收。
-- 默认显示陶瓷：`/?scene=ceramic`。珐琅：`/?scene=garden`。界面可互相切换。
-- 陶瓷：分层浮岛、真实开口弯溪、两级跌水、靠边竹林、竹蕨湿石与低花、木桥、素青釉/青花羊、远山与窑烟。
-- 木桥有桥头坡道与共用高度规则；两羊可跨岸活动，有通行占用和过桥后先探索新岸的逻辑。
-- 珐琅：亭廊、湖泊、小径、花树、绿树、湖石、牡丹、灌木、点景与两羊。
-- 两场景当前羊均使用新几何与固定体内关节短腿步态。旧羊组件和GLB作为历史资产保留，不是当前样片的默认羊模型。
-- 当前主路线是 React Three Fiber/Three.js 实时几何。旧 Blender 整场景路线曾被用户认为过重，不能读到旧技术文档就恢复旧路线。
-- 古玉牧场、吉金古墟、朴石郊原保留参考，尚未按本轮方式制作；画廊、解锁、收藏、工坊、分享等完整产品功能未完成。
-- 早期交互代码包含抓取、摸摸、呼唤等实验，不代表当前两张独立样片已经接入全部交互。
+- 纯前端应用，没有后端。React 19 + three.js（react-three-fiber / drei / postprocessing）+ Vite 7 + TypeScript，进度存在 localStorage。
+- 29 件文物（青铜器 3、玉石器 12、陶瓷 4、珐琅 2、雕塑 8），五个 3D 世界全部可运行。
+- 首页与四个模块都有完整界面：吉羊图鉴、羊羊世界、陶艺工坊、纹样图鉴；"我的收藏"只有标题文案，没有界面。
+- 玩法闭环已接通：翻卡或场景内点击发现文物 → 档案与羊羊 ID 卡 → 放大镜找纹样（8 件文物共 16 个热点）→ 羊羊三选一问答（29 题）→ 全部完成后触发通关寄语。
+- 场景内每个世界一种信号源（编钟 / 金色枫叶 / 漩涡 / 风铃 / 投石），触发后羊回应并冒出问号，点击问号看故事卡。
+- 3D 羊由卡片插画 `cards/rN-sheep.png` 重建（`landscape/ReferenceSheep.tsx` + `sheepReferenceGeometry.ts`），`public/sculpt-surfaces/` 的 19 张贴图属于旧路线，当前未被引用。
+- 三个开场：四幕动画（`?intro=original`）、穿云（`?tab=worlds&intro=clouds`）、文物化羊（`?intro=relic`）。
+- 最近一轮改动集中在羊羊 ID 卡与档案弹层：`SheepDialogue.tsx`、`sheep-dialog.css`、`RelicArchive.tsx`、`SceneHeader.tsx`、聚焦运镜 `SheepFocusCamera.tsx` 与 `useSceneCloseupCamera.ts`。
 
-## 最新用户反馈与修复边界
+## 尚未完成
 
-用户在陶瓷首次交付后指出：瀑布看不出向下流动；相机未限制导致远山穿帮。最新源码已加强沿瀑布UV向下运动的水流条带，并把陶瓷相机限制为与珐琅相同的水平±60°、极角.25–1.38；专门背面检查时自动隐藏远山。
+- 我的收藏：没有展示界面，工坊作品只写进 `sheep-works`，没有地方看。
+- 页面内没有模块导航，工坊与我的收藏只能手输 URL 进入。
+- 锦彩芳苑是半成品：`landscape/config.ts` 的 `corridors`、`blossomTrees`、`greenTrees` 为空数组，界面留着"查看预留位置"调试按钮，`tests/corridor-edge.test.mjs` 两项因此失败。
+- 早期文档写的"每组发现两件才开放世界"没有实现，五个世界均可直接进入。
+- 未被引用的代码：`PatternQuiz.tsx`、`Patterns.tsx` 的 `StickerPicker`、`landscape/ImageSculptedSheep.tsx`、`LegacyScene.tsx`、`ClayReference.tsx`、`movement.ts`。
+- 名片导出、在线分享、登录同步均未实现。
 
-这次修复构建通过。此前35项自动检查通过，但它们不证明最新瀑布观感及全部相机边界已经合格；接手应优先在浏览器实际播放、拖到左右/上下边界并检查缩放极限。不能把“存在动画代码”当作肉眼可见的流动，也不能把隐藏远山作为普通浏览穿帮的替代修复。
+## 先读哪些文档
 
-用户最新协作方式：先规划地块，逐件搭建，由AI自审、返工后继续，用户只做最终整体把关。不要沿用早期文档中每件都等待用户批准的流程。
+1. `README.md`：运行方式、URL 入口、模块与数据、文案位置索引。
+2. `最新资料入口.md`：当前成品资源清单与命名。
+3. 本文件：当前状态、验证方式与接续优先项。
+4. `docs/2026-11-05-自动场景制作复盘与提示词.md`：制作流程与约束，仍然适用。
+5. `docs/给AI的场景制作提示词.txt`：可以直接发给接手方的完整要求。
+
+`PROJECT_OUTLINE.md`、`TECHNICAL_DIRECTION_V2.md`、`项目记录与问题清单.md` 与 `docs/` 下 2026-11 的文档是历史记录，不代表当前版本。
 
 ## 启动和验证
 
-接收方安装支持当前Vite的Node.js版本，推荐Node.js 24。包内保留完整依赖锁文件，不含依赖安装目录。
-
-在 `web/` 目录执行：
+需要支持当前 Vite 的 Node.js，推荐 Node.js 24。
 
 ```powershell
+cd web
 npm ci
-npm run dev -- --port 5175
+npm run dev -- --port 5173
 ```
 
-打开终端实际输出的地址，并使用上述场景参数。`127.0.0.1` 是本机预览，不是已经部署、可以直接转发给其他电脑的网站。
+打开终端实际输出的地址。`127.0.0.1` 是本机预览，不是已部署的网站。
 
 验证：
 
@@ -55,37 +51,46 @@ npm run build
 node --test --test-isolation=none tests/*.test.mjs
 ```
 
-当前Node支持直接加载测试使用的TypeScript模块。无进程隔离模式用于避开原工作环境的子进程限制；普通环境也可使用 `node --test tests/*.test.mjs`。
-
-构建输出为 `web/dist/`，接收方可自行生成。现有构建仍提示单资源包偏大，尚未保证任意硬件的帧率。
+- 构建通过，仍提示单包超过 500 kB。
+- 测试 37 项中 35 项通过；失败的 2 项是 `tests/corridor-edge.test.mjs`，原因是锦彩芳苑走廊配置为空，不是回归。
+- 自动检查不能替代审美结论；改完视觉或文案要在浏览器里实际看一遍。
 
 ## 文件导航
 
-- `web/src/ceramic/`：陶瓷场景、地形/水道/桥面几何、导航、竹蕨、远景、观察界面。
-- `web/src/landscape/`：珐琅配置和部件；共享羊与实例化工具也在此。
-- `web/src/landscape/GardenSheep.tsx`：当前羊几何及珐琅/陶瓷配色分支。
-- `web/src/landscape/gardenSheepLeg.ts`：新羊固定关节与逐蹄落脚规则。
-- `web/src/landscape/WalkingSheep.tsx`：散步及共享步态，陶瓷传入独立导航。
-- `web/tests/`：地形、水道、桥、导航、通行、羊腿和原场景回归检查。
-- `web/public/`：运行所需模型、图片与原图对照副本。
-- `design/scenes/`：五场景原图及来源说明；以各目录 `reference.png` 为视觉依据。
-- `design/verification/`：历次截图；`ceramic-*` 为陶瓷检查截图，部分早于最后瀑布/相机修复。
-- `design/*.blend`、`design/build_fine_assets.py`：旧资产源文件和生成脚本，保留追溯，运行可能覆盖模型，勿未经核对重建。
-- `Introduction/`、`relics/`：用户提供的文物资料与图片。
-- `patterns/`：纹样资料/预留内容，以实际文件为准。
-- `PACKAGE_MANIFEST.json`：本包文件相对路径、大小和SHA-256，不包含清单自身的递归校验。
+- `web/src/Portal.tsx`、`portal.css`：首页与四个模块的容器、模块标题文案。
+- `web/src/DiscoverCarousel.tsx`、`RelicArchive.tsx`、`RelicArchiveText.tsx`、`ArchiveKeywords.tsx`：图鉴卡牌与文物档案。
+- `web/src/SheepDialogue.tsx`、`sheep-dialog.css`：羊羊 ID 卡（自我介绍、朝代、外貌）与档案弹层。
+- `web/src/SheepChallenges.tsx`：问答题目、纹样热点与进度。
+- `web/src/sheepStories.ts`：场景内故事卡文案。
+- `web/src/SheepWorldMap.tsx`、`WorldSheepExplorer.tsx`、`SceneHeader.tsx`：世界地图、羊羊名单、场景顶栏。
+- `web/src/{bronze,jade,ceramic,stone}/`、`BaseStudy.tsx`、`scenes/SceneStudy.tsx`：五个世界。
+- `web/src/landscape/`：共享的羊、亭廊、植物、几何与导航。
+- `web/src/catalog.json`、`patterns.json`、`patternVariants.json`：文物与纹样数据。
+- `web/public/`：运行所需图片与模型。
+- `relics/`、`Introduction/`、`patterns/`：用户提供的原始资料。
+- `design/`：参考图与历史资产；`design/scenes/*/reference.png` 是五个世界的视觉依据。
+
+## 改文案与弹层时注意
+
+- 文案位置索引在 `README.md` 的"文案位置索引"一节，改文本先查那里。
+- `catalog.json` 的 `text` 首行必须是文物名，第二行是"新/故 + 数字"的馆藏号，结尾 `关键词：` 行会被拆出来高亮；破坏格式会导致档案标题区显示"馆藏编号待核实"。
+- 热点坐标是**未裁剪原图**的百分比椭圆，改 `catalog/` 里的原图后要同步核对 `SheepChallenges.tsx` 的 `hotspots`。
+- 羊羊 ID 卡用 `ResizeObserver` 按容器缩放内容（`--sheep-id-scale`），改卡片结构后要检查窄窗口下的缩放。
+- 弹层样式集中在 `sheep-dialog.css`、`scene-header.css`、`discover.css`，主题色变量在 `scene-themes.css`。
+- 3D 羊由卡片插画重建，改 `public/cards/rN-sheep.png` 会同步改变场景里的羊；换图后要改 `DiscoverCarousel.tsx` 里 `sheepArt()` 的 `?v=` 版本号，否则浏览器可能仍显示旧图。
+- 不要运行根目录 `build-portal-catalog.cjs`：它会重排 id 并把图片前缀写成 `/catalog/`，覆盖现有 `catalog.json`。
+
+## 协作方式
+
+用户最新协作方式：先规划地块，逐件搭建，由 AI 自审、返工后继续，用户只做最终整体把关。不要沿用早期文档里每件都等待用户批准的流程。
 
 ## 接续优先项
 
-1. 先核对最新瀑布动态和相机完整可达范围，听取用户最终审美反馈。
-2. 调整时坚持原图构图、角色活动留白、组件之间的共享规则，防止悬空、关节外露或桥头不可达回归。
-3. 分开记录自动检查、浏览器验证与用户验收，不以测试数量替代审美结论。
-4. 保留可回退资产及两个场景，按用户下一步指定继续，不自动批量制作其余地图。
+1. 补齐"我的收藏"展示页，并给工坊、收藏加上页面内入口。
+2. 决定锦彩芳苑走廊、花树、绿树是补做还是移除；确认后同步处理调试按钮与失败的走廊测试。
+3. 确认是否需要"每组发现两件才开放世界"的门槛。
+4. 继续按用户指定的细节调整文案与弹层，每次改动在浏览器里实际验证。
 
-## 包含与排除
+## 仓库现状
 
-包含源码、依赖清单与锁文件、测试、全部现有文物资料、原图、场景资产、Blender历史源文件、工作计划、复盘提示词和验证截图。
-
-排除 `node_modules/`、`dist/`、Git元数据、运行环境、缓存、TypeScript构建缓存、Blender备份及交接压缩包自身。接收方需自行安装依赖、构建和启动。
-2026-11-06 后续参考修订：用户明确方形顶面、四侧竖直的厚地块，不是等高立方体。吉金古墟/朴石郊原底板及锦彩芳苑背景最新采用 v5，见 docs/2026-11-06-方形地块修订与芳苑背景.md；仍未据此重建实时3D。
-吉金古墟最新参考进一步更新为 v7（明确左右转角、增加地面和边角积雪），见方形地块修订与芳苑背景文档末段；不恢复v5/v6中间图。
+仓库包含源码、依赖清单与锁文件、测试、全部文物资料、参考图与历史 Blender 源文件。`node_modules/`、`dist/`、日志与构建缓存已在 `.gitignore` 中排除。
