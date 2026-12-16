@@ -101,7 +101,7 @@ export function unfinishedPatternRelics(details:readonly string[]){
     .map(([id])=>id);
 }
 
-function isComplete(progress:Progress){
+export function isChallengeComplete(progress:Progress){
   return foundPatternIds(progress.details).size===requiredPatternCount&&progress.answers.length===questionIds.length;
 }
 
@@ -141,7 +141,7 @@ export function useSheepChallenges(){
     if(!next[kind].includes(id))next[kind].push(id);
     localStorage.setItem(progressKey,JSON.stringify(next));
     window.dispatchEvent(new Event(challengeProgressChanged));
-    if(!isComplete(saved)&&isComplete(next))window.dispatchEvent(new Event(challengeCompletedEvent));
+    if(!isChallengeComplete(saved)&&isChallengeComplete(next))window.dispatchEvent(new Event(challengeCompletedEvent));
   }
   return {progress,record};
 }

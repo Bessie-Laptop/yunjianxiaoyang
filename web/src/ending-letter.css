@@ -15,17 +15,16 @@
   overflow:hidden;
   pointer-events:none;
 }
-.ending-celebration::backdrop{background:transparent}
+:is(.ending-celebration,.ending-letter)::backdrop{background:#f8f6ee}
 .ending-celebration p {
   position:relative;
   top:-4dvh;
   z-index:1;
   margin:0;
   padding:0 1rem;
-  color:#fff1d6;
+  color:#674828;
   font:600 clamp(22px,5vw,38px)/1.5 KaiTi,STKaiti,serif;
   text-align:center;
-  text-shadow:0 1px 3px #482e20,0 2px 8px #312219;
   animation:ending-congratulate .6s ease-out both;
 }
 .ending-confetti{position:absolute;inset:0}
@@ -75,7 +74,6 @@
 @media(prefers-reduced-motion:reduce){.ending-confetti{display:none}.ending-celebration p{animation:none}}
 .ending-letter{width:min(700px,calc(100% - 26px));max-height:calc(100dvh - 28px);padding:0;border:0;background:transparent;color:#41382d;overflow:auto}
 .ending-letter:focus-visible,.ending-celebration:focus-visible{outline:none}
-.ending-letter::backdrop{background:rgba(42,36,27,.64);backdrop-filter:blur(5px);animation:ending-backdrop-enter .55s ease-out both}
 .ending-stage{position:relative;padding:8px 4px 12px;perspective:950px}
 .ending-paper {
   position:relative;
@@ -186,10 +184,9 @@
   left:0;
   right:0;
   margin:20px 0 0;
-  color:#fff1d6;
+  color:#674828;
   font:400 18px/1.5 "Ending Letter Handwriting","Xiaoke Cheese",KaiTi,STKaiti,serif;
   text-align:center;
-  text-shadow:0 1px 3px #482e20;
 }
 .ending-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:0 5px 3px}
 .ending-actions button{border:1px solid #bda57e;border-radius:22px;background:#faf1de;color:#674828;padding:7px 15px;font:inherit;font-family:"Ending Letter Handwriting",KaiTi,STKaiti,serif;cursor:pointer}
@@ -216,11 +213,10 @@
 .ending-instant .ending-line,
 .ending-instant .ending-character,
 .ending-instant + .ending-actions { animation: none; }
-@keyframes ending-backdrop-enter{from{opacity:0}to{opacity:1}}
 @keyframes ending-envelope-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes ending-envelope{0%,58%{opacity:1;transform:none}100%{opacity:0;transform:translateY(36px) scale(.94);visibility:hidden}}
 @keyframes ending-flap{to{transform:rotateX(165deg)}}
 @keyframes ending-seal{to{opacity:0;scale:.75}}
 @keyframes ending-unfold{from{opacity:0;transform:translateY(35px) scale(.7,.23) rotateX(-23deg)}to{opacity:1;transform:none}}
 @keyframes ending-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.ending-unsealed .ending-envelope{display:none}.ending-letter::backdrop,.ending-stage:not(.ending-unsealed) .ending-envelope,.ending-unsealed .ending-paper,.ending-line,.ending-unsealed .ending-character,.ending-unsealed + .ending-actions{animation:none}}
+@media(prefers-reduced-motion:reduce){.ending-unsealed .ending-envelope{display:none}.ending-stage:not(.ending-unsealed) .ending-envelope,.ending-unsealed .ending-paper,.ending-line,.ending-unsealed .ending-character,.ending-unsealed + .ending-actions{animation:none}}

@@ -13,8 +13,13 @@
 
 .portal-footer .portal-sources-button {
   align-self: flex-start;
-  padding: 0;
+  margin: -6px -12px;
+  padding: 6px 12px;
+  border-radius: 999px;
   font: inherit;
+}
+.portal-footer .portal-sources-button:is(:hover, :focus-visible, :active) {
+  background: #e9efdc;
 }
 .portal-data-sources form button {
   padding: 6px 14px;
@@ -138,6 +143,22 @@
   left: 0;
   width: 100%;
 }
+.portal-header .portal-ending-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #cfdabf;
+  border-radius: 999px;
+  background: #e9eedf;
+  color: #526749;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.portal-header .portal-ending-link:hover { background: #dce7d1; }
+.portal-header .portal-ending-link:focus-visible { outline: 2px solid #657d58; outline-offset: 3px; }
 @media (max-width: 650px) {
   .portal-map-cloud-left { top: 17%; left: -14%; }
   .portal-map-cloud-right { top: 42%; right: -14%; }

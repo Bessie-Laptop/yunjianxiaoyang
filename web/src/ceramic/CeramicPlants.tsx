@@ -7,7 +7,6 @@ import {taperedBranch,blossomGeometry} from '../landscape/plantGeometry';
 import PlantInstances,{type PlantPart} from '../landscape/PlantInstances';
 import {bambooGroves,fernBeds,toWorld,toCreek,terrainHeight,creekCenter,creekWidth,mainRocks,ceramicSheep,type BambooGrove} from './config';
 import {creekLeaf} from './plantGeometry';
-import {foliageMass} from '../landscape/greenTreeGeometry';
 
 const Z=new T.Vector3(0,0,1);
 function part(position:T.Vector3,direction:T.Vector3,length:number,width:number,color:string):PlantPart{
@@ -102,28 +101,6 @@ function LowPlants(){
   return <group><PlantInstances geometry={leaf} items={parts.leaves} vertexColors roughness={.9} shadows/><PlantInstances geometry={bloom} items={parts.blooms} vertexColors roughness={.8}/><PlantInstances geometry={heart} items={parts.hearts}/><PlantInstances geometry={stem} items={parts.stems}/></group>;
 }
 
-function Thickets(){
-  const geometry=useMemo(foliageMass,[]),leaf=useMemo(()=>creekLeaf(),[]);
-  const parts=useMemo(()=>{
-    const masses:PlantPart[]=[],leaves:PlantPart[]=[];
-    const beds=[[-2.45,-2.25,1.1],[-3.2,-1.6,.85],[2.25,-2.5,1.15],[3.05,-1.9,.9],[-1.8,-3.5,.6],[1.9,-3.65,.6]];
-    beds.forEach(([u,v,h],k)=>{
-      const [x,z]=toWorld(u,v),y=terrainHeight(x,z);
-      for(let j=0;j<4;j++){
-        const a=j*2.399,c=new T.Vector3(x+Math.cos(a)*h*.24,y+h*(j===0?.6:.40),z+Math.sin(a)*h*.22);
-        masses.push({position:c,quaternion:new T.Quaternion(),scale:new T.Vector3(h*.35,h*.31,h*.31),color:['#61894f','#799650','#8aa65b'][k%3]});
-        for(let i=0;i<28;i++){
-          const a=i*2.399,ny=1-2*(i+.5)/28,r=Math.sqrt(1-ny*ny),normal=new T.Vector3(Math.cos(a)*r,ny,Math.sin(a)*r);
-          const root=c.clone().add(new T.Vector3(normal.x*h*.31,normal.y*h*.28,normal.z*h*.29));
-          leaves.push(part(root,normal.clone().add(new T.Vector3(0,.6,0)),.19+random(i+k*31)*.14,1.5,['#71934d','#8da751','#9cb65c'][i%3]));
-        }
-      }
-    });return {masses,leaves};
-  },[]);
-  useEffect(()=>()=>{geometry.dispose();leaf.dispose()},[geometry,leaf]);
-  return <group><PlantInstances geometry={geometry} items={parts.masses} vertexColors shadows/><PlantInstances geometry={leaf} items={parts.leaves} vertexColors shadows/></group>;
-}
-
 export default function CeramicPlants({motion,sample}:{motion:boolean;sample?:'bamboo'|'fern'}){
-  return <group>{sample!=='fern'&&(sample==='bamboo'?[bambooGroves[0]]:bambooGroves).map(g=><Bamboo key={g.id} config={g} motion={motion}/>)}{sample!=='bamboo'&&<Ferns sample={sample==='fern'}/>} {!sample&&<><Thickets/><LowPlants/></>}</group>;
+  return <group>{sample!=='fern'&&(sample==='bamboo'?[bambooGroves[0]]:bambooGroves).map(g=><Bamboo key={g.id} config={g} motion={motion}/>)}{sample!=='bamboo'&&<Ferns sample={sample==='fern'}/>} {!sample&&<LowPlants/>}</group>;
 }

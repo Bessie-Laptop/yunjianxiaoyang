@@ -63,14 +63,14 @@ export default function WorldSheepExplorer({scene,children}:{scene:string;childr
                 }}>
                 <span className="world-sheep-avatar magnifier-progress-image">
                   <img src={sheepArt(id)} alt="" decoding="async"/>
-                  {answered&&<span className="world-sheep-answer-badge" title="羊羊问答已完成" aria-hidden="true"
-                    data-new={!seenAnswers.has(id)} onAnimationEnd={()=>setSeenAnswers(seen=>new Set([...seen,id]))}>
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m4 8 2.5 2.5 5-5"/>
-                    </svg>
-                  </span>}
                   <MagnifierProgressBadge progress={hunt} compact/>
                 </span>
+                {answered&&<span className="world-sheep-answer-badge" title="羊羊问答已完成" aria-hidden="true"
+                  data-new={!seenAnswers.has(id)} onAnimationEnd={()=>setSeenAnswers(seen=>new Set([...seen,id]))}>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m4 8 2.5 2.5 5-5"/>
+                  </svg>
+                </span>}
                 <span>{relic.name}</span>
               </button>
               <button type="button" className="world-sheep-view" disabled={!unlocked}

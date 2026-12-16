@@ -2,6 +2,12 @@ import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {challengeCompletedEvent} from './SheepChallenges';
 import './ending-letter.css';
 
+const viewEndingLetterEvent='sheep:view-ending-letter';
+
+export function viewEndingLetter(){
+  window.dispatchEvent(new Event(viewEndingLetterEvent));
+}
+
 const characterInterval=75;
 const paragraphPause=300;
 const textStart=2100;
@@ -44,6 +50,7 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
   const [celebrating,setCelebrating]=useState(false);
   const [unsealed,setUnsealed]=useState(false);
   const [fullyShown,setFullyShown]=useState(false);
+  const [readingAgain,setReadingAgain]=useState(false);
 
   function unseal(){
     setUnsealed(true);
@@ -66,8 +73,21 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
       finish();
       return ()=>window.clearTimeout(celebrationTimer.current);
     }
+    const readAgain=()=>{
+      window.clearTimeout(celebrationTimer.current);
+      setCelebrating(false);
+      setReadingAgain(true);
+      setUnsealed(true);
+      setFullyShown(true);
+      setOpen(true);
+    };
     window.addEventListener(challengeCompletedEvent,finish);
-    return ()=>{window.removeEventListener(challengeCompletedEvent,finish);window.clearTimeout(celebrationTimer.current)};
+    window.addEventListener(viewEndingLetterEvent,readAgain);
+    return ()=>{
+      window.removeEventListener(challengeCompletedEvent,finish);
+      window.removeEventListener(viewEndingLetterEvent,readAgain);
+      window.clearTimeout(celebrationTimer.current);
+    };
   },[preview]);
   useEffect(()=>{
     const element=dialog.current;
@@ -90,7 +110,7 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
       </div>
   </dialog>:null;
   return <dialog ref={dialog} className="ending-letter" aria-labelledby="ending-letter-title"
-    onClose={()=>{setOpen(false);setUnsealed(false);setFullyShown(false)}}>
+    onClose={()=>{setOpen(false);setUnsealed(false);setFullyShown(false);setReadingAgain(false)}}>
     <div className={`ending-stage${unsealed?' ending-unsealed':''}${fullyShown?' ending-instant':''}`}>
       <div className="ending-envelope">
         <div className="ending-envelope-folds" aria-hidden="true"/>
@@ -129,7 +149,9 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
     </div>
     <div className="ending-actions" aria-hidden={!unsealed}
       style={{'--ending-last-character-start':`${lastCharacterStart}ms`} as CSSProperties}>
-      <button type="button" onClick={()=>location.assign('?tab=worlds')}>返回羊羊世界</button>
+      {readingAgain
+        ?<button type="button" onClick={()=>dialog.current?.close()}>关闭信件</button>
+        :<button type="button" onClick={()=>location.assign('?tab=worlds')}>返回羊羊世界</button>}
     </div>
   </dialog>;
 }

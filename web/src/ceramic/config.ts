@@ -41,7 +41,12 @@ export const bambooGroves:BambooGrove[]=[
   {id:'right-outer',uv:[4.5,.1],height:3.85,spread:.35,stems:3,seed:107},
   {id:'upstream-sapling',uv:[-.7,-3.8],height:1.6,spread:.17,stems:2,seed:193},
 ];
-export const fernBeds=[[-3.9,.9,1.0],[-3.3,1.15,.65],[-2.5,-2.5,.65],[3.8,.8,1.0],[4.1,.2,.65],[2.5,-2.3,.65],[-2.6,2.9,.54],[2.4,2.8,.58],[-1.3,-3.75,.52],[1.75,-3.5,.52]];
+export const fernBeds=[
+  [-3.9,.9,1.0],[-3.3,1.15,.65],[-2.5,-2.5,.65],[3.8,.8,1.0],[4.1,.2,.65],
+  [2.5,-2.3,.65],[-2.6,2.9,.54],[2.4,2.8,.58],[-1.3,-3.75,.52],[1.75,-3.5,.52],
+  [-2.45,-2.25,1.1],[-3.2,-1.6,.85],[2.25,-2.5,1.15],[3.05,-1.9,.9],
+  [-1.8,-3.5,.6],[1.9,-3.65,.6],
+];
 export const ceramicSheep:SheepConfig[]=[
   {id:'celadon-lamb',model:'celadon',relicId:'r17',position:toWorld(-2.25,1.55),scale:.60,speed:.34,seed:137},
   {id:'porcelain-lamb',model:'blue-white',relicId:'r16',position:toWorld(2.3,1.5),scale:.58,speed:.36,seed:239},

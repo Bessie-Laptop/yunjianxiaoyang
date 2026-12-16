@@ -1,6 +1,7 @@
 import {prefetchSceneSheep} from './sceneSheepImages';
 import SiteBrand,{HomeLink} from './SiteBrand';
-import {patternHuntProgress,useSheepChallenges} from './SheepChallenges';
+import {isChallengeComplete,patternHuntProgress,useSheepChallenges} from './SheepChallenges';
+import {viewEndingLetter} from './EndingLetter';
 import RoundClose from './RoundClose';
 import Intro from './Intro';
 import RelicOpening from './RelicOpening';
@@ -155,6 +156,8 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
         onClick={()=>{setPatternJump(undefined);switchTab(id)}}>{titles[id]}</button>)}
     </div>:<header className="portal-header">
       <SiteBrand/>
+      {tab===-1&&isChallengeComplete(progress)&&<button type="button" className="portal-ending-link"
+        aria-haspopup="dialog" onClick={viewEndingLetter}>通关寄语</button>}
       {tab===1&&<HomeLink/>}
     </header>}
     <main className="portal-main" ref={main} role={embedded?'tabpanel':undefined}
@@ -171,7 +174,15 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
       </section>}
       {tab!==-1&&<section className="portal-section" id="portal-gallery">
         {!embedded&&<div className="portal-section-title">
-          <div><small>0{tab===4?3:tab+1} / {['DISCOVER','WANDER','CREATE','COLLECT','PATTERNS'][tab]}</small><h2>{titles[tab]}</h2></div>
+          <div className={tab===1?'portal-wander-heading':undefined}>
+            {tab!==1&&<small>0{tab===4?3:tab+1} / {['DISCOVER','','CREATE','COLLECT','PATTERNS'][tab]}</small>}
+            <h2>{titles[tab]}</h2>
+            {tab===1&&<small className="portal-wander-subtitle">
+                  <svg viewBox="0 0 240 14" role="img" aria-label="A LITTLE WANDER   A LITTLE WONDER">
+                    <text x="0" y="11" textLength="240" lengthAdjust="spacingAndGlyphs" xmlSpace="preserve">{'A LITTLE WANDER   A LITTLE WONDER'}</text>
+                  </svg>
+                </small>}
+          </div>
           <p>{descriptions[tab]}</p>
         </div>}
         {tab===1?<div className="portal-module"><WorldMapEntry fullscreen onReady={opening?signalMapReady:undefined}

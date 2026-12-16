@@ -73,7 +73,11 @@ function World({motion,reaction,onStrike}:{motion:boolean;reaction?:SheepReactio
   <CatalogFlock category="青铜器" navigation={bronzeSheepNavigation} halfWidth={5} motion={motion} scale={.832} reaction={reaction}/>
 
   </>}
-const closeups:SceneCloseup[]=[{label:'三足鼎',target:[-2.35,1.45,-2.1],fit:[4.6,4.2]},{label:'编钟',target:[2.5,1.2,-2.55],fit:[5,4]},{label:'铜觚',target:[3.25,1.1,2.4],fit:[3.2,3.1]}];
+const closeups:SceneCloseup[]=[
+  {label:'三足鼎',target:[-2.4,1.42,-2.08],fit:[8.3,5.4],angle:[22,25]},
+  {label:'编钟',target:[2.5,1.2,-2.55],fit:[5,4],angle:[0,16]},
+  {label:'铜觚',target:[3.25,1.1,2.4],fit:[3.2,3.1],angle:[60,21]},
+];
 export default function BronzeStudy(){
   const [cue,setCue]=useState<{target:SheepReaction['target'];until:number;id:StoryId;pending:boolean}>();
   const [speaker,setSpeaker]=useState<StoryId|null>(null);

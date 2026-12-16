@@ -1,5 +1,5 @@
 import useSceneCloseupCamera from '../useSceneCloseupCamera';
-import {sceneOverviewRise} from '../scenes/sceneOverview';
+import {sceneOverviewRise,sceneOrbitMomentum} from '../scenes/sceneOverview';
 import SheepFocusCamera from '../SheepFocusCamera';
 import SceneCloseups,{type SceneCloseup} from '../SceneCloseups';
 import WorldFirstFrame from '../WorldFirstFrame';
@@ -40,20 +40,21 @@ function World({stop,heard,storyCue,storyOpen,onArrive}:{
   <GoldenStoryLeaf enabled={!storyCue&&!storyOpen} stop={stop} heard={heard} onArrive={onArrive}/>
   <SceneLeaves/><Ground/>
   <CatalogFlock speedMultiplier={.8} category="玉石器" navigation={jadeSheepNavigation} halfWidth={6} scale={.52} stop={stop} storyCue={storyCue}/><Bi/><Cong/>{jadeMarkers.map(([u,v,h],i)=><Marker key={i} u={u} v={v} h={h} index={i}/>)}<Plants/>{jadeRocks.map(([u,v,w,h],i)=><Rock key={i} u={u} v={v} size={[w,h,w*.7]}/>)}{borderStones().map((s,i)=><Rock key={'rim'+i} u={s.u} v={s.v} size={[s.r,s.h,s.r*.8]}/>)}<mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.68,0]} receiveShadow><planeGeometry args={[200,200]}/><shadowMaterial opacity={.13}/></mesh></>}
-function jadeCloseup(label:string,u:number,v:number,lift:number,fit:SceneCloseup['fit']):SceneCloseup{
+function jadeCloseup(label:string,u:number,v:number,lift:number,fit:SceneCloseup['fit'],angle:SceneCloseup['angle']):SceneCloseup{
   const [x,z]=world(u,v);
-  return {label,target:[x,height(u,v)+lift,z],fit};
+  return {label,target:[x,height(u,v)+lift,z],fit,angle};
 }
+const [smallMapleU,smallMapleV,smallMapleHeight]=jadeTrees[1];
 const jadeCloseups=[
-  jadeCloseup('玉环',-2.25,-1.9,1.6,[5,5]),
-  jadeCloseup('白琮',2.45,-1.85,.65,[3.6,3.6]),
-  jadeCloseup('枫树',jadeTrees[0][0],jadeTrees[0][1],1.6,[5.8,5.3]),
+  jadeCloseup('玉环',-2.25,-1.9,1.6,[9.2,5.85],[90,8]),
+  jadeCloseup('白琮',2.45,-1.85,.65,[5.55,3.58],[69,20]),
+  jadeCloseup('枫树',smallMapleU,smallMapleV,smallMapleHeight*.55,[5.6,3.65],[102,16]),
 ];
 
-function Camera({reset,view}:{reset:number;view:SceneCloseup|null}){
+function Camera({reset,view,onOverviewChange}:{reset:number;view:SceneCloseup|null;onOverviewChange:(changed:boolean)=>void}){
   const {size,controls}=useThree();
   const target=new T.Vector3(...(view?.target??[0,.65,0]));
-  useSceneCloseupCamera(view,reset,target,new T.Vector3(17,sceneOverviewRise,0),view?.fit??[14.7,13]);
+  useSceneCloseupCamera(view,reset,target,new T.Vector3(17,sceneOverviewRise,0),view?.fit??[14.7,13],view?.angle??null,onOverviewChange);
   return <><SheepFocusCamera viewKey={view} reset={reset}/><WorldFirstFrame ready={Boolean(controls)&&size.width>0&&size.height>0}/></>;
 }
 
@@ -80,5 +81,9 @@ export default function JadeStudy(){
     setWaiting(null);
     setSpeaker(waiting);
   }}:undefined;
-  const [reset,setReset]=useState(0),[view,setView]=useState<SceneCloseup|null>(null),[reference,setReference]=useState(false);useEffect(()=>{document.title='云间寻小羊 · 玉环牧场'},[]);return <div className="ceramic-study season-jade"><SceneHeader current="jade"/><main className="creek-main"><Canvas orthographic shadows dpr={[1,1.5]} camera={{position:[17,sceneOverviewRise+.65,0],zoom:60,near:.1,far:100}} gl={{antialias:true,stencil:true,toneMapping:T.ACESFilmicToneMapping,toneMappingExposure:1.05}}><color attach="background" args={['#faf0dc']}/><ambientLight intensity={.85}/><hemisphereLight args={['#fff0cf','#9b8d55',1]}/><directionalLight position={[-4,10,6]} intensity={1.7} color="#ffe1a6" castShadow shadow-mapSize={[2048,2048]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.012} shadow-radius={5}/><FixedBackdrop azimuth={Math.PI/2} polar={Math.atan2(17,10)} target={[0,.65,0]}><JadeBackdrop/></FixedBackdrop><World stop={stop} heard={heard.current} storyCue={storyCue} storyOpen={speaker!==null} onArrive={id=>{setStoryFocus?.(id);setWaiting(id)}}/><OrbitControls makeDefault enablePan={false} minPolarAngle={.25} maxPolarAngle={1.38} minAzimuthAngle={Math.PI/2-Math.PI/3} maxAzimuthAngle={Math.PI/2+Math.PI/3} minZoom={25} maxZoom={210}/><Camera reset={reset} view={view}/></Canvas><div className="creek-title"><span>THE JADE RING MEADOW / 02</span><h1>玉环牧场</h1><p>秋草铺金，温玉藏光。<br/>在一方古意里，慢慢看。</p><i>暖秋 · 玉境</i></div><SceneCloseups label="近看牧场" views={jadeCloseups} selected={view} onSelect={next=>{setView(next)}}/><div className="creek-bottom"><div>玉璧 / 白琮 / 秋树 / 草坡</div><div className="creek-controls"><button onClick={()=>setReference(true)}>对照原图</button><button onClick={()=>{setView(null);setReset(n=>n+1)}}>复位视角 ↺</button></div></div><div className="creek-help">接住金色枫叶听故事 · 点击枫树唤起叶雨 · 点击羊羊对话 · 拖动羊羊移动 · 拖动空白处环顾 · 滚轮缩放</div>{speaker&&narrator&&<SheepStoryCard id={speaker} name={narrator.name} onClose={()=>{setStoryFocus?.(null);setSpeaker(null)}}/>}
+  const [reset,setReset]=useState(0),[viewLabel,setViewLabel]=useState<string|null>(null),[reference,setReference]=useState(false);
+  const view=jadeCloseups.find(closeup=>closeup.label===viewLabel)??null;
+  const [overviewChanged,setOverviewChanged]=useState(false);
+  const resetView=()=>{setViewLabel(null);setReset(n=>n+1)};
+  useEffect(()=>{document.title='云间寻小羊 · 玉环牧场'},[]);return <div className="ceramic-study season-jade"><SceneHeader current="jade"/><main className="creek-main"><Canvas orthographic shadows dpr={[1,1.5]} camera={{position:[17,sceneOverviewRise+.65,0],zoom:60,near:.1,far:100}} gl={{antialias:true,stencil:true,toneMapping:T.ACESFilmicToneMapping,toneMappingExposure:1.05}}><color attach="background" args={['#faf0dc']}/><ambientLight intensity={.85}/><hemisphereLight args={['#fff0cf','#9b8d55',1]}/><directionalLight position={[-4,10,6]} intensity={1.7} color="#ffe1a6" castShadow shadow-mapSize={[2048,2048]} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-normalBias={.012} shadow-radius={5}/><FixedBackdrop azimuth={Math.PI/2} polar={Math.atan2(17,10)} target={[0,.65,0]}><JadeBackdrop/></FixedBackdrop><World stop={stop} heard={heard.current} storyCue={storyCue} storyOpen={speaker!==null} onArrive={id=>{setStoryFocus?.(id);setWaiting(id)}}/><OrbitControls makeDefault enablePan={false} {...sceneOrbitMomentum} rotateSpeed={1.35} minPolarAngle={.25} maxPolarAngle={view?.label==='玉环'?Math.PI/2:1.38} minAzimuthAngle={Math.PI/2-Math.PI/3} maxAzimuthAngle={Math.PI/2+Math.PI/3} minZoom={25} maxZoom={210}/><Camera reset={reset} view={view} onOverviewChange={setOverviewChanged}/></Canvas><div className="creek-title"><span>THE JADE RING MEADOW / 02</span><h1>玉环牧场</h1><p>秋草铺金，温玉藏光。<br/>在一方古意里，慢慢看。</p><i>暖秋 · 玉境</i></div><SceneCloseups label="近看牧场" views={jadeCloseups} selected={view} onSelect={next=>setViewLabel(next?.label??null)} onOverview={resetView} overviewChanged={overviewChanged}/><div className="creek-bottom"><div>玉璧 / 白琮 / 秋树 / 草坡</div><div className="creek-controls"><button onClick={()=>setReference(true)}>对照原图</button><button onClick={resetView}>复位视角 ↺</button></div></div><div className="creek-help">接住金色枫叶听故事 · 点击枫树唤起叶雨 · 点击羊羊对话 · 拖动羊羊移动 · 拖动空白处环顾 · 滚轮缩放</div>{speaker&&narrator&&<SheepStoryCard id={speaker} name={narrator.name} onClose={()=>{setStoryFocus?.(null);setSpeaker(null)}}/>}
     {reference&&<div className="creek-reference-backdrop" onClick={()=>setReference(false)}><section className="creek-reference"><RoundClose onClick={()=>setReference(false)}/><img src="./references/jade-reference.png?v=foundation-approved-20261117" alt="玉环牧场秋草玉环原图"/></section></div>}</main><footer className="creek-footer"><span>玉环牧场 · 玉石器组</span><span>一方小境，一段珍藏</span></footer></div>}

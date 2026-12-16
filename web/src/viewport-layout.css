@@ -258,6 +258,16 @@ button.round-close.round-close {
 }
 .portal.portal-tab-1 .portal-header .portal-brand { grid-column: 1; }
 .portal.portal-tab-1 .portal-header .site-home-link { grid-column: 2; justify-self: end; }
+.portal.portal-tab--1 .portal-header:has(.portal-ending-link) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 54px;
+  column-gap: clamp(8px, 2vw, 20px);
+}
+.portal.portal-tab--1 .portal-header .portal-brand { grid-area: 1 / 1; }
+.portal.portal-tab--1 .portal-header .portal-ending-link {
+  grid-area: 1 / 2;
+  justify-self: end;
+}
 .portal.portal-tab-1 .portal-main {
   display: flex;
   width: 100%;
@@ -288,6 +298,18 @@ button.round-close.round-close {
   margin-bottom: 4px;
 }
 .portal.portal-tab-1 .portal-section-title h2 { font-size: clamp(19px, 3vw, 28px); }
+.portal-wander-heading { translate: 0 8px; }
+.portal .portal-section-title .portal-wander-subtitle {
+  display: block;
+  inline-size: 0;
+  min-inline-size: 100%;
+  letter-spacing: .12em;
+}
+.portal-wander-subtitle svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
 .portal.portal-tab-1 .portal-section-title p { font-size: 12px; }
 
 .portal .portal-header {

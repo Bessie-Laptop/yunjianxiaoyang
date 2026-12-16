@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type {PavilionConfig} from './config';
 
+const roofBackingOffset=-.015;
+
 /** All roof parts derive from one section so corner ridges and fascia stay attached. */
 export function roofPoint(config:PavilionConfig,side:number,u:number,v:number,offset=0):T.Vector3{
   const half=config.roofWidth*.5,x=u*v*half*Math.tan(Math.PI/8),z=v*half;
@@ -18,8 +20,9 @@ export function pavilionRoof(config:PavilionConfig){
   for(let side=0;side<8;side++){
     const start=p.length/3;
     for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
-      const u=-1+2*i/nx,v=j/ny,point=roofPoint(config,side,u,v);
-      point.y+=(.5+.5*Math.cos(u*v*Math.PI*12))*.012*v;
+      const u=-1+2*i/nx,v=j/ny;
+      // The tiles supply the visible relief. Keep the roof backing below them.
+      const point=roofPoint(config,side,u,v,roofBackingOffset);
       p.push(point.x,point.y,point.z);uv.push(u*v*3.5+.5,v*1.5);
       if(j<ny&&i<nx){const a=start+j*(nx+1)+i;ix.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2);}
     }
@@ -32,7 +35,7 @@ export function roofFascia(config:PavilionConfig){
     const start=p.length/3;
     for(let i=0;i<=64;i++){
       const point=roofPoint(config,side,-1+i/32,1);
-      p.push(point.x,point.y-.015,point.z,point.x,point.y-.085,point.z);
+      p.push(point.x,point.y+roofBackingOffset,point.z,point.x,point.y-.085,point.z);
       if(i<64){const a=start+i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2);}
     }
   }
