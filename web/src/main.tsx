@@ -12,9 +12,6 @@ import './style.css';
 import './scene-themes.css';
 import './viewport-layout.css';
 
-const ClayReference=lazy(()=>import('./ClayReference'));
-const LegacyScene=lazy(()=>import('./LegacyScene'));
-
 const worldScenes={
   bronze:()=>import('./bronze/BronzeStudy'),
   jade:()=>import('./jade/JadeStudy'),
@@ -73,7 +70,7 @@ function App(){
   const scene=params.get('scene');
   const endingPreview=params.get('ending')==='preview';
   const relicOpeningRequested=params.get('intro')==='relic';
-  const portalRequested=scene===null&&(!relicOpeningRequested||params.has('tab'));
+  const portalRequested=(!scene||!Object.hasOwn(worldScenes,scene))&&(!relicOpeningRequested||params.has('tab'));
   const world=scene&&Object.hasOwn(worldScenes,scene)?scene as WorldId:'bronze';
 
   useEffect(()=>{
@@ -100,7 +97,7 @@ function App(){
 
   return endingPreview?<EndingLetter preview/>:<>
     <EndingLetter/>
-    {portalRequested?<Portal key={search}/>:scene==='clay-reference'?<Suspense><ClayReference/></Suspense>:scene==='legacy'?<Suspense><LegacyScene/></Suspense>:
+    {portalRequested?<Portal key={search}/>:
       <MapLoadBoundary key={search} fallback={<div className="map-load-error">
         <p role="alert">场景加载失败，请返回地图后重试。</p>
         <a href="?tab=worlds">返回世界地图</a>

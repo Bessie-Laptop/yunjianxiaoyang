@@ -30,26 +30,24 @@ node --test --test-isolation=none tests/*.test.mjs
 
 | 地址 | 内容 |
 | --- | --- |
-| `/` 或 `?tab=intro` | 羊羊剪影首页，点击「开启云间小旅程」进入世界地图 |
+| `/` | 世界地图首页 |
 | `?tab=discover` | 吉羊图鉴；可加 `&relic=rX` 直接打开某件文物档案 |
 | `?tab=worlds` | 羊羊世界（3D 小岛地图） |
 | `?tab=create` | 陶艺羊羊工坊 |
 | `?tab=collect` | 我的收藏（当前没有界面） |
 | `?tab=patterns` | 纹样图鉴 |
 | `?scene=bronze\|jade\|ceramic\|garden\|stone` | 直接进入对应 3D 世界（缺省为 bronze） |
-| `?intro=original` | 四幕开场动画 |
 | `?tab=worlds&intro=clouds` | 世界地图 + 穿云开场 |
 | `?intro=relic` | 文物化羊开场，播完进入缺省世界（吉金古墟） |
 | `?ending=preview` | 只预览通关寄语 |
-| `?scene=legacy`、`?scene=clay-reference` | 调试场景，非当前路线 |
 
 ## 模块
 
 | 模块 | 主要文件 | 说明 |
 | --- | --- | --- |
-| 首页 | `web/src/Portal.tsx`（tab -1）、`HomeBackdrop.tsx` | 29 张剪影漂浮，CTA 指向世界地图 |
+| 首页 | `web/src/Portal.tsx` | 世界地图和五个场景入口 |
 | 吉羊图鉴 | `DiscoverCarousel.tsx`、`RelicArchive.tsx`、`RelicArchiveText.tsx` | 五分类横向翻卡；未揭晓显示剪影，点击即发现；已揭晓可翻到文物原图；档案弹层含放大镜找纹样 |
-| 羊羊世界 | `SheepWorldMap.tsx`、`WorldMapEntry.tsx`、`MapLoading.tsx` | 3D 小岛地图，五个世界入口与进度面板 |
+| 羊羊世界 | `SheepWorldMap.tsx`、`WorldMapEntry.tsx` | 3D 小岛地图，五个世界入口与进度面板 |
 | 陶艺工坊 | `Workshop.tsx`、`ClayScene.tsx`、`ClaySculpture.tsx` | 揉泥 → 装饰 → 上釉 → 烧制 → 成品六步；纹样贴纸受已学纹样限制 |
 | 纹样图鉴 | `Patterns.tsx`、`PatternWheel.tsx`、`patternStickers.ts` | 回纹转盘（21 个变体）+ 纹样档案弹层 |
 | 我的收藏 | 无 | 数据存了，但没有展示界面 |
