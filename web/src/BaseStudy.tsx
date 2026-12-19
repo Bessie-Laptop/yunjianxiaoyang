@@ -10,6 +10,7 @@ import {useEffect,useState} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
 import {OrbitControls} from '@react-three/drei';
 import * as T from 'three';
+import './ceramic/ceramic.css';
 import './base-study.css';
 import Landscape from './landscape/Landscape';
 import {gardenStudy} from './landscape/config';

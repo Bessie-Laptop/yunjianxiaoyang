@@ -2,37 +2,27 @@ import {useEffect,useId,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import Portal,{type SceneLibraryTab} from './Portal';
 import RoundClose from './RoundClose';
-import SheepDialogue from './SheepDialogue';
 import {challengeTotals,unfinishedPatternRelics,useSheepChallenges} from './SheepChallenges';
-import SiteBrand,{HomeLink} from './SiteBrand';
-import {pickUnfinishedWorld,sheepDiscoveryTotal,unfinishedSheepRelics,useDiscoveries} from './worldProgress';
+import SiteBrand from './SiteBrand';
+import {pickUnfinishedWorld,unfinishedSheepRelics} from './worldProgress';
 import './scene-header.css';
-
-import WorldMapEntry from './WorldMapEntry';
 
 export default function SceneHeader({current}:{current:string}){
   const [library,setLibrary]=useState<SceneLibraryTab|null>(null);
-  const [mapOpen,setMapOpen]=useState(false);
   const [progressOpen,setProgressOpen]=useState(false);
   const progressMenu=useRef<HTMLDivElement>(null);
   const progressButton=useRef<HTMLButtonElement>(null);
   const progressId=useId();
-  const {found}=useDiscoveries();
   const {progress}=useSheepChallenges();
   const totals=challengeTotals(progress);
   const counters=[
-    {label:'吉羊',found:found.length,total:sheepDiscoveryTotal,pending:()=>unfinishedSheepRelics(found)},
     {label:'纹样细节',...totals.patterns,pending:()=>unfinishedPatternRelics(progress.details)},
     {label:'羊羊问答',...totals.answers,pending:()=>unfinishedSheepRelics(progress.answers)},
   ];
   const libraryDialog=useRef<HTMLDialogElement>(null);
-  const mapDialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     if(library&&!libraryDialog.current?.open)libraryDialog.current?.showModal();
   },[library]);
-  useEffect(()=>{
-    if(mapOpen&&!mapDialog.current?.open)mapDialog.current?.showModal();
-  },[mapOpen]);
   useEffect(()=>{
     if(!progressOpen)return;
     function dismissOutside(event:PointerEvent){
@@ -62,7 +52,7 @@ export default function SceneHeader({current}:{current:string}){
     <SiteBrand/>
     <div className="scene-library-actions" role="group" aria-label="图鉴手册">
       <button type="button" aria-haspopup="dialog" aria-expanded={library!==null} onClick={()=>setLibrary('discover')}>图鉴手册</button>
-      <button type="button" aria-haspopup="dialog" aria-expanded={mapOpen} onClick={()=>setMapOpen(true)}>世界地图</button>
+      <a href="?tab=worlds&progress=1">世界地图</a>
       <div className="scene-progress-menu" ref={progressMenu}>
         <button ref={progressButton} type="button" aria-expanded={progressOpen} aria-controls={progressId}
           onClick={()=>setProgressOpen(open=>!open)}>通关进度</button>
@@ -78,7 +68,6 @@ export default function SceneHeader({current}:{current:string}){
         </div>
       </div>
     </div>
-    <HomeLink/>
   </header>
     {library&&createPortal(
       <dialog ref={libraryDialog} className="scene-library-dialog scene-sheep-dialog scene-framed-dialog"
@@ -90,18 +79,5 @@ export default function SceneHeader({current}:{current:string}){
           <Portal embedded={{start:library,scene:current}}/>
         </div>
       </dialog>,document.body)}
-    {mapOpen&&createPortal(
-      <dialog ref={mapDialog} className="world-map-dialog scene-sheep-dialog scene-framed-dialog"
-        data-archive-scene="garden" aria-labelledby="world-map-title"
-        onClose={event=>{if(event.target===event.currentTarget)setMapOpen(false)}}
-        onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
-        <div className="world-map-dialog-content">
-          <h2 id="world-map-title">世界地图</h2>
-          <RoundClose className="world-map-close" aria-label="关闭世界地图"
-            onClick={()=>mapDialog.current?.close()} autoFocus/>
-          <WorldMapEntry current={current} onReturn={()=>mapDialog.current?.close()}/>
-        </div>
-      </dialog>,document.body)}
-    <SheepDialogue scene={current}/>
   </>;
 }

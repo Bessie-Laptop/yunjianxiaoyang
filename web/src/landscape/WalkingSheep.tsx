@@ -10,13 +10,13 @@ import ReferenceSheep from './ReferenceSheep';
 import {catalogSheepProfiles,type RelicSheepId} from './catalogSheepProfiles';
 import {gardenSheepLegPose,gardenSheepRig} from './gardenSheepLeg';
 import {plantShadow} from './plantGeometry';
-import {greetSheep} from '../SheepDialogue';
 import {WorldSheepContext} from '../worldSheepContext';
 import '../sheep-story-marker.css';
 
 type Navigation=ReturnType<typeof sheepNavigation>;
 type NavigationProps={landscape:LandscapeConfig;navigationOverride?:Navigation}|{landscape?:never;navigationOverride:Navigation};
 const lastHoverRefresh=new WeakMap<HTMLCanvasElement,number>();
+const sceneSheepScale=1.073088;
 
 export type SheepStoryCue={id:RelicSheepId;name:string;open:()=>void};
 export type SheepStop={current:RelicSheepId|null};
@@ -32,6 +32,7 @@ export default function WalkingSheep(props:NavigationProps&{
   config:SheepConfig;motion?:boolean;driveFrames?:boolean;actors:Map<string,Point2>;reaction?:SheepReaction;storyCue?:SheepStoryCue;stop?:SheepStop;
 }){
   const {config,motion=true,driveFrames=true,actors,reaction,storyCue,stop}=props;
+  const scale=config.scale*sceneSheepScale;
   const explorer=useContext(WorldSheepContext);
   const sheepObjects=explorer?.sheepObjects;
   const highlighted=Boolean(config.relicId&&explorer?.highlighted===config.relicId);
@@ -39,8 +40,8 @@ export default function WalkingSheep(props:NavigationProps&{
   const gait=useMemo(()=>new T.Vector2(),[]);
   const {landscape,navigationOverride}=props;
   const navigation=useMemo<Navigation>(()=>landscape
-    ?navigationOverride??sheepNavigation(landscape,.72*config.scale)
-    :navigationOverride,[landscape,config.scale,navigationOverride]),shadow=useMemo(plantShadow,[]),{invalidate}=useThree();
+    ?navigationOverride??sheepNavigation(landscape,.72*scale)
+    :navigationOverride,[landscape,scale,navigationOverride]),shadow=useMemo(plantShadow,[]),{invalidate}=useThree();
   const profile=config.relicId?catalogSheepProfiles[config.relicId]:null;
   const cue=storyCue??reaction?.story;
   const story=cue?.id===config.relicId?cue:undefined;
@@ -54,17 +55,17 @@ export default function WalkingSheep(props:NavigationProps&{
   const hovered=useRef(false);
   const dragged=useRef(false);
   useEffect(()=>()=>drag.current?.finish(),[]);
-  const clearance=config.relicId?Math.max(.45,config.scale*1.18):.78;
+  const clearance=config.relicId?Math.max(.45,scale*1.18):.78;
 
   useEffect(()=>{
-    const id=config.relicId,object=root.current;
-    if(!id||!object||!sheepObjects)return;
-    sheepObjects.set(id,{object,scale:config.scale});
+    const id=config.relicId,object=root.current,model=body.current;
+    if(!id||!object||!model||!sheepObjects)return;
+    sheepObjects.set(id,{object,body:model,scale});
     invalidate();
     return ()=>{
       if(sheepObjects.get(id)?.object===object)sheepObjects.delete(id);
     };
-  },[config.relicId,config.scale,invalidate,sheepObjects]);
+  },[config.relicId,scale,invalidate,sheepObjects]);
 
   function showOutline(visible:boolean){
     body.current?.traverse(object=>{
@@ -76,7 +77,7 @@ export default function WalkingSheep(props:NavigationProps&{
     if(!config.relicId)return;
     explorer?.meet(config.relicId);
     if(story)story.open();
-    else greetSheep(config.relicId);
+    else explorer?.openArchive(config.relicId);
   }
   useEffect(()=>{
     body.current?.traverse(object=>{
@@ -154,7 +155,7 @@ export default function WalkingSheep(props:NavigationProps&{
   useFrame(({camera,gl,events},delta)=>{
     const marker=storyButton.current;
     if(marker&&camera instanceof T.OrthographicCamera){
-      const pixels=Math.round(T.MathUtils.clamp(30*Math.sqrt(camera.zoom/60*config.scale/.65),24,46));
+      const pixels=Math.round(T.MathUtils.clamp(30*Math.sqrt(camera.zoom/60*scale/.65),24,46));
       const size=`${pixels}px`;
       if(marker.style.getPropertyValue('--story-question-size')!==size)marker.style.setProperty('--story-question-size',size);
     }
@@ -184,7 +185,7 @@ export default function WalkingSheep(props:NavigationProps&{
           else{s.target=null;s.wait=.7;}
         }
       }
-      s.phase=(s.phase+distanceWalked*Math.PI*2/(.54*config.scale))%(Math.PI*2);
+      s.phase=(s.phase+distanceWalked*Math.PI*2/(.54*scale))%(Math.PI*2);
     }
     actors.set(config.id,[s.x,s.z]);
     const strength=T.MathUtils.damp(gait.y,distanceWalked>0?1:0,14,dt);
@@ -201,7 +202,7 @@ export default function WalkingSheep(props:NavigationProps&{
     b.position.y=(1-Math.cos(s.phase*4))*.0025*strength;b.rotation.z=Math.sin(s.phase)*.018*strength;
     legs.current?.children.forEach((leg,i)=>{
       const phase=s.phase+[Math.PI*.5,Math.PI*1.5,0,Math.PI][i];
-      const pose=gardenSheepLegPose({x:leg.position.x,z:leg.position.z,phase,walking:strength>.001,strength,stanceFraction:.76,scale:config.scale,yaw:s.yaw,rootX:s.x,rootZ:s.z,rootY:r.position.y,bob:b.position.y,roll:b.rotation.z,height:navigation.height});
+      const pose=gardenSheepLegPose({x:leg.position.x,z:leg.position.z,phase,walking:strength>.001,strength,stanceFraction:.76,scale,yaw:s.yaw,rootX:s.x,rootZ:s.z,rootY:r.position.y,bob:b.position.y,roll:b.rotation.z,height:navigation.height});
       leg.rotation.x=pose.angle;
       const [shin,hoof]=leg.children;
       shin.position.y=(gardenSheepRig.rootOverlap-pose.reach)/2;
@@ -212,18 +213,18 @@ export default function WalkingSheep(props:NavigationProps&{
   const fallbackSheep=<GardenSheep white={config.model==='white-enamel'||config.model==='blue-white'} legs={legs}
     finish={config.model==='celadon'?'celadon':config.model==='blue-white'?'porcelain':'enamel'}/>;
   return <group ref={root} name={`Sheep_${config.id}`} userData={{relicId:config.relicId}} position={[config.position[0],navigation.height(...config.position),config.position[1]]}>
-    {story&&<Html center position={[0,config.scale*((profile?.headHeight??1)+.34),0]}
+    {story&&<Html center position={[0,scale*((profile?.headHeight??1)+.34),0]}
       wrapperClass="sheep-story-marker" zIndexRange={[6,4]}>
       <button ref={storyButton} type="button" className="sheep-story-question sheep-question-bubble" title={`听${story.name}讲故事`}
         aria-label={`听${story.name}讲故事`} onPointerDown={event=>event.stopPropagation()}
         onClick={event=>{event.stopPropagation();openInteraction()}}>?</button>
     </Html>}
-    <mesh position={[0,.003,-.03]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[.65,.95]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>
+    <mesh position={[0,.003,-.03]} rotation={[-Math.PI/2,0,0]} scale={sceneSheepScale}><planeGeometry args={[.65,.95]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>
     {highlighted&&<mesh position={[0,.035,0]} rotation={[-Math.PI/2,0,0]} renderOrder={1}>
-      <ringGeometry args={[config.scale*.92,config.scale*1.05,48]}/>
+      <ringGeometry args={[scale*.92,scale*1.05,48]}/>
       <meshBasicMaterial color="#ffe08a" toneMapped={false}/>
     </mesh>}
-    <group ref={body} scale={config.scale} onPointerDown={beginDrag} onPointerMove={moveDrag}
+    <group ref={body} scale={scale} onPointerDown={beginDrag} onPointerMove={moveDrag}
       onPointerOver={event=>{
         if(event.nativeEvent.pointerType!=='mouse')return;
         event.stopPropagation();
@@ -237,7 +238,7 @@ export default function WalkingSheep(props:NavigationProps&{
         event.stopPropagation();
         if(!press.current.moved&&event.delta<=5)openInteraction();
       }}>
-      {config.relicId?<Suspense fallback={null}><ReferenceSheep id={config.relicId} gait={gait} fallback={fallbackSheep}/></Suspense>
+      {config.relicId?<Suspense fallback={null}><ReferenceSheep id={config.relicId} gait={gait} fallback={fallbackSheep} sceneFill/></Suspense>
         :fallbackSheep}
     </group>
   </group>;

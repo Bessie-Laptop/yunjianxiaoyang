@@ -379,23 +379,13 @@
   width: 100%;
   height: 100%;
 }
-.portal:has(.relic-opening[data-opening="clouds"][data-revealing="true"]) .world-map-explorer-fullscreen {
-  animation: cloud-opening-map-in var(--map-arrival-time, .75s) ease-in-out both;
-}
 @keyframes cloud-opening-blend-out {
   from { opacity: 1; }
   to { opacity: 0; }
-}
-@keyframes cloud-opening-map-in {
-  from { opacity: .55; }
-  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .relic-opening, .relic-opening[data-opening="clouds"] { --relic-reveal-time: .2s; }
   .relic-opening[data-revealing="true"] .relic-opening-cloud-gate g { animation: none; }
-  .portal:has(.relic-opening[data-opening="clouds"][data-revealing="true"]) .world-map-explorer-fullscreen {
-    animation-duration: .2s;
-  }
   @keyframes relic-opening-reveal { from { opacity: 1; } to { opacity: 0; } }
 }

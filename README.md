@@ -30,7 +30,7 @@ node --test --test-isolation=none tests/*.test.mjs
 
 | 地址 | 内容 |
 | --- | --- |
-| `/` | 首页：剪影漂浮 + 主标题 + "开启云间小旅程" |
+| `/` 或 `?tab=intro` | 羊羊剪影首页，点击「开启云间小旅程」进入世界地图 |
 | `?tab=discover` | 吉羊图鉴；可加 `&relic=rX` 直接打开某件文物档案 |
 | `?tab=worlds` | 羊羊世界（3D 小岛地图） |
 | `?tab=create` | 陶艺羊羊工坊 |

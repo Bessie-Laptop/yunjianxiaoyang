@@ -12,6 +12,7 @@ type Orbit={
   removeEventListener:(type:'change',listener:()=>void)=>void;
 };
 type View={position:Vector3;target:Vector3;zoom:number};
+const defaultOverviewZoom=1.04;
 
 export default function useSceneCloseupCamera(
   viewKey:object|string|null, reset:number, target:Vector3, overviewOffset:Vector3, fit:readonly number[],
@@ -67,7 +68,7 @@ export default function useSceneCloseupCamera(
     }else{
       camera.position.copy(target).add(overviewOffset);
       orbit.target.copy(target);
-      camera.zoom=Math.min(size.width/fit[0],size.height/fit[1]);
+      camera.zoom=Math.min(size.width/fit[0],size.height/fit[1])*defaultOverviewZoom;
     }
 
     camera.updateProjectionMatrix();

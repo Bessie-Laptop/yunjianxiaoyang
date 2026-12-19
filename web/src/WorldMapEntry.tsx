@@ -16,12 +16,12 @@ function MapError({onReady}:{onReady?:()=>void}){
   </div>;
 }
 
-export default function WorldMapEntry({current,onReturn,onReady,arrival,fullscreen=false}:{
-  current?:string;onReturn?:()=>void;onReady?:()=>void;fullscreen?:boolean;arrival?:MapArrival;
+export default function WorldMapEntry({showProgress,onReady,arrival}:{
+  showProgress:boolean;onReady?:()=>void;arrival?:MapArrival;
 }){
   return <MapLoadBoundary fallback={<MapError onReady={onReady}/>}>
     <Suspense fallback={null}>
-      <SheepWorldMap current={current} onReturn={onReturn} fullscreen={fullscreen} onReady={onReady} arrival={arrival}/>
+      <SheepWorldMap showProgress={showProgress} onReady={onReady} arrival={arrival}/>
     </Suspense>
   </MapLoadBoundary>;
 }

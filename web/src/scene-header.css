@@ -10,7 +10,7 @@
   position: relative;
   z-index: 7;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px 14px;
   width: 100%;
@@ -28,15 +28,7 @@
   --header-button-font-size: clamp(13px, 1.5vw, 15px);
   --header-button-padding-block: 6px;
 }
-.scene-header > :is(.scene-library-actions, .site-home-link) { translate: 0 4px; }
-.scene-header > .site-home-link {
-  --home-button-diameter: calc(1lh + 2 * var(--header-button-padding-block) + 2px);
-  width: var(--home-button-diameter);
-  height: var(--home-button-diameter);
-  font-size: var(--header-button-font-size);
-  line-height: 1.35;
-  justify-self: end;
-}
+.scene-header > .scene-library-actions { translate: 0 4px; }
 
 .scene-progress-menu { position: relative; }
 .scene-clearance-progress {
@@ -68,7 +60,7 @@
   gap: 6px;
   justify-self: end;
 }
-.scene-header .scene-library-actions button {
+.scene-header .scene-library-actions :is(button, a) {
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -76,12 +68,13 @@
   color: var(--ink);
   font: 600 var(--header-button-font-size)/1.35 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
 }
 .scene-header .scene-clearance-progress button { padding: 4px 9px; font-size: 13px; }
-.scene-header .scene-library-actions > button,
+.scene-header .scene-library-actions > :is(button, a),
 .scene-header .scene-progress-menu > button { padding-block: var(--header-button-padding-block); border-color: transparent; }
-.scene-header .scene-library-actions button:is(:hover, :focus-visible) { background: var(--panel); }
+.scene-header .scene-library-actions :is(button, a):is(:hover, :focus-visible) { background: var(--panel); }
 .scene-header .scene-library-actions > button[aria-expanded="true"],
 .scene-header .scene-progress-menu > button[aria-expanded="true"] {
   border-color: var(--accent);
@@ -113,14 +106,13 @@
     gap: 7px 9px;
     padding-block: 8px;
   }
-  .scene-header > .site-home-link { grid-area: 1 / 2; }
   .scene-header .scene-library-actions { grid-area: 2 / 1 / 3 / -1; justify-self: stretch; justify-content: flex-end; }
-  .scene-header .scene-library-actions > button,
+  .scene-header .scene-library-actions > :is(button, a),
   .scene-header .scene-progress-menu > button { padding-inline: 8px; }
 }
 @container scene (max-width: 350px) {
   .scene-header { --header-button-font-size: 12px; }
   .scene-header .scene-library-actions { gap: 4px; }
-  .scene-header .scene-library-actions > button,
+  .scene-header .scene-library-actions > :is(button, a),
   .scene-header .scene-progress-menu > button { padding-inline: 6px; }
 }

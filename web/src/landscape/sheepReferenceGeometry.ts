@@ -1,12 +1,12 @@
 import * as T from 'three';
 import {catalogSheepProfiles,type RelicSheepId} from './catalogSheepProfiles';
+import {fitSheepOrthographicViews,type SheepViews} from './sheepOrthographicViews';
 
 const facesRight=new Set<RelicSheepId>(['r5','r6','r13','r27','r28']);
 const stoneMeadowSheep=new Set<RelicSheepId>(['r21','r22','r23','r24','r25','r26','r27','r28']);
 const turnedHeads:Partial<Record<RelicSheepId,{pivot:number;left:number;right:number;collar:number}>>={
   r11:{pivot:.295,left:0,right:.59,collar:.43},
   r16:{pivot:.243,left:0,right:.486,collar:.40},
-  r13:{pivot:.735,left:.47,right:1,collar:.51},
 };
 const eyeLevels=[
   .77,.82,.89,.81,.85,.89,.87,.84,.83,.74,.73,.86,.82,.76,.84,
@@ -16,19 +16,19 @@ type HornProfile={center:number;height:number;length:number;rise:number;spread:n
 // Horn silhouettes sit behind the muzzle. Locations are measured in the
 // forward-facing profile after correcting the head orientation.
 const hornProfiles:Partial<Record<RelicSheepId,HornProfile>>={
-  r0:{center:.72,height:.82,length:.19,rise:.20,spread:.25,curve:[
-    [.746,.795,.064,.066],[.719,.861,.134,.076],[.650,.902,.188,.078],
-    [.580,.888,.213,.073],[.539,.825,.228,.064],[.553,.759,.223,.055],
-    [.627,.706,.208,.044],[.674,.752,.190,.036],[.657,.801,.178,.024],
+  r0:{center:.72,height:.80,length:.19,rise:.17,spread:.24,curve:[
+    [.755,.785,.081,.071],[.733,.826,.145,.086],[.669,.859,.188,.086],
+    [.592,.847,.217,.078],[.550,.791,.241,.068],[.568,.727,.244,.058],
+    [.632,.697,.235,.049],[.684,.728,.220,.038],[.664,.774,.208,.023],
   ]},
-  r1:{center:.76,height:.83,length:.15,rise:.17,spread:.21,curve:[
-    [.79,.835,.058,.060],[.765,.91,.113,.071],[.71,.94,.158,.068],
-    [.646,.909,.186,.062],[.605,.846,.194,.053],[.633,.784,.182,.044],
-    [.686,.769,.163,.036],[.710,.813,.150,.025],
+  r1:{center:.76,height:.83,length:.15,rise:.17,spread:.24,curve:[
+    [.79,.816,.072,.064],[.765,.89,.134,.078],[.71,.928,.183,.078],
+    [.645,.899,.221,.073],[.605,.833,.243,.061],[.634,.768,.244,.051],
+    [.692,.762,.231,.041],[.717,.809,.216,.029],[.693,.838,.204,.019],
   ]},
   r2:{center:.80,height:.86,length:.095,rise:.075,spread:.16,curve:[
-    [.765,.913,.085,.041],[.716,.938,.125,.048],[.670,.954,.157,.050],
-    [.628,.946,.170,.046],[.608,.915,.176,.036],[.625,.887,.169,.017],
+    [.78,.894,.070,.043],[.747,.926,.117,.046],[.696,.943,.158,.047],
+    [.646,.935,.188,.043],[.617,.905,.199,.035],[.637,.876,.192,.019],
   ]},
   r3:{center:.73,height:.85,length:.13,rise:.15,spread:.17},
   r4:{center:.77,height:.86,length:.16,rise:.15,spread:.22},
@@ -54,7 +54,11 @@ const hornProfiles:Partial<Record<RelicSheepId,HornProfile>>={
     [.612,.875,.229,.020],
   ]},
   r15:{center:.74,height:.85,length:.15,rise:.16,spread:.18},
-  r16:{center:.75,height:.86,length:.22,rise:.19,spread:.24},
+  r16:{center:.75,height:.86,length:.18,rise:.16,spread:.25,curve:[
+    [.789,.824,.063,.047],[.766,.888,.116,.054],[.706,.934,.185,.056],
+    [.637,.924,.235,.053],[.600,.871,.264,.047],[.615,.805,.272,.040],
+    [.672,.774,.260,.033],[.704,.819,.246,.026],[.683,.850,.233,.016],
+  ]},
   r17:{center:.77,height:.85,length:.14,rise:.16,spread:.19},
   r18:{center:.77,height:.86,length:.13,rise:.16,spread:.19},
   r19:{center:.75,height:.75,length:.17,rise:.24,spread:.22},
@@ -62,9 +66,39 @@ const hornProfiles:Partial<Record<RelicSheepId,HornProfile>>={
   r21:{center:.77,height:.86,length:.13,rise:.15,spread:.16},
   r22:{center:.77,height:.82,length:.16,rise:.20,spread:.18},
   r23:{center:.75,height:.84,length:.14,rise:.17,spread:.16},
-  r26:{center:.77,height:.85,length:.12,rise:.13,spread:.16},
   r28:{center:.77,height:.81,length:.16,rise:.21,spread:.18},
 };
+type LegFit={
+  rear:readonly [hip:number,knee:number,hoof:number];
+  front:readonly [hip:number,knee:number,hoof:number];
+  spread:number; hipHeight:number; kneeHeight:number;
+  thigh:number; ankle:number; hoof:number;
+};
+type ShapeFit={depth:number;forehead:number;muzzle:number;legs?:LegFit};
+const shapeFits:Partial<Record<RelicSheepId,ShapeFit>>={
+  r0:{depth:.80,forehead:1.08,muzzle:1.05,legs:{
+    rear:[.23,.23,.23],front:[.71,.71,.71],spread:.186,hipHeight:.34,kneeHeight:.15,
+    thigh:.109,ankle:.082,hoof:.084,
+  }},
+  r1:{depth:.76,forehead:1.03,muzzle:1.07,legs:{
+    rear:[.215,.219,.21],front:[.705,.718,.73],spread:.167,hipHeight:.38,kneeHeight:.17,
+    thigh:.090,ankle:.058,hoof:.067,
+  }},
+  r2:{depth:.74,forehead:.96,muzzle:1.07,legs:{
+    rear:[.232,.19,.22],front:[.715,.706,.71],spread:.138,hipHeight:.38,kneeHeight:.19,
+    thigh:.075,ankle:.046,hoof:.052,
+  }},
+  r16:{depth:.74,forehead:1,muzzle:1},
+  r25:{depth:.76,forehead:1.18,muzzle:1.15,legs:{
+    rear:[.239,.212,.236],front:[.708,.718,.744],spread:.158,hipHeight:.41,kneeHeight:.19,
+    thigh:.093,ankle:.055,hoof:.064,
+  }},
+  r26:{depth:.82,forehead:1.21,muzzle:1.17,legs:{
+    rear:[.22,.208,.213],front:[.714,.723,.735],spread:.155,hipHeight:.32,kneeHeight:.16,
+    thigh:.107,ankle:.073,hoof:.082,
+  }},
+};
+const defaultModelDepth=.7614*.85;
 const corners=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]];
 const edges=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
 
@@ -231,7 +265,7 @@ function toeSpans(mask:Uint8Array,width:number,rows:number){
   return spans;
 }
 
-function volumeGeometry(field:Float32Array,nx:number,ny:number,nz:number,spacing:number,flip:boolean){
+function volumeGeometry(field:Float32Array,nx:number,ny:number,nz:number,spacing:number,flip:boolean,depth:number){
   const index=(x:number,y:number,z:number)=>x+nx*(y+ny*z);
   const cells=new Int32Array(field.length).fill(-1);
   const vertices:number[]=[],uvs:number[]=[],indices:number[]=[];
@@ -258,8 +292,7 @@ function volumeGeometry(field:Float32Array,nx:number,ny:number,nz:number,spacing
     }
     const py=y+sy/crossings,pz=z+sz/crossings;
     cells[origin]=vertices.length/3;
-    // Narrow the whole surface about the centerline so the skull, horns and body stay joined.
-    vertices.push((x+sx/crossings-midX)*spacing*.7614*.85,(py-1.5)*spacing,(pz-midZ)*spacing);
+    vertices.push((x+sx/crossings-midX)*spacing*depth,(py-1.5)*spacing,(pz-midZ)*spacing);
     const u=T.MathUtils.clamp((pz-1.5)/(nz-4),0,1);
     uvs.push(flip?1-u:u,T.MathUtils.clamp((py-1.5)/(ny-4),0,1));
   }
@@ -306,6 +339,35 @@ function addHornSegment(volume:Volume,from:Point,to:Point,startRadius:number,end
     const distance=Math.hypot(px-t*dx,py-t*dy,pz-t*dz);
     const i=x+nx*(y+ny*z);
     field[i]=Math.max(field[i],T.MathUtils.lerp(startRadius,endRadius,t)-distance);
+  }
+}
+
+function fitLegs(volume:Volume,columns:number,rows:number,fit:LegFit){
+  const {field,nx,ny,nz,spacing}=volume;
+  const legs=new Float32Array(field.length).fill(-spacing*4);
+  const legVolume={...volume,field:legs};
+  const z=(along:number)=>(along*columns+1.5)*spacing;
+  for(const side of [-1,1])for(const [hip,knee,hoof] of [fit.rear,fit.front]){
+    const stride=side*fit.hoof*.58*(hip<.5?-1:1);
+    const shoulder:Point=[side*fit.spread*.86,(fit.hipHeight*rows+1.5)*spacing,z(hip)];
+    const joint:Point=[side*fit.spread,(fit.kneeHeight*rows+1.5)*spacing,z(knee+stride*.55)];
+    const foot:Point=[side*fit.spread,fit.hoof*.70+1.5*spacing,z(hoof+stride)];
+    const toe:Point=[foot[0],foot[1],foot[2]+fit.hoof*.33];
+    addHornSegment(legVolume,shoulder,joint,fit.thigh,fit.ankle*1.13);
+    addHornSegment(legVolume,joint,foot,fit.ankle*1.13,fit.ankle);
+    addHornSegment(legVolume,foot,toe,fit.ankle,fit.hoof*.88);
+  }
+  const joinTop=fit.hipHeight;
+  const joinBottom=joinTop-.10;
+  for(let y=1;y<ny-1;y++){
+    const up=(y-1.5)/rows;
+    if(up>joinTop)break;
+    const keepOriginal=T.MathUtils.smoothstep(up,joinBottom,joinTop);
+    for(let z=1;z<nz-1;z++)for(let x=1;x<nx-1;x++){
+      const i=x+nx*(y+ny*z);
+      const fitted=Math.min(legs[i],(y-1.5)*spacing);
+      field[i]=T.MathUtils.lerp(fitted,field[i],keepOriginal);
+    }
   }
 }
 
@@ -426,12 +488,15 @@ function sculptThreeJadeRams(volume:Volume,columns:number,rows:number){
   }
 }
 
-export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|ImageBitmap){
+export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|ImageBitmap,views?:SheepViews){
   const profile=catalogSheepProfiles[id],resting='resting' in profile;
+  const fit=shapeFits[id];
+  const depth=fit?.depth??defaultModelDepth;
   const bronzeHead=profile.finish==='bronze';
   const crop=cropReference(id,image),flip=!facesRight.has(id);
   const longest=Math.max(crop.width,crop.height);
-  const columns=Math.round(crop.width/longest*92),rows=Math.round(crop.height/longest*92);
+  const resolution=fit?104:92;
+  const columns=Math.round(crop.width/longest*resolution),rows=Math.round(crop.height/longest*resolution);
   const {mask,width:nz,height:ny}=maskReference(crop,columns,rows,flip);
   const distance=contourDistances(mask,nz,ny);
   const modelHeight=resting?Math.max(.67,profile.headHeight-.08):profile.headHeight+.27;
@@ -462,7 +527,7 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
   const skullRise=resting?.175:.19;
   const skullCenter=horns?horns.center+horns.length*.36:.85;
   const skullLength=horns?Math.max(.112,horns.length*.85):.125;
-  const skullWidth=horns?Math.max(.121,Math.min(.155,horns.spread*.69)):.116;
+  const skullWidth=(horns?Math.max(.121,Math.min(.155,horns.spread*.69)):.116)*(fit?.forehead??1);
   const smoothNeck=stoneMeadowSheep.has(id);
   const thickerStoneNeck=id==='r22'||id==='r28';
 
@@ -473,7 +538,7 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
       *T.MathUtils.smoothstep(across,.43,.74);
     const body=Math.exp(-(Math.abs((across-.40)/.43)**3)-(Math.abs((up-(resting?.42:.50))/.37)**3));
     const rounding=Math.sqrt(T.MathUtils.clamp(distance[i]/T.MathUtils.lerp(7.5,3.5,headZone),0,1));
-    const muzzle=.105+.025*T.MathUtils.smoothstep(up,eyeLevel-.15,eyeLevel);
+    const muzzle=(.105+.025*T.MathUtils.smoothstep(up,eyeLevel-.15,eyeLevel))*(fit?.muzzle??1);
     const torsoFullness=.18
       *T.MathUtils.smoothstep(across,.12,.39)
       *(1-T.MathUtils.smoothstep(across,.48,.72))
@@ -492,7 +557,8 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
     const half=T.MathUtils.lerp(shoulderDepth,muzzle,neckBlend)*rounding*neckScale;
     // Replace the rear horn silhouette with swept geometry instead of
     // extruding it through the center of the head.
-    const behindHead=horns?1-T.MathUtils.smoothstep(across,skullCenter-skullLength*.8,skullCenter-skullLength*.25):0;
+    // The reclining clay sheep has a continuous crown with relief horns.
+    const behindHead=horns&&id!=='r23'?1-T.MathUtils.smoothstep(across,skullCenter-skullLength*.8,skullCenter-skullLength*.25):0;
     const aboveNeck=horns?T.MathUtils.smoothstep(up,horns.height-horns.rise*.92,horns.height-horns.rise*.42):0;
     const napeBlend=smoothNeck||restoreOriginal?0:T.MathUtils.smoothstep(across,.49,.64)
       *(1-T.MathUtils.smoothstep(across,.70,.80))
@@ -502,7 +568,9 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
       ?T.MathUtils.smoothstep(across,.76,.93)*T.MathUtils.smoothstep(up,.53,.66)
         *(1-T.MathUtils.smoothstep(up,.70,.79))
       :0;
-    const silhouetteDepth=T.MathUtils.lerp(half*(1-.18*napeBlend),-spacing,behindHead*aboveNeck);
+    const clayHead=id==='r23'?T.MathUtils.smoothstep(up,.53,.65)*T.MathUtils.smoothstep(across,.58,.76):0;
+    const headDepth=T.MathUtils.lerp(half,.154*Math.sqrt(T.MathUtils.clamp(distance[i]/2.7,0,1)),clayHead);
+    const silhouetteDepth=T.MathUtils.lerp(headDepth*(1-.18*napeBlend),-spacing,behindHead*aboveNeck);
     const joins=resting?1:T.MathUtils.smoothstep(up,.22,.36);
     const hoofDistance=Math.min(...pairedHooves.map(hoof=>Math.abs(hoof-z)))*spacing;
     const legBlend=T.MathUtils.smoothstep(up,.22,smoothNeck||id==='r9'?.39:.32);
@@ -566,20 +634,23 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
     }
   }
   if(id==='r11')sculptThreeJadeRams({field,nx,ny,nz,spacing},columns,rows);
+  const volume={field,nx,ny,nz,spacing};
+  if(fit?.legs)fitLegs(volume,columns,rows,fit.legs);
 
   if(id==='r16'){
     // Build a standing model from the card's proportions. The reference's
     // lifted legs and turned head are pose choices, so model the neutral stance.
     const forms=[
-      [.445,.483,.2482,.338,.19,0],
-      [.255,.494,.23715,.218,.188,-.09],
-      [.681,.466,.1921,.158,.187,-.16],
-      [.731,.627,.155,.105,.185,-.16],
-      [.778,.813,.148,.115,.110,0],
-      [.850,.776,.124,.105,.079,-.12],
-      [.914,.788,.105,.058,.062,-.16],
-      [.103,.548,.053,.058,.028,-.35],
-      [.057,.575,.036,.036,.038,-.48],
+      [.430,.480,.245,.337,.178,0],
+      [.233,.496,.226,.202,.174,-.10],
+      [.663,.487,.205,.173,.191,-.15],
+      [.720,.604,.153,.123,.177,-.43],
+      [.759,.698,.120,.094,.150,-.30],
+      [.801,.784,.125,.098,.102,.10],
+      [.858,.751,.098,.105,.070,.38],
+      [.929,.706,.066,.060,.044,.37],
+      [.104,.548,.054,.063,.033,-.35],
+      [.060,.580,.038,.036,.035,-.48],
     ] as const;
     const length=columns*spacing;
     field.fill(-spacing*3);
@@ -595,15 +666,15 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
       }
       field[x+nx*(y+ny*z)]=shape;
     }
-    const volume={field,nx,ny,nz,spacing};
     for(const side of [-1,1])for(const [hip,knee,foot] of [[.238,.216,.206],[.683,.686,.693]]){
+      const stride=side*(hip<.5?-.032:.034);
       const upper:Point=[side*.159,.397*modelHeight,(hip*columns+1.5)*spacing];
-      const middle:Point=[side*.151,.203*modelHeight,(knee*columns+1.5)*spacing];
-      const hoof:Point=[side*.153,.054+1.5*spacing,(foot*columns+1.5)*spacing];
+      const middle:Point=[side*.151,.203*modelHeight,((knee+stride*.55)*columns+1.5)*spacing];
+      const hoof:Point=[side*.153,.054+1.5*spacing,((foot+stride)*columns+1.5)*spacing];
       const toe:Point=[hoof[0],hoof[1],hoof[2]+.038];
-      addHornSegment(volume,upper,middle,.093,.054);
-      addHornSegment(volume,middle,hoof,.054,.051);
-      addHornSegment(volume,hoof,toe,.053,.049);
+      addHornSegment(volume,upper,middle,.094,.050);
+      addHornSegment(volume,middle,hoof,.050,.043);
+      addHornSegment(volume,hoof,toe,.046,.045);
     }
   }
 
@@ -637,7 +708,7 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
     }
   }
 
-  if(restoreOriginal&&horns&&id!=='r11'&&id!=='r16'){
+  if(restoreOriginal&&horns&&id!=='r11'&&id!=='r13'&&id!=='r16'){
     const jadeNape=profile.finish==='jade';
     const [start,end]=id==='r0'?[.27,.62]:id==='r1'?[.49,.68]:id==='r2'?[.53,.74]
       :id==='r9'?[.61,.80]
@@ -674,20 +745,36 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
     }
   }
 
+  if(id==='r0'){
+    // Use a symmetric vessel belly beneath the sculpted neck and head.
+    for(let z=1;z<nz-1;z++)for(let y=1;y<ny-1;y++){
+      const along=(z-1.5)/columns,up=(y-1.5)/rows;
+      const blend=T.MathUtils.smoothstep(up,.18,.32)
+        *(1-T.MathUtils.smoothstep(up,.64,.76)*T.MathUtils.smoothstep(along,.57,.76));
+      for(let x=1;x<nx-1;x++){
+        const cross=(x-(nx-1)/2)*spacing;
+        const shape=Math.abs(cross/.372)**2
+          +Math.abs((up-.438)/.246)**3+Math.abs((along-.445)/.445)**3;
+        const i=x+nx*(y+ny*z);
+        field[i]=T.MathUtils.lerp(field[i],.18*(1-shape),blend);
+      }
+    }
+  }
+
   if(id==='r0'||id==='r2'){
     // Replace the card extrusion around the head, including its baked-in ear and horn silhouette.
     const forms=id==='r0'?[
-      [.715,.628,.153,.128,.131,-.14],
-      [.714,.739,.164,.119,.116,.12],
-      [.796,.698,.153,.128,.099,.34],
-      [.904,.661,.119,.087,.065,.29],
-      [.896,.622,.112,.083,.036,.08],
+      [.707,.627,.172,.141,.139,-.16],
+      [.721,.738,.178,.122,.110,.12],
+      [.814,.693,.158,.126,.093,.33],
+      [.920,.652,.122,.076,.057,.24],
+      [.898,.615,.121,.082,.031,.08],
     ] as const:[
-      [.747,.706,.115,.100,.155,-.10],
-      [.755,.848,.142,.121,.113,0],
-      [.831,.823,.131,.119,.075,.30],
-      [.925,.829,.097,.063,.048,.12],
-      [.906,.803,.092,.069,.028,-.05],
+      [.749,.699,.112,.101,.165,-.10],
+      [.759,.826,.136,.131,.101,0],
+      [.839,.802,.127,.126,.068,.15],
+      [.932,.785,.103,.064,.043,.17],
+      [.910,.761,.096,.069,.026,-.05],
     ] as const;
     for(let z=1;z<nz-1;z++)for(let y=1;y<ny-1;y++){
       const along=(z-1.5)/columns,up=(y-1.5)/rows;
@@ -759,7 +846,6 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
   }
 
   if(id==='r11'){
-    const volume={field,nx,ny,nz,spacing};
     const earZ=(.80*columns+1.5)*spacing;
     for(const side of [-1,1]){
       const root:Point=[side*.091,.785*modelHeight,earZ];
@@ -769,12 +855,11 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
       addHornSegment(volume,middle,tip,.036,.015);
     }
   }
-  const headWithoutHorns=id==='r0'||id==='r2'||id==='r11'||id==='r14'||id==='r16'?field.slice():null;
+  const headWithoutHorns=id==='r0'||id==='r1'||id==='r2'||id==='r11'||id==='r14'||id==='r16'?field.slice():null;
   if(horns){
     // The water dropper's actual horns hug the cheeks; its lid is absent
     // from the character silhouette and should contribute no back volume.
     const hornShape=id==='r4'?{center:.74,height:.82,length:.095,rise:.105,spread:.135}:horns;
-    const volume={field,nx,ny,nz,spacing};
     if(id==='r22'||id==='r28'){
       // The stone original has a broad, shallow spiral carved against each cheek.
       const center=id==='r28'?.625:.65;
@@ -804,13 +889,9 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
         const thickness=Math.min(.054,baseRadius*.31)*(id==='r18'?1.15:1);
         const centerY=Math.min(hornShape.height,(height-radius-thickness-spacing*2)/height);
         const centerZ=Math.min(hornShape.center,skullCenter-radius*.60/span);
-        const side=id==='r16'?.219:Math.max(skullWidth+.108,hornShape.spread*1.08);
-        const anchor=id==='r16'
-          ?[.775,.842,.055,thickness*.85] as const
-          :[skullCenter-.065,eyeLevel-.044,.028,thickness*.78] as const;
-        const root=id==='r16'
-          ?[.755,.866,.121,thickness] as const
-          :[skullCenter-.097,Math.min(eyeLevel+.094,.94),skullWidth*.73,thickness] as const;
+        const side=Math.max(skullWidth+.108,hornShape.spread*1.08);
+        const anchor=[skullCenter-.065,eyeLevel-.044,.028,thickness*.78] as const;
+        const root=[skullCenter-.097,Math.min(eyeLevel+.094,.94),skullWidth*.73,thickness] as const;
         const spiral=Array.from({length:27},(_,i)=>{
           const t=i/26,angle=1.04+t*Math.PI*2.43;
           const ring=radius*T.MathUtils.lerp(1,.12,t);
@@ -830,13 +911,25 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
 
   const bronzeHorns=id==='r2'?field.slice():null;
   if(id==='r2'){
-    const volume={field,nx,ny,nz,spacing};
     for(const side of [-1,1]){
       const root:Point=[side*.105,.851*modelHeight,(.742*columns+1.5)*spacing];
       const middle:Point=[side*.185,.846*modelHeight,(.671*columns+1.5)*spacing];
       const tip:Point=[side*.251,.867*modelHeight,(.601*columns+1.5)*spacing];
       addHornSegment(volume,root,middle,.038,.032);
       addHornSegment(volume,middle,tip,.032,.011);
+    }
+  }
+  if(id==='r16'||id==='r25'||id==='r26'){
+    // The illustrated ears turn down from the cheek, below the line of the horns.
+    const [along,up,rootWidth,tipWidth,drop]=id==='r16'?[.789,.795,.105,.232,.052]
+      :id==='r25'?[.807,.855,.112,.231,.072]
+      :[.773,.846,.102,.195,.095];
+    for(const side of [-1,1]){
+      const root:Point=[side*rootWidth,(up*rows+1.5)*spacing,(along*columns+1.5)*spacing];
+      const middle:Point=[side*(rootWidth+tipWidth)*.52,root[1]-drop*.37,root[2]-.027];
+      const tip:Point=[side*tipWidth,root[1]-drop,root[2]-(id==='r26'?.058:.048)];
+      addHornSegment(volume,root,middle,id==='r16'?.034:.050,id==='r16'?.029:.040);
+      addHornSegment(volume,middle,tip,id==='r16'?.029:.040,id==='r16'?.012:.016);
     }
   }
 
@@ -852,7 +945,7 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
     }
     [surface,filtered]=[filtered,surface];
   }
-  if(ceramicSheep){
+  if(ceramicSheep||fit){
     // A diagonally alternating voxel face makes two extracted sheets share an edge.
     // Resolve the weakest sample on each such face before building the mesh.
     const strides=[1,nx,nx*ny];
@@ -875,12 +968,12 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
     }
   }
   removeDetachedVolumes({field:surface,nx,ny,nz,spacing});
-  const geometry=volumeGeometry(surface,nx,ny,nz,spacing,flip);
+  const geometry=volumeGeometry(surface,nx,ny,nz,spacing,flip,depth);
   if(headWithoutHorns){
     const positions=geometry.attributes.position,uv=geometry.attributes.uv;
     const hornMask=bronzeHorns?new Float32Array(positions.count):null;
     for(let i=0;i<positions.count;i++){
-      const x=T.MathUtils.clamp(Math.round(positions.getX(i)/(spacing*.7614*.85)+(nx-1)/2),0,nx-1);
+      const x=T.MathUtils.clamp(Math.round(positions.getX(i)/(spacing*depth)+(nx-1)/2),0,nx-1);
       const y=T.MathUtils.clamp(Math.round(positions.getY(i)/spacing+1.5),0,ny-1);
       const z=T.MathUtils.clamp(Math.round(positions.getZ(i)/spacing+(nz-1)/2),0,nz-1);
       const sample=x+nx*(y+ny*z);
@@ -1094,5 +1187,21 @@ export function buildSheepReference(id:RelicSheepId,image:HTMLImageElement|Image
   const texture=new T.CanvasTexture(canvas);
   texture.colorSpace=T.SRGBColorSpace;
   texture.anisotropy=4;
-  return {geometry,texture,ends:endColors(crop,flip,profile.body),modelHeight};
+  const orthographic=views?fitSheepOrthographicViews(geometry,views,resting,id!=='r23'&&id!=='r0',id==='r0'?.30:1):undefined;
+  if(id==='r28'){
+    const positions=geometry.attributes.position;
+    const bodyLength=columns*spacing;
+    for(let i=0;i<positions.count;i++){
+      const z=positions.getZ(i);
+      const along=z/bodyLength+.5;
+      const rearward=Math.max(0,.66-along);
+      const bodyWeight=1-T.MathUtils.smoothstep(along,.47,.66);
+      positions.setZ(i,z-.11*bodyLength*rearward*bodyWeight);
+    }
+    positions.needsUpdate=true;
+    geometry.computeVertexNormals();
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
+  }
+  return {geometry,texture,ends:endColors(crop,flip,profile.body),modelHeight,orthographic};
 }

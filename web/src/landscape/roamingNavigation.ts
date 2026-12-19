@@ -56,5 +56,6 @@ const catalogSheepSize:Partial<Record<RelicSheepId,number>>={
   r2:1.0925, // 铜羊灯
   r21:.924, // 周芝岩款竹根雕羊
   r22:1.20, // 石羊（一）
+  r24:.782, // 陶幼龄羊
   r28:1.20, // 石羊（二）
 };

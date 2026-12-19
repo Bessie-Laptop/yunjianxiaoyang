@@ -15,3 +15,13 @@
 .base-study .creek-inspector button{padding:9px 13px;border:1px solid #dfe5d7;border-radius:25px;background:transparent;color:#72836b;font-size:10px}
 .base-study .creek-inspector button.active,.base-study .creek-inspector button:hover{background:#e3ebd9}
 @media(max-width:700px){.base-study .creek-inspector{top:28px;max-width:85%;width:264px}.base-study .creek-inspector summary{padding:10px;font-size:10px}}
+
+.base-study .creek-title p {
+  display: block;
+  color: var(--muted);
+}
+.base-study .creek-title i {
+  display: inline-block;
+  border-color: var(--line);
+  color: var(--muted);
+}

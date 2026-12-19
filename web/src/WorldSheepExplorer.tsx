@@ -1,7 +1,7 @@
-import {useCallback,useMemo,useState,type ReactNode} from 'react';
+import {useCallback,useMemo,useRef,useState,type ReactNode} from 'react';
 import catalog from './catalog.json';
 import {sheepArt} from './DiscoverCarousel';
-import {greetSheep} from './SheepDialogue';
+import SheepDialogue from './SheepDialogue';
 import {patternHuntProgress,useSheepChallenges} from './SheepChallenges';
 import MagnifierProgressBadge,{magnifierProgressLabel} from './MagnifierProgressBadge';
 import {sheepGuideTitle,useDiscoveries,worlds} from './worldProgress';
@@ -12,7 +12,9 @@ import './world-sheep-explorer.css';
 export default function WorldSheepExplorer({scene,children}:{scene:string;children:ReactNode}){
   const category=worlds.find(([id])=>id===scene)?.[2];
   const sheep=catalog.filter(relic=>relic.group===category);
-  const [open,setOpen]=useState(true);
+  const sceneViewport=useRef<HTMLDivElement>(null);
+  const [archiveExpanded,setArchiveExpanded]=useState(false);
+  const [archiveId,setArchiveId]=useState<RelicSheepId|null>(null);
   const [selected,setSelected]=useState<RelicSheepId|null>(null);
   const [storyFocus,setStoryFocus]=useState<RelicSheepId|null>(null);
   const focused=storyFocus??selected;
@@ -30,25 +32,41 @@ export default function WorldSheepExplorer({scene,children}:{scene:string;childr
     setSelected(null);
     setStoryFocus(null);
   },[]);
-  const context=useMemo(()=>({highlighted,focused,clearFocus,setStoryFocus,meet,sheepObjects}),[highlighted,focused,clearFocus,meet,sheepObjects]);
+  const openArchive=useCallback((id:RelicSheepId)=>{
+    setArchiveId(id);
+    setArchiveExpanded(true);
+  },[]);
+  function collapseArchive(){
+    setArchiveExpanded(false);
+    sceneViewport.current?.focus({preventScroll:true});
+  }
+  const context=useMemo(()=>({highlighted,focused,clearFocus,setStoryFocus,meet,openArchive,sheepObjects}),[highlighted,focused,clearFocus,meet,openArchive,sheepObjects]);
   const count=sheep.filter(relic=>found.includes(relic.id)).length;
 
   return <WorldSheepContext.Provider value={context}>
-    <div className="world-explorer" data-world={scene} data-roster-open={open}>
-      <div className="world-explorer-scene">{children}</div>
-      <button type="button" className="world-sheep-toggle" aria-controls="world-sheep-roster"
-        aria-expanded={open} aria-label={open?'收起羊羊世界':'展开羊羊世界'}
-        onClick={()=>setOpen(value=>!value)}><span aria-hidden="true"/></button>
-      <aside id="world-sheep-roster" className="world-sheep-roster" aria-labelledby="world-sheep-title" hidden={!open}>
-        <div className="world-sheep-roster-heading">
-          <h2 id="world-sheep-title">羊羊世界</h2>
-          <span aria-live="polite">{count} / {sheep.length}</span>
-        </div>
-        <p>点头像聚焦，再点恢复视角。与羊羊互动或在「{sheepGuideTitle}」翻卡可解锁档案。</p>
-        <ul>
+    <div className="world-explorer" data-world={scene}>
+      <div ref={sceneViewport} className="world-explorer-scene" tabIndex={-1}>{children}</div>
+      {archiveId&&<>
+        {archiveExpanded&&<button type="button" className="world-sheep-toggle" aria-controls="world-sheep-archive"
+          aria-expanded={true} aria-label="收起羊羊档案" onClick={collapseArchive}>
+          <span aria-hidden="true"/>
+        </button>}
+        <aside id="world-sheep-archive" className="world-sheep-archive-sidebar"
+          aria-label="羊羊档案" hidden={!archiveExpanded}>
+          <SheepDialogue key={archiveId} id={archiveId} scene={scene} onCollapse={collapseArchive}/>
+        </aside>
+      </>}
+      <aside id="world-sheep-roster" className="world-sheep-panel"
+        aria-labelledby="world-sheep-title" inert={archiveExpanded}>
+        <div className="world-sheep-list">
+          <div className="world-sheep-roster-heading">
+            <h2 id="world-sheep-title">羊羊世界</h2>
+            <span aria-live="polite">{count} / {sheep.length}</span>
+          </div>
+          <p>点头像聚焦，再点恢复视角。与羊羊互动或在「{sheepGuideTitle}」翻卡可解锁档案。</p>
+          <ul className="world-sheep-roster">
           {sheep.map(relic=>{
             const id=relic.id as RelicSheepId;
-            const unlocked=found.includes(id);
             const hunt=patternHuntProgress(id,progress.details);
             const answered=progress.answers.includes(id);
             const label=focused===id?`取消聚焦${relic.name}`:`聚焦${relic.name}`;
@@ -73,14 +91,10 @@ export default function WorldSheepExplorer({scene,children}:{scene:string;childr
                 </span>}
                 <span>{relic.name}</span>
               </button>
-              <button type="button" className="world-sheep-view" disabled={!unlocked}
-                aria-haspopup="dialog" aria-label={`${relic.name}${unlocked?' · 查看档案':' · 未解锁'}`}
-                onClick={()=>{setRecent(id);greetSheep(id)}}>
-                {unlocked?'查看':'未解锁'}
-              </button>
             </li>;
           })}
-        </ul>
+          </ul>
+        </div>
       </aside>
     </div>
   </WorldSheepContext.Provider>;

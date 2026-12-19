@@ -1,6 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
 import catalog from './catalog.json';
-import RoundClose from './RoundClose';
 import type {RelicSheepId} from './landscape/catalogSheepProfiles';
 import {sheepArt} from './DiscoverCarousel';
 import {patternHuntProgress,SheepQuestion,useSheepChallenges} from './SheepChallenges';
@@ -39,9 +38,6 @@ const introductions:Record<RelicSheepId,string>={
   r28:'你也遇到我的双胞胎了吗？如果它和我一样跪卧着，身上还刻着圆圈羊毛，那就是它啦～',
 };
 
-const dialogueEvent='sheep:dialogue';
-const idCardFill=0.84;
-const idCardMaxScale=1.01;
 const profiles:Record<RelicSheepId,readonly [period:string,appearance:string]>={
   r0:['商','大口宽肩，尊肩排着三只卷角羊首。'],
   r1:['档案未注明','方身四足、双立耳，饰雷纹和乳钉纹。'],
@@ -74,64 +70,20 @@ const profiles:Record<RelicSheepId,readonly [period:string,appearance:string]>={
   r28:['东汉（与石羊一为一对）','整石圆雕，跪卧侧卷角，身侧刻着同心圆羊毛纹。'],
 };
 
-export function greetSheep(id:RelicSheepId){
-  window.dispatchEvent(new CustomEvent(dialogueEvent,{detail:id}));
-}
-
-export default function SheepDialogue({scene}:{scene:string}){
-  const [id,setId]=useState<RelicSheepId|null>(null);
+export default function SheepDialogue({id,scene,onCollapse}:{id:RelicSheepId;scene:string;onCollapse:()=>void}){
   const {progress,record}=useSheepChallenges();
   const [showArchive,setShowArchive]=useState(false);
-  const dialog=useRef<HTMLDialogElement>(null);
-  const idFrame=useRef<HTMLDivElement>(null);
-  const idContent=useRef<HTMLDivElement>(null);
+  const firstTab=useRef<HTMLButtonElement>(null);
   const relic=catalog.find(item=>item.id===id);
   useEffect(()=>{
-    function greet(event:Event){
-      setShowArchive(false);
-      setId((event as CustomEvent<RelicSheepId>).detail);
-    }
-    window.addEventListener(dialogueEvent,greet);
-    return ()=>window.removeEventListener(dialogueEvent,greet);
+    firstTab.current?.focus({preventScroll:true});
   },[]);
-  useEffect(()=>{
-    if(id&&!dialog.current?.open)dialog.current?.showModal();
-  },[id]);
-  useEffect(()=>{
-    const frame=idFrame.current;
-    const content=idContent.current;
-    const panel=frame?.parentElement;
-    if(!frame||!content||!panel||showArchive)return;
-    function fit(){
-      if(!frame||!content||!panel||!content.offsetWidth||!content.offsetHeight)return;
-      const style=getComputedStyle(frame);
-      const insetsX=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)
-        +parseFloat(style.borderLeftWidth)+parseFloat(style.borderRightWidth);
-      const insetsY=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)
-        +parseFloat(style.borderTopWidth)+parseFloat(style.borderBottomWidth);
-      const panelStyle=getComputedStyle(panel);
-      const availWidth=panel.clientWidth-parseFloat(panelStyle.paddingLeft)-parseFloat(panelStyle.paddingRight);
-      const availHeight=panel.clientHeight-parseFloat(panelStyle.paddingTop)-parseFloat(panelStyle.paddingBottom);
-      const scale=Math.min(idCardMaxScale,(availWidth*idCardFill-insetsX)/content.offsetWidth,(availHeight*idCardFill-insetsY)/content.offsetHeight);
-      if(scale<=0)return;
-      content.style.setProperty('--sheep-id-scale',String(scale));
-      frame.style.setProperty('--sheep-id-frame-width',`${content.offsetWidth*scale+insetsX}px`);
-      frame.style.setProperty('--sheep-id-frame-height',`${content.offsetHeight*scale+insetsY}px`);
-    }
-    const observer=new ResizeObserver(fit);
-    observer.observe(panel);
-    observer.observe(content);
-    fit();
-    return ()=>observer.disconnect();
-  },[id,showArchive]);
-  if(!id||!relic)return null;
+  if(!relic)return null;
   const hunt=patternHuntProgress(id,progress.details);
   const [period,appearance]=profiles[id];
-  return <dialog ref={dialog} className={`scene-sheep-dialog scene-framed-dialog${showArchive?'':' scene-sheep-id-dialog'}`}
-    data-archive-scene={scene} aria-label={relic.name}
-    onClose={event=>{if(event.target===event.currentTarget)setId(null)}}
-    onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close()}}>
-    <RoundClose onClick={()=>dialog.current?.close()} aria-label="关闭羊羊档案"/>
+  return <div className={`world-sheep-details scene-sheep-dialog scene-framed-dialog${showArchive?'':' scene-sheep-id-dialog'}`}
+    data-archive-scene={scene}
+    onKeyDown={event=>{if(event.key==='Escape')onCollapse()}}>
     <div className="sheep-dialog-tabs sheep-id-tabs" role="tablist" aria-label="羊羊档案"
       onKeyDown={event=>{
         if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
@@ -140,7 +92,7 @@ export default function SheepDialogue({scene}:{scene:string}){
         setShowArchive(next);
         event.currentTarget.querySelectorAll('button')[next?1:0]?.focus();
       }}>
-      <button type="button" role="tab" id="sheep-id-tab" aria-controls="sheep-id-panel"
+      <button ref={firstTab} type="button" role="tab" id="sheep-id-tab" aria-controls="sheep-id-panel"
         aria-selected={!showArchive} tabIndex={showArchive?-1:0} onClick={()=>setShowArchive(false)}>羊羊 ID</button>
       <button type="button" role="tab" id="sheep-archive-tab" aria-controls="sheep-archive-panel"
         aria-selected={showArchive} tabIndex={showArchive?0:-1} onClick={()=>setShowArchive(true)}>文物档案</button>
@@ -152,8 +104,7 @@ export default function SheepDialogue({scene}:{scene:string}){
     </article>
     <article id="sheep-id-panel" className="sheep-id-card" role="tabpanel" aria-labelledby="sheep-id-tab"
       hidden={showArchive} tabIndex={0}>
-      <div className="sheep-id-frame" ref={idFrame}>
-        <div className="sheep-id-composition" ref={idContent}>
+        <div className="sheep-id-composition">
           <div className="sheep-id-portrait-slot">
             <div className="sheep-id-portrait sheep-dialog-portrait sheep-dialog-media">
               <img src={sheepArt(id)} alt={relic.name+'的羊羊画像'} draggable={false}/>
@@ -178,7 +129,6 @@ export default function SheepDialogue({scene}:{scene:string}){
             </div>
           </div>
         </div>
-      </div>
     </article>
-  </dialog>;
+  </div>;
 }

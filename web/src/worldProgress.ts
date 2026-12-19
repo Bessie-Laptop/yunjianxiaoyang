@@ -15,7 +15,6 @@ const discoveriesKey='sheep-discoveries';
 const legacyMetSheepKey='sheep-met-in-world';
 const discoveriesChanged='sheep:discoveries';
 const relicIds=new Set(catalog.map(relic=>relic.id));
-export const sheepDiscoveryTotal=relicIds.size;
 
 export function unfinishedSheepRelics(completed:readonly string[]){
   const done=new Set(completed);

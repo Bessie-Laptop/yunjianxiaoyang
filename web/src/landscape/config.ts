@@ -95,7 +95,7 @@ export const gardenStudy:LandscapeConfig={
     {id:'shrub-23',position:[3.6,-2.45],radius:0.29,height:0.29,seed:321},
   ],
   lanterns:[{id:'entry-lantern',position:[-1.5,3.2],scale:.85},{id:'pond-lantern',position:[3.38,.7],scale:.78}],
-  sheep:[{id:'blue-enamel',model:'blue-enamel',relicId:'r20',position:[.45,2.65],scale:.59,speed:.29,seed:37},{id:'white-enamel',model:'white-enamel',relicId:'r19',position:[1.65,3.45],scale:.59,speed:.27,seed:91}],
+  sheep:[{id:'blue-enamel',model:'blue-enamel',relicId:'r20',position:[.45,2.65],scale:.59,speed:.29,seed:37},{id:'white-enamel',model:'white-enamel',relicId:'r19',position:[1.65,3.39],scale:.59,speed:.27,seed:91}],
   peonyBeds:[
     {id:'rear-corner-peonies',position:[-2.9,-3.35],leafColor:'#789253',plants:[
       {position:[-.28,.02],radius:.33,height:.5,color:'#f5e7ce',tilt:.22,azimuth:.7,seed:701},

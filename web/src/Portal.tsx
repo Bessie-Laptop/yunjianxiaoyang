@@ -1,5 +1,5 @@
 import {prefetchSceneSheep} from './sceneSheepImages';
-import SiteBrand,{HomeLink} from './SiteBrand';
+import SiteBrand from './SiteBrand';
 import {isChallengeComplete,patternHuntProgress,useSheepChallenges} from './SheepChallenges';
 import {viewEndingLetter} from './EndingLetter';
 import RoundClose from './RoundClose';
@@ -7,8 +7,8 @@ import Intro from './Intro';
 import RelicOpening from './RelicOpening';
 import CloudOpening from './CloudOpening';
 import WorldMapEntry from './WorldMapEntry';
+import MapMaterialBackdrop from './MapMaterialBackdrop';
 import {mapArrivalDuration} from './mapArrival';
-import MapCloudSurround from './MapCloudSurround';
 import HomeBackdrop from './HomeBackdrop';
 import {lazy,Suspense,useCallback,useEffect,useId,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import catalog from './catalog.json';
@@ -20,6 +20,13 @@ import {PatternLibrary,type Sticker} from './Patterns';
 import {discoveryCount,sheepGuideTitle,useDiscoveries,worlds} from './worldProgress';
 
 const groups=worlds.map(([, ,group])=>group);
+const mapIntroductions={
+  bronze:'在古墟里看三羊尊的羊首，也看看铜羊灯怎样把羊的身形做成灯具。',
+  jade:'沿着牧场的秋草寻访玉卧羊，再看青玉三羊开泰如何把三只羊雕在一起。',
+  ceramic:'穿过竹林与溪水，看看青釉羊的釉色和青花三羊纹碗上的蓝色纹样。',
+  stone:'在郊原里遇见石羊、陶卧羊和骨雕羊，看看不同材质怎样塑出羊的姿态。',
+  garden:'循着花影，细看掐丝珐琅双羊尊和乾隆款掐丝珐琅牧羊人笔架上的金线与釉色。',
+} satisfies Record<(typeof worlds)[number][0],string>;
 
 const Workshop=lazy(()=>import('./Workshop'));
 
@@ -47,7 +54,7 @@ export type SceneLibraryTab='discover'|'patterns';
 const titles=[sheepGuideTitle,'羊羊世界・云间漫游','陶艺羊羊工坊・塑新吉祥','我的收藏','纹样图鉴'];
 const descriptions=[
   '翻开一张卡片，让千百年前的小羊与你相遇。',
-  '五方小境，五种材质，收藏不同的吉祥。',
+  null,
   '从一只素坯开始，把你的心意捏成小羊。',
   '把亲手制作的小羊，好好珍藏起来。',
   '从一笔一画里，认识古人的巧思。',
@@ -66,16 +73,20 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
   const params=new URLSearchParams(location.search);
   const returningToWorlds=params.get('tab')==='worlds';
   const linkedRelic=!embedded&&params.get('tab')==='discover'?catalog.find(item=>item.id===params.get('relic')):undefined;
+  const introMode=params.get('intro');
+  const originalIntroRequested=!embedded&&introMode==='original'&&!returningToWorlds&&!linkedRelic;
   const initialTab=embedded?embedded.start==='discover'?0:4:linkedRelic?0:returningToWorlds?1:-1;
   const sceneGroup=worlds.find(([scene])=>scene===embedded?.scene)?.[2];
-  const [showIntro,setShowIntro]=useState(!embedded&&params.get('intro')==='original'&&!returningToWorlds&&!linkedRelic);
+  const [showIntro,setShowIntro]=useState(originalIntroRequested);
   const [introFinished,setIntroFinished]=useState(false);
-  const introMode=params.get('intro');
   const [opening,setOpening]=useState(!embedded&&returningToWorlds&&(introMode==='clouds'||introMode==='relic')?introMode:null);
-  const [mapReady,setMapReady]=useState(false);
+  const [mapGeometryReady,setMapGeometryReady]=useState(false);
+  const [mapMaterialsReady,setMapMaterialsReady]=useState(false);
+  const mapReady=mapGeometryReady&&mapMaterialsReady;
   const [mapSettling,setMapSettling]=useState(false);
   const enterMap=useCallback(()=>setMapSettling(true),[]);
-  const signalMapReady=useCallback(()=>setMapReady(true),[]);
+  const signalMapGeometryReady=useCallback(()=>setMapGeometryReady(true),[]);
+  const signalMapMaterialsReady=useCallback(()=>setMapMaterialsReady(true),[]);
   const finishOpening=useCallback(()=>{
     setOpening(null);
     const url=new URL(location.href);
@@ -137,8 +148,9 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
 
   const selectedWorld=worlds.find(([, , worldGroup])=>worldGroup===selected?.group);
   return <div className={`portal portal-tab-${tab}${introFinished?' portal-intro-finished':''}${embedded?' portal-embedded':''}`}
+    data-map-ready={tab===1?mapReady:undefined}
     style={opening==='clouds'?{'--map-arrival-time':`${mapArrivalDuration}ms`} as CSSProperties:undefined}>
-    {tab===1&&!embedded&&<MapCloudSurround/>}
+    {tab===1&&<MapMaterialBackdrop onReady={signalMapMaterialsReady}/>}
     {opening==='clouds'&&<CloudOpening mapReady={mapReady} onDone={finishOpening} onReveal={enterMap}/>}
     {opening==='relic'&&<RelicOpening worldReady={mapReady} onDone={finishOpening}/>}
     {showIntro&&<Intro onDone={()=>{setIntroFinished(true);setShowIntro(false)}}/>}
@@ -154,11 +166,10 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
       {[0,4].map(id=><button type="button" role="tab" key={id} id={`${libraryPanelId}-tab-${id}`}
         aria-selected={tab===id} aria-controls={libraryPanelId} tabIndex={tab===id?0:-1}
         onClick={()=>{setPatternJump(undefined);switchTab(id)}}>{titles[id]}</button>)}
-    </div>:<header className="portal-header">
+    </div>:tab!==1&&<header className="portal-header">
       <SiteBrand/>
       {tab===-1&&isChallengeComplete(progress)&&<button type="button" className="portal-ending-link"
         aria-haspopup="dialog" onClick={viewEndingLetter}>通关寄语</button>}
-      {tab===1&&<HomeLink/>}
     </header>}
     <main className="portal-main" ref={main} role={embedded?'tabpanel':undefined}
       id={embedded?libraryPanelId:undefined} aria-labelledby={embedded?`${libraryPanelId}-tab-${tab}`:undefined}
@@ -172,20 +183,21 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
           <p className="home-english">A LITTLE WANDER&nbsp;&nbsp; A LITTLE WONDER</p>
         </div>
       </section>}
+      {tab===1&&<div className="portal-map-introductions" role="group" aria-label="五个场景介绍">
+        {worlds.map(([id,name,group])=><section key={id} className={`portal-map-introduction portal-map-introduction-${id}`}>
+          <h2>{name}<span>{group}组</span></h2>
+          <p>{mapIntroductions[id]}</p>
+        </section>)}
+      </div>}
       {tab!==-1&&<section className="portal-section" id="portal-gallery">
-        {!embedded&&<div className="portal-section-title">
-          <div className={tab===1?'portal-wander-heading':undefined}>
-            {tab!==1&&<small>0{tab===4?3:tab+1} / {['DISCOVER','','CREATE','COLLECT','PATTERNS'][tab]}</small>}
+        {!embedded&&tab!==1&&<div className="portal-section-title">
+          <div>
+            <small>0{tab===4?3:tab+1} / {['DISCOVER','','CREATE','COLLECT','PATTERNS'][tab]}</small>
             <h2>{titles[tab]}</h2>
-            {tab===1&&<small className="portal-wander-subtitle">
-                  <svg viewBox="0 0 240 14" role="img" aria-label="A LITTLE WANDER   A LITTLE WONDER">
-                    <text x="0" y="11" textLength="240" lengthAdjust="spacingAndGlyphs" xmlSpace="preserve">{'A LITTLE WANDER   A LITTLE WONDER'}</text>
-                  </svg>
-                </small>}
           </div>
           <p>{descriptions[tab]}</p>
         </div>}
-        {tab===1?<div className="portal-module"><WorldMapEntry fullscreen onReady={opening?signalMapReady:undefined}
+        {tab===1?<div className="portal-module" inert={!mapReady}><WorldMapEntry showProgress={params.get('progress')==='1'} onReady={signalMapGeometryReady}
           arrival={opening==='clouds'?(mapSettling?'settling':'waiting'):undefined}/></div>:<PortalModule key={tab} preload={tab===0&&!embedded?loadDiscoverImages:undefined}>
           {tab===4&&library}
           {tab===0&&<>
@@ -210,14 +222,20 @@ export default function Portal({embedded}:{embedded?:{start:SceneLibraryTab;scen
       </section>}
     </main>
     {!embedded&&tab!==2&&<footer className="portal-footer">
-      <span>云里慢悠悠，去找古小羊🐑</span>
-      <button type="button" className="portal-sources-button" aria-haspopup="dialog" onClick={()=>sources.current?.showModal()}>数据来源</button>
-      <dialog ref={sources} className="portal-data-sources" aria-labelledby="portal-sources-title">
+      {tab!==1&&tab!==-1&&<span>云里慢悠悠，去找古小羊🐑</span>}
+      <div className="portal-footer-actions">
+        {tab===-1&&<button type="button" className="portal-footer-button" aria-haspopup="dialog"
+          onClick={()=>sources.current?.showModal()}>数据来源</button>}
+        {tab===1&&isChallengeComplete(progress)&&<button type="button" className="portal-footer-button"
+          aria-haspopup="dialog" onClick={viewEndingLetter}>通关寄语</button>}
+      </div>
+      {tab===-1&&<span className="portal-footer-credit">项目设计与开发|上海交通大学周书欣</span>}
+      {tab===-1&&<dialog ref={sources} className="portal-data-sources" aria-labelledby="portal-sources-title">
         <h2 id="portal-sources-title">数据来源</h2>
         <p><strong>文物资料</strong><br/><a href="https://www.dpm.org.cn/explore/collections.html" target="_blank" rel="noopener">故宫博物院官网 · 藏品</a></p>
         <p><strong>纹样资料</strong><br/>黄清穗编著，《中国经典纹样图鉴》，北京：人民邮电出版社，2021年1月。</p>
         <form method="dialog"><button type="submit" autoFocus>关闭</button></form>
-      </dialog>
+      </dialog>}
     </footer>}
     {selected&&<dialog ref={archive} className="scene-sheep-dialog"
       data-archive-scene={embedded?.scene??selectedWorld?.[0]} aria-label={`${selected.name}文物档案`}

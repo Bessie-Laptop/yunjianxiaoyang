@@ -11,15 +11,38 @@
 }
 
 
-.portal-footer .portal-sources-button {
-  align-self: flex-start;
-  margin: -6px -12px;
+.portal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.portal-footer .portal-footer-button {
+  display: inline-flex;
+  align-items: center;
+  margin-block: -6px;
   padding: 6px 12px;
   border-radius: 999px;
+  color: inherit;
   font: inherit;
+  text-decoration: none;
 }
-.portal-footer .portal-sources-button:is(:hover, :focus-visible, :active) {
+.portal-footer .portal-footer-button:is(:hover, :focus-visible, :active) {
   background: #e9efdc;
+}
+.portal.portal-tab--1 .portal-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portal-tab--1 .portal-footer-actions { flex: 0 0 auto; }
+.portal .portal-footer-credit {
+  margin: 0;
+  text-align: right;
+}
+.portal.portal-tab-1 .portal-footer {
+  justify-content: flex-start;
+  border-top-color: transparent;
+  color: #435643;
 }
 .portal-data-sources form button {
   padding: 6px 14px;
@@ -117,31 +140,139 @@
 .portal.portal-tab-1 {
   position: relative;
   isolation: isolate;
+  --map-lower-offset: 8px;
   background: radial-gradient(ellipse at 50% 39%, #faf9ef 26%, #ebf2e9 74%, #e7efea 100%);
 }
-.portal-map-cloud-surround {
+.portal-tab-1 .portal-module {
+  translate: 0 var(--map-lower-offset);
+}
+.portal-tab-1 :is(.portal-map-materials, .portal-map-introductions, .portal-module) {
+  opacity: 0;
+}
+.portal-tab-1[data-map-ready="true"]:not(:has(> .relic-opening[data-revealing="false"]))
+  :is(.portal-map-materials, .portal-map-introductions, .portal-module) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-tab-1[data-map-ready="true"]:not(:has(> .relic-opening[data-revealing="false"]))
+    :is(.portal-map-materials, .portal-map-introductions, .portal-module) {
+    animation: portal-map-fade-in .55s ease-out both;
+  }
+}
+@keyframes portal-map-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.portal-map-materials {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  background: url('./map-materials.webp') center / cover no-repeat;
 }
-.portal-map-cloud-surround svg {
+.portal-map-materials[style] {
+  background-size: 100% 100%;
+}
+.portal-map-materials::after {
+  content: "";
   position: absolute;
-  display: block;
-  height: auto;
-  overflow: visible;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #faf9ef5c 5%, #faf9ef2e 100%);
 }
-.portal-map-cloud-left,
-.portal-map-cloud-right {
-  top: 13%;
-  width: clamp(195px, 34vw, 550px);
+.portal-map-introductions {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
-.portal-map-cloud-left { left: -4%; }
-.portal-map-cloud-right { right: -4%; }
-.portal-map-cloud-bottom {
-  bottom: -5%;
-  left: 0;
-  width: 100%;
+.portal-map-introduction {
+  position: absolute;
+  top: clamp(14px, 5.8dvh, 62px);
+  width: min(24%, 290px);
+  transform: translateX(-50%);
+  text-align: center;
+  color: #293a32;
+  text-shadow: 0 1px 2px #fffdf0c9, 0 0 8px #fffdf0a3;
+}
+.portal-map-introduction:is(.portal-map-introduction-bronze, .portal-map-introduction-jade, .portal-map-introduction-ceramic) {
+  translate: 0 8px;
+}
+.portal-map-introduction-bronze {
+  left: 14%;
+  --map-title-rule: #526c5e;
+}
+.portal-map-introduction-jade {
+  left: 50.5%;
+  width: min(41%, 300px);
+  --map-title-rule: #71704c;
+}
+.portal-map-introduction-ceramic {
+  left: 86.8%;
+  color: #283f56;
+  --map-title-rule: #55718d;
+}
+.portal-map-introduction:is(.portal-map-introduction-stone, .portal-map-introduction-garden) {
+  top: auto;
+  bottom: clamp(24px, 6.6dvh, 68px);
+  width: min(44%, 328px);
+  translate: 0 var(--map-lower-offset);
+}
+.portal-map-introduction-stone {
+  left: 25%;
+  color: #4c3929;
+  --map-title-rule: #947448;
+}
+.portal-map-introduction-garden {
+  left: 75%;
+  color: #493546;
+  --map-title-rule: #936879;
+}
+.portal .portal-map-introduction h2 {
+  margin: 0;
+  font: 600 clamp(17px, 3vw, 36px)/1.2 "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  letter-spacing: .16em;
+  text-indent: .16em;
+}
+.portal-map-introduction h2 span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.1vw, 13px);
+  margin: 7px auto 0;
+  font: 600 clamp(10px, 1vw, 13px)/1.3 "Microsoft YaHei", sans-serif;
+  letter-spacing: .18em;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.portal-map-introduction h2 span::before,
+.portal-map-introduction h2 span::after {
+  content: "";
+  width: clamp(7px, 2.5vw, 32px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--map-title-rule));
+}
+.portal-map-introduction h2 span::after {
+  transform: scaleX(-1);
+}
+.portal .portal-map-introduction p {
+  max-width: 23em;
+  margin: 9px auto 0;
+  color: inherit;
+  font: 400 clamp(11px, 1.2vw, 15px)/1.75 "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  letter-spacing: .025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (max-width: 600px) {
+  .portal-map-introduction:is(.portal-map-introduction-stone, .portal-map-introduction-garden) {
+    bottom: max(48px, 6.6dvh);
+  }
+}
+@media (max-height: 520px) {
+  .portal-map-introduction { top: 10px; }
+  .portal .portal-map-introduction h2 { font-size: clamp(16px, 2.6vw, 23px); }
+  .portal-map-introduction h2 span { margin-top: 4px; }
+  .portal .portal-map-introduction p { margin-top: 4px; line-height: 1.45; }
 }
 .portal-header .portal-ending-link {
   display: inline-flex;
@@ -159,8 +290,3 @@
 }
 .portal-header .portal-ending-link:hover { background: #dce7d1; }
 .portal-header .portal-ending-link:focus-visible { outline: 2px solid #657d58; outline-offset: 3px; }
-@media (max-width: 650px) {
-  .portal-map-cloud-left { top: 17%; left: -14%; }
-  .portal-map-cloud-right { top: 42%; right: -14%; }
-  .portal-map-cloud-bottom { bottom: 4%; }
-}

@@ -48,19 +48,96 @@
 @media (max-width: 600px) {
   .portal-modal .portal-relic-media > .magnifier-progress-image > img { max-height: 220px; }
 }
-.pattern-hunt > button {
-  margin-top: 12px;
-  margin-inline-start: 0;
+.pattern-hunt-preview {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px;
 }
+.pattern-hunt-preview > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 14px;
+}
+.pattern-hunt-start {
+  padding: 7px 12px;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  color: var(--card-ink);
+  background: var(--card-paper);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pattern-hunt-start:hover { background: var(--card-tint); }
+.sheep-challenge-dialog.pattern-hunt-dialog {
+  --hunt-dialog-height: min(780px, calc(100dvh - 28px));
+  width: min(calc(100vw - 28px), calc(var(--hunt-dialog-height) * .87));
+  height: var(--hunt-dialog-height);
+}
+.pattern-hunt-dialog > .sheep-challenge-dialog-body {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  padding-block: 24px 12px;
+}
+.pattern-hunt-dialog > .sheep-challenge-dialog-body > h2 { display: none; }
+.pattern-hunt-dialog > .sheep-challenge-dialog-body > .round-close { z-index: 3; }
+.pattern-hunt-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(min(160px, 45dvh), 1fr) auto;
+  min-height: 0;
+  gap: 14px;
+}
+.pattern-hunt-image-area {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+}
+.pattern-hunt-guide {
+  display: grid;
+  gap: 12px;
+}
+.pattern-hunt-guide > p {
+  position: relative;
+  inset-block-start: 12px;
+  margin: 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.pattern-hunt-guide > [role="status"] {
+  block-size: 3.3em;
+  overflow: auto;
+}
+.pattern-hunt-guide .sheep-pattern-finds-list { flex-wrap: wrap; }
+.pattern-hunt-guide .sheep-pattern-finds-list li {
+  box-sizing: border-box;
+  flex: 1 1 48px;
+  max-width: 82px;
+  block-size: 78px;
+}
+.pattern-hunt-guide .sheep-pattern-finds-image { height: 46px; }
 .pattern-hunt-photo {
   position: relative;
-  width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
+  inset-block-start: 12px;
+  width: min(100cqw, calc(100cqh * var(--hunt-photo-ratio, 1)));
   overflow: hidden;
   border-radius: 14px;
   cursor: crosshair;
   touch-action: none;
+}
+.pattern-hunt-photo[data-landscape="true"] {
+  width: min(90cqw, 520px, calc(100cqh * var(--hunt-photo-ratio, 1)));
 }
 .pattern-hunt-photo img {
   display: block;
