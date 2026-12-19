@@ -3,7 +3,7 @@ import {sceneOverviewPolar,sceneOrbitMomentum} from './scenes/sceneOverview';
 import SheepFocusCamera from './SheepFocusCamera';
 import SceneCloseups,{type CloseupAngle} from './SceneCloseups';
 import WorldFirstFrame from './WorldFirstFrame';
-import SceneHeader from './SceneHeader';
+import SceneHeader,{WorldMapBackLink} from './SceneHeader';
 import GardenLighting from './landscape/GardenLighting';
 import GardenSky from './landscape/GardenSky';
 import {useEffect,useState} from 'react';
@@ -55,7 +55,7 @@ export default function BaseStudy(){
         <color attach="background" args={['#f5f1e7']}/><ambientLight intensity={.58}/><hemisphereLight args={['#fff6dd','#a2a88f',.86]}/><GardenLighting/><directionalLight position={[5,3,-5]} intensity={.35} color="#eef5ef"/>
         <GardenSky motion={motion}/><Landscape config={gardenStudy} motion={motion} showReservations={reservations} reaction={reaction} storyCue={storyCue} onWindChime={signal}/><OrbitControls makeDefault target={[0,-.55,0]} enablePan={false} {...sceneOrbitMomentum} minPolarAngle={.25} maxPolarAngle={MAX_POLAR} minAzimuthAngle={AZ-Math.PI/3} maxAzimuthAngle={AZ+Math.PI/3} minZoom={Math.min(35,window.innerHeight/15)} maxZoom={200}/><CameraRig angle={angle} view={view} reset={reset} onOverviewChange={setOverviewChanged}/>
       </Canvas>
-      <div className="creek-title"><span>THE ENAMEL GARDEN / 04</span><h1>锦彩芳苑</h1><p>一池春水，几枝花影。<br/>沿着小径，遇见珐琅小羊。</p><i>暖春 · 珐琅</i></div>
+      <div className="creek-title"><WorldMapBackLink/><span>THE ENAMEL GARDEN / 04</span><h1>锦彩芳苑</h1><p>一池春水，几枝花影。<br/>沿着小径，遇见珐琅小羊。</p><i>暖春 · 珐琅</i></div>
       <SceneCloseups label="近看芳苑" views={closeups} selected={closeups.find(item=>item.id===view)??null} onSelect={next=>{setView(next?.id??'full')}} onOverview={resetView} overviewChanged={overviewChanged||angle!==0}/><button className="reservation-toggle" aria-pressed={reservations} onClick={()=>setReservations(v=>!v)}>{reservations?'隐藏预留位置':'查看预留位置'}</button>
       <div className="study-controls" role="group" aria-label="场景观察角度"><button onClick={()=>{setAngle(-35);setReset(v=>v+1)}}>左侧</button><button onClick={()=>{setAngle(0);setReset(v=>v+1)}}>正面</button><button onClick={()=>{setAngle(35);setReset(v=>v+1)}}>右侧</button><span/><button className={view==='pavilion'?'selected':''} onClick={()=>view==='pavilion'?resetView():setView('pavilion')}>{view==='pavilion'?'回到全景':'亭子'}</button><button className={view==='lake'?'selected':''} onClick={()=>setView(v=>v==='lake'?'full':'lake')}>湖边</button><button aria-pressed={motion} onClick={()=>setMotion(v=>!v)}>{motion?'暂停动态':'恢复动态'}</button><button onClick={resetView} aria-label="复位视角">↺</button></div>
       {speaker&&narrator&&<SheepStoryCard id={speaker} name={narrator.name} onClose={closeStory}/>}

@@ -4,8 +4,13 @@ import Portal,{type SceneLibraryTab} from './Portal';
 import RoundClose from './RoundClose';
 import {challengeTotals,unfinishedPatternRelics,useSheepChallenges} from './SheepChallenges';
 import SiteBrand from './SiteBrand';
+import {navigateSite} from './siteNavigation';
 import {pickUnfinishedWorld,unfinishedSheepRelics} from './worldProgress';
 import './scene-header.css';
+
+export function WorldMapBackLink(){
+  return <a className="scene-map-back" href="?tab=worlds&progress=1">← 返回世界地图</a>;
+}
 
 export default function SceneHeader({current}:{current:string}){
   const [library,setLibrary]=useState<SceneLibraryTab|null>(null);
@@ -16,8 +21,8 @@ export default function SceneHeader({current}:{current:string}){
   const {progress}=useSheepChallenges();
   const totals=challengeTotals(progress);
   const counters=[
-    {label:'纹样细节',...totals.patterns,pending:()=>unfinishedPatternRelics(progress.details)},
     {label:'羊羊问答',...totals.answers,pending:()=>unfinishedSheepRelics(progress.answers)},
+    {label:'纹样细节',...totals.patterns,pending:()=>unfinishedPatternRelics(progress.details)},
   ];
   const libraryDialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
@@ -44,7 +49,7 @@ export default function SceneHeader({current}:{current:string}){
   function visitUnfinished(relics:string[]){
     const next=pickUnfinishedWorld(relics,current);
     setProgressOpen(false);
-    if(next)window.location.assign(`?scene=${next}`);
+    if(next)navigateSite(`?scene=${next}`);
     else progressButton.current?.focus();
   }
 
@@ -52,7 +57,6 @@ export default function SceneHeader({current}:{current:string}){
     <SiteBrand/>
     <div className="scene-library-actions" role="group" aria-label="图鉴手册">
       <button type="button" aria-haspopup="dialog" aria-expanded={library!==null} onClick={()=>setLibrary('discover')}>图鉴手册</button>
-      <a href="?tab=worlds&progress=1">世界地图</a>
       <div className="scene-progress-menu" ref={progressMenu}>
         <button ref={progressButton} type="button" aria-expanded={progressOpen} aria-controls={progressId}
           onClick={()=>setProgressOpen(open=>!open)}>通关进度</button>

@@ -50,7 +50,7 @@ function readView(image:ViewImage,size:number){
   return {surface,x0,y0,width,height,rows:rows.slice(y0,y1+1),centers:centers.slice(y0,y1+1)};
 }
 
-export function fitSheepOrthographicViews(geometry:T.BufferGeometry,images:SheepViews,resting:boolean,refine:boolean,shapeBlend=1){
+export function fitSheepOrthographicViews(geometry:T.BufferGeometry,images:SheepViews,resting:boolean,refine:boolean,shapeBlend=1,bodyOnly=false){
   const size=512;
   const [front,top,bottom]=sheepViewNames.map(view=>readView(images[view],size));
   geometry.computeBoundingBox();
@@ -58,6 +58,9 @@ export function fitSheepOrthographicViews(geometry:T.BufferGeometry,images:Sheep
   const span=bounds.getSize(new T.Vector3());
   const midX=(bounds.min.x+bounds.max.x)/2;
   const positions=geometry.getAttribute('position');
+  const bodyWeight=(up:number,forward:number)=>bodyOnly
+    ?1-T.MathUtils.smoothstep(up,.45,.58)*T.MathUtils.smoothstep(forward,.56,.66)
+    :1;
   function sample(values:Float32Array|Uint16Array,v:number){
     const row=T.MathUtils.clamp(v,0,1)*(values.length-1);
     const i=Math.floor(row);
@@ -106,7 +109,7 @@ export function fitSheepOrthographicViews(geometry:T.BufferGeometry,images:Sheep
     const shift=T.MathUtils.clamp(T.MathUtils.lerp(alongCenter,center(front,y,span.y),frontWeight),
       -span.x*.12,span.x*.12)*.72;
     const x=positions.getX(i);
-    positions.setX(i,T.MathUtils.lerp(x,midX+(x-midX)*ratio+shift,shapeBlend));
+    positions.setX(i,T.MathUtils.lerp(x,midX+(x-midX)*ratio+shift,shapeBlend*bodyWeight(up,1-z)));
   }
   if(refine){
     // Reproject the first fit and correct its remaining silhouette error. This
@@ -133,7 +136,7 @@ export function fitSheepOrthographicViews(geometry:T.BufferGeometry,images:Sheep
         const agreement=1-T.MathUtils.smoothstep(Math.abs(dorsal-ventral)/span.x,.12,.45);
         const extremity=T.MathUtils.smoothstep(y,.025,.11)*(1-T.MathUtils.smoothstep(y,.88,.985));
         const correction=T.MathUtils.clamp(.28*frontError+.24*planError*agreement,-.065,.065)*extremity;
-        positions.setX(i,midX+(positions.getX(i)-midX)*(1+correction));
+        positions.setX(i,midX+(positions.getX(i)-midX)*(1+correction*bodyWeight(1-y,1-z)));
       }
     }
   }
@@ -142,6 +145,7 @@ export function fitSheepOrthographicViews(geometry:T.BufferGeometry,images:Sheep
   geometry.computeBoundingSphere();
   geometry.computeVertexNormals();
 
+  if(bodyOnly)return undefined;
   const atlas=canvas(size,size*3);
   const context=atlas.getContext('2d') as CanvasRenderingContext2D|OffscreenCanvasRenderingContext2D;
   [front,top,bottom].forEach(({surface,x0,y0,width,height},i)=>{

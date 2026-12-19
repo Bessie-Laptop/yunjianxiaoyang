@@ -33,6 +33,9 @@ export default function WorldSheepExplorer({scene,children}:{scene:string;childr
     setStoryFocus(null);
   },[]);
   const openArchive=useCallback((id:RelicSheepId)=>{
+    setRecent(null);
+    setStoryFocus(null);
+    setSelected(id);
     setArchiveId(id);
     setArchiveExpanded(true);
   },[]);
@@ -46,16 +49,12 @@ export default function WorldSheepExplorer({scene,children}:{scene:string;childr
   return <WorldSheepContext.Provider value={context}>
     <div className="world-explorer" data-world={scene}>
       <div ref={sceneViewport} className="world-explorer-scene" tabIndex={-1}>{children}</div>
-      {archiveId&&<>
-        {archiveExpanded&&<button type="button" className="world-sheep-toggle" aria-controls="world-sheep-archive"
-          aria-expanded={true} aria-label="收起羊羊档案" onClick={collapseArchive}>
-          <span aria-hidden="true"/>
-        </button>}
+      {archiveId&&
         <aside id="world-sheep-archive" className="world-sheep-archive-sidebar"
           aria-label="羊羊档案" hidden={!archiveExpanded}>
           <SheepDialogue key={archiveId} id={archiveId} scene={scene} onCollapse={collapseArchive}/>
         </aside>
-      </>}
+      }
       <aside id="world-sheep-roster" className="world-sheep-panel"
         aria-labelledby="world-sheep-title" inert={archiveExpanded}>
         <div className="world-sheep-list">

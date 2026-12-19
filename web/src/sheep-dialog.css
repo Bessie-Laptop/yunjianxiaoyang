@@ -495,10 +495,31 @@
   border-radius: inherit;
   box-shadow: none;
 }
+.world-sheep-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border-bottom: 1px solid var(--card-line);
+}
+.world-sheep-back {
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.world-sheep-back:hover { background: var(--roster-active); }
 .world-sheep-details .sheep-id-tabs {
   margin: 0;
   padding: 0;
   font-size: 14px;
+  border-bottom: 0;
+  white-space: nowrap;
 }
 .world-sheep-details [role="tabpanel"] {
   overflow: auto;

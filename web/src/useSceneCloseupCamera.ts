@@ -7,6 +7,7 @@ import type {CloseupAngle} from './SceneCloseups';
 type Orbit={
   target:Vector3;
   enableDamping:boolean;
+  minZoom:number;
   update:()=>void;
   addEventListener:(type:'change',listener:()=>void)=>void;
   removeEventListener:(type:'change',listener:()=>void)=>void;
@@ -22,6 +23,7 @@ export default function useSceneCloseupCamera(
   const clearFocus=useContext(WorldSheepContext)?.clearFocus;
   const overview=useRef<View|null>(null);
   const defaultOverview=useRef<View|null>(null);
+  const closeupMinZoom=useRef(0);
   const applied=useRef<{viewKey:typeof viewKey;reset:number;controls:typeof controls;camera:typeof camera}|null>(null);
 
   useLayoutEffect(()=>{
@@ -31,6 +33,7 @@ export default function useSceneCloseupCamera(
     if(last?.viewKey===viewKey&&last.reset===reset&&last.controls===controls&&last.camera===camera)return;
 
     const resetView=!last||last.reset!==reset||last.controls!==controls||last.camera!==camera;
+    if(last?.controls!==controls)closeupMinZoom.current=orbit.minZoom;
     if(!last||last.controls!==controls||last.camera!==camera){
       overview.current=null;
       defaultOverview.current=null;
@@ -71,10 +74,14 @@ export default function useSceneCloseupCamera(
       camera.zoom=Math.min(size.width/fit[0],size.height/fit[1])*defaultOverviewZoom;
     }
 
+    orbit.minZoom=viewKey===null&&!isDefaultOverview
+      ?defaultOverview.current?.zoom??closeupMinZoom.current
+      :closeupMinZoom.current;
     camera.updateProjectionMatrix();
     orbit.update();
     if(isDefaultOverview){
       defaultOverview.current={position:camera.position.clone(),target:orbit.target.clone(),zoom:camera.zoom};
+      orbit.minZoom=camera.zoom;
     }
     applied.current={viewKey,reset,controls,camera};
     if(last)clearFocus?.();

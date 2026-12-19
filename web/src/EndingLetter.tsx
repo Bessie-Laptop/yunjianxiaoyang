@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {challengeCompletedEvent} from './SheepChallenges';
+import {navigateSite} from './siteNavigation';
 import './ending-letter.css';
 
 const viewEndingLetterEvent='sheep:view-ending-letter';
@@ -151,7 +152,7 @@ export default function EndingLetter({preview=false}:{preview?:boolean}){
       style={{'--ending-last-character-start':`${lastCharacterStart}ms`} as CSSProperties}>
       {readingAgain
         ?<button type="button" onClick={()=>dialog.current?.close()}>关闭信件</button>
-        :<button type="button" onClick={()=>location.assign('?tab=worlds')}>返回羊羊世界</button>}
+        :<button type="button" onClick={()=>navigateSite('?tab=worlds')}>返回羊羊世界</button>}
     </div>
   </dialog>;
 }

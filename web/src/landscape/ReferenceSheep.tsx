@@ -21,7 +21,7 @@ const materialFinishes={
   ivory:{roughness:.54,metalness:0,clearcoat:.12},
 } satisfies Record<(typeof catalogSheepProfiles)[RelicSheepId]['finish'],T.MeshPhysicalMaterialParameters>;
 
-// World navigation loads a new document, so each scene's models are shared for its lifetime.
+// Keep reconstructed models available across scene changes in the same document.
 const references=new Map<RelicSheepId,Promise<Reference|null>>();
 const readyReferences=new Map<RelicSheepId,Reference|null>();
 let worker:Worker|undefined;

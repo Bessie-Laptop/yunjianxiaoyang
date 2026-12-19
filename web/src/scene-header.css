@@ -6,6 +6,8 @@
   font-display: swap;
 }
 
+:is(.base-study, .ceramic-study) { --scene-header-inset: 3%; }
+
 :is(.base-study, .ceramic-study) .scene-header.creek-header {
   position: relative;
   z-index: 7;
@@ -16,7 +18,7 @@
   width: 100%;
   height: auto;
   min-height: 78px;
-  padding: 12px 3%;
+  padding: 12px var(--scene-header-inset);
   flex-shrink: 0;
   border-bottom: 1px solid var(--line);
   background: var(--page);
@@ -29,13 +31,71 @@
   --header-button-padding-block: 6px;
 }
 .scene-header > .scene-library-actions { translate: 0 4px; }
+.creek-title:has(> .scene-map-back) {
+  position: absolute;
+  left: 4.5%;
+  color: var(--ink);
+  pointer-events: none;
+}
+.creek-title:has(> .scene-map-back) > span { font-size: 9px; letter-spacing: 2.5px; color: var(--muted); }
+.creek-title:has(> .scene-map-back) h1 { margin: 17px 0; font: 34px SimSun, serif; letter-spacing: 7px; }
+.creek-title:has(> .scene-map-back) p { font-size: 11px; line-height: 1.9; letter-spacing: 1px; color: var(--muted); }
+.creek-title:has(> .scene-map-back) i {
+  display: inline-block;
+  margin-top: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-style: normal;
+}
+:is(.creek-main,.study-main) > .creek-title:has(> .scene-map-back),
+.creek-title:has(> .scene-map-back) + .creek-inspector {
+  top: 36px;
+  translate: 0 -15px;
+}
+:is(.base-study, .ceramic-study) :is(.creek-main,.study-main) > .creek-inspector {
+  right: var(--scene-header-inset);
+}
+:is(.base-study,.ceramic-study) :is(.creek-title > .scene-map-back,.creek-inspector > summary) {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding: 12px 12px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.creek-title > .scene-map-back {
+  margin-bottom: 10px;
+  pointer-events: auto;
+}
+:is(.base-study,.ceramic-study) :is(.creek-title > .scene-map-back,.creek-inspector > summary):is(:hover,:focus-visible) {
+  background: var(--selected);
+}
+@media (max-width: 700px) {
+  :is(.creek-main,.study-main) > .creek-title:has(> .scene-map-back),
+  .creek-title:has(> .scene-map-back) + .creek-inspector { top: 28px; }
+  .creek-title:has(> .scene-map-back) > span { font-size: 8px; letter-spacing: 1px; }
+  .creek-title:has(> .scene-map-back) h1 { font-size: 27px; }
+  :is(.base-study,.ceramic-study) :is(.creek-title > .scene-map-back,.creek-inspector > summary) {
+    padding-block: 10px;
+    font-size: 10px;
+  }
+}
 
 .scene-progress-menu { position: relative; }
 .scene-clearance-progress {
   position: absolute;
   z-index: 2;
   inset: calc(100% + 8px) 0 auto auto;
-  width: min(276px, calc(100cqw - 24px));
+  width: min(224px, calc(100cqw - 24px));
   padding: 5px 9px;
   border: 1px solid var(--line);
   border-radius: 12px;

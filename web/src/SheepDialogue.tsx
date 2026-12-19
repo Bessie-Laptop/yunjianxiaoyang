@@ -84,7 +84,9 @@ export default function SheepDialogue({id,scene,onCollapse}:{id:RelicSheepId;sce
   return <div className={`world-sheep-details scene-sheep-dialog scene-framed-dialog${showArchive?'':' scene-sheep-id-dialog'}`}
     data-archive-scene={scene}
     onKeyDown={event=>{if(event.key==='Escape')onCollapse()}}>
-    <div className="sheep-dialog-tabs sheep-id-tabs" role="tablist" aria-label="羊羊档案"
+    <div className="world-sheep-details-header">
+      <button type="button" className="world-sheep-back" aria-label="返回羊羊列表" onClick={onCollapse}>← 返回</button>
+      <div className="sheep-dialog-tabs sheep-id-tabs" role="tablist" aria-label="羊羊档案"
       onKeyDown={event=>{
         if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
         event.preventDefault();
@@ -96,6 +98,7 @@ export default function SheepDialogue({id,scene,onCollapse}:{id:RelicSheepId;sce
         aria-selected={!showArchive} tabIndex={showArchive?-1:0} onClick={()=>setShowArchive(false)}>羊羊 ID</button>
       <button type="button" role="tab" id="sheep-archive-tab" aria-controls="sheep-archive-panel"
         aria-selected={showArchive} tabIndex={showArchive?0:-1} onClick={()=>setShowArchive(true)}>文物档案</button>
+      </div>
     </div>
     <article id="sheep-archive-panel" className="sheep-dialog-card sheep-dialog-card-scene sheep-archive-panel"
       role="tabpanel" aria-labelledby="sheep-archive-tab" hidden={!showArchive} tabIndex={0}>

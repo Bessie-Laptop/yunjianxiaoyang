@@ -3,7 +3,7 @@ import {sceneOverviewPolar,sceneOrbitMomentum} from '../scenes/sceneOverview';
 import SheepFocusCamera from '../SheepFocusCamera';
 import SceneCloseups,{type CloseupAngle} from '../SceneCloseups';
 import WorldFirstFrame from '../WorldFirstFrame';
-import SceneHeader from '../SceneHeader';
+import SceneHeader,{WorldMapBackLink} from '../SceneHeader';
 import {useEffect,useState} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
 import {OrbitControls} from '@react-three/drei';
@@ -47,7 +47,7 @@ export default function CeramicStudy(){
         <directionalLight position={[-4,10,5]} intensity={1.95} color="#fff0cd" castShadow shadow-mapSize={[2048,2048]} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={9} shadow-camera-bottom={-8} shadow-normalBias={.04} shadow-bias={-.0003} shadow-radius={4}/><directionalLight position={[6,5,-5]} intensity={.65} color="#cde5e6"/>
         <CeramicLightProbe/><CeramicWorld stage={stage} motion={motion} backdrop reaction={reaction} storyCue={storyCue} onCall={signal}/><OrbitControls makeDefault enablePan={false} {...sceneOrbitMomentum} minPolarAngle={.25} maxPolarAngle={1.38} minAzimuthAngle={Math.PI/4-Math.PI/3} maxAzimuthAngle={Math.PI/4+Math.PI/3} minZoom={25} maxZoom={210}/><Camera view={view} reset={reset} onOverviewChange={setOverviewChanged}/>
       </Canvas>
-      <div className="creek-title"><span>THE CELADON VALLEY / 03</span><h1>青釉溪坞</h1><p>竹影摇青，溪声入釉。<br/>在一方山水里，慢慢走。</p><i>雨后 · 溪谷</i></div>
+      <div className="creek-title"><WorldMapBackLink/><span>THE CELADON VALLEY / 03</span><h1>青釉溪坞</h1><p>竹影摇青，溪声入釉。<br/>在一方山水里，慢慢走。</p><i>雨后 · 溪谷</i></div>
       <SceneCloseups label="近看溪坞" views={closeups} selected={closeups.find(item=>item.id===view)??null} onSelect={next=>{setView(next?.id??'full')}} onOverview={resetView} overviewChanged={overviewChanged}/>
       <div className="creek-bottom"><div><span className="creek-status"/>一溪青色，两岸新篁</div><div className="creek-controls"><button aria-pressed={!motion} onClick={()=>setMotion(v=>!v)}>{motion?'暂停动态':'恢复动态'}</button><span/><button onClick={resetView}>复位视角 ↺</button></div></div>
       {speaker&&narrator&&<SheepStoryCard id={speaker} name={narrator.name} onClose={closeStory}/>}

@@ -2,7 +2,7 @@ import useSceneCloseupCamera from '../useSceneCloseupCamera';
 import SheepFocusCamera from '../SheepFocusCamera';
 import WorldFirstFrame from '../WorldFirstFrame';
 import RoundClose from '../RoundClose';
-import SceneHeader from '../SceneHeader';
+import SceneHeader,{WorldMapBackLink} from '../SceneHeader';
 import SceneCloseups,{type SceneCloseup} from '../SceneCloseups';
 import {useEffect,useState,type ReactNode} from 'react';
 import {Canvas,useThree} from '@react-three/fiber';
@@ -44,7 +44,7 @@ export default function SceneStudy({season,title,eyebrow,description,details,clo
         <OrbitControls makeDefault target={[0,.65,0]} enablePan={false} {...sceneOrbitMomentum} minZoom={18} maxZoom={130} minPolarAngle={.25} maxPolarAngle={1.38} minAzimuthAngle={Math.PI/4-Math.PI/3} maxAzimuthAngle={Math.PI/4+Math.PI/3}/>
         <Camera reset={reset} view={view} onOverviewChange={setOverviewChanged}/>
       </Canvas>
-      <div className="creek-title"><span>{eyebrow}</span><h1>{title}</h1><p>{description}</p><i>{season==='stone'?'夕照 · 风过金草':'冬日 · 雪落青铜'}</i></div>
+      <div className="creek-title"><WorldMapBackLink/><span>{eyebrow}</span><h1>{title}</h1><p>{description}</p><i>{season==='stone'?'夕照 · 风过金草':'冬日 · 雪落青铜'}</i></div>
       <SceneCloseups label={season==='stone'?'近看郊原':'近看古墟'} views={closeups} selected={view} onSelect={setView} onOverview={resetView} overviewChanged={overviewChanged}/>
       <div className="creek-bottom"><div>{details}</div><div className="creek-controls"><button onClick={()=>setMotion(v=>!v)}>{motion?'暂停动态':'继续动态'}</button><button onClick={()=>setReference(true)}>对照参考图</button><button onClick={resetView}>复位视角 ↺</button></div></div>
       <div className="creek-help">{season==='bronze'&&'敲编钟，找头顶有问号的羊羊 · '}点击羊羊对话 · 拖动羊羊移动 · 拖动空白处环顾 · 滚轮缩放</div>

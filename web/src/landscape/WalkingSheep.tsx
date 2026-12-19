@@ -73,10 +73,10 @@ export default function WalkingSheep(props:NavigationProps&{
     });
     invalidate();
   }
-  function openInteraction(){
+  function openInteraction(showStory=false){
     if(!config.relicId)return;
     explorer?.meet(config.relicId);
-    if(story)story.open();
+    if(showStory&&story)story.open();
     else explorer?.openArchive(config.relicId);
   }
   useEffect(()=>{
@@ -217,7 +217,7 @@ export default function WalkingSheep(props:NavigationProps&{
       wrapperClass="sheep-story-marker" zIndexRange={[6,4]}>
       <button ref={storyButton} type="button" className="sheep-story-question sheep-question-bubble" title={`听${story.name}讲故事`}
         aria-label={`听${story.name}讲故事`} onPointerDown={event=>event.stopPropagation()}
-        onClick={event=>{event.stopPropagation();openInteraction()}}>?</button>
+        onClick={event=>{event.stopPropagation();openInteraction(true)}}>?</button>
     </Html>}
     <mesh position={[0,.003,-.03]} rotation={[-Math.PI/2,0,0]} scale={sceneSheepScale}><planeGeometry args={[.65,.95]}/><meshBasicMaterial map={shadow} transparent depthWrite={false}/></mesh>
     {highlighted&&<mesh position={[0,.035,0]} rotation={[-Math.PI/2,0,0]} renderOrder={1}>

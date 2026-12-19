@@ -1,4 +1,5 @@
 import {Canvas, useFrame, useThree} from '@react-three/fiber';
+import {navigateSite} from './siteNavigation';
 import {OrbitControls} from '@react-three/drei';
 import {useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject} from 'react';
 import {CatmullRomCurve3, Group, MathUtils, Shape, Vector3} from 'three';
@@ -259,7 +260,7 @@ const settledPosition=new Vector3(...fullMapCameraPosition);
 function MapCamera({arrival}:{arrival?:MapArrival}) {
   const {camera,controls,invalidate,size:{width,height}}=useThree();
   const orbit=controls as {target:Vector3;update:()=>void}|null;
-  const initialZoom=Math.min(width/13.8,height/8.1)*.92;
+  const initialZoom=Math.min(width/13.8,height/8.1)*1.36488;
   const startTime=useRef<number|null>(null);
   const visitedArrival=useRef(false);
   const target=useMemo(()=>new Vector3(),[]);
@@ -386,7 +387,7 @@ export default function SheepWorldMap({showProgress,onReady,arrival}:{
           <Scenery index={index}/>
           <WorldPortal index={index} active={hovered===id} reducedMotion={reducedMotion}
             onHover={active=>setHovered(previous=>active?id:previous===id?null:previous)}
-            onSelect={()=>window.location.assign(`?scene=${id}`)}/>
+            onSelect={()=>navigateSite(`?scene=${id}`)}/>
         </group>)}
       </Canvas>
       <nav className="sheep-map-labels" aria-label="地图地区" hidden={!firstFrame}>
