@@ -156,4 +156,4 @@ node --test --test-isolation=none tests/*.test.mjs
 
 ## 历史文档
 
-`PROJECT_OUTLINE.md` 和 `docs/` 下 2026-11 的文档记录的是当时的制作过程，**不代表当前版本**，已在各文件开头标注。`TECHNICAL_DIRECTION_V2.md`、`项目记录与问题清单.md` 同为历史资料，未加标注。接续说明见 `HANDOFF_README.md`，当前资料清单见 `最新资料入口.md`。
+接续说明见 `HANDOFF_README.md`，当前资料清单见 `最新资料入口.md`。旧版制作过程可在 Git 历史中查阅。
