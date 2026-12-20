@@ -25,5 +25,4 @@ New-Item -ItemType Directory -Path $out -Force | Out-Null
  if($_ -eq 26) { Copy-Item (Join-Path $PSScriptRoot 'r26-outline-drawing.png') $destination -Force }
  else { [OutlineExporter]::Export((Join-Path $PSScriptRoot ('sheep-silhouettes/'+$id+'-silhouette.png')),$destination) }
 }
-Compress-Archive -Path (Join-Path $out '*.png') -DestinationPath (Join-Path $PSScriptRoot 'sheep-outlines.zip') -Force
 Write-Output 'Exported 28 outlines and included the approved r26 outline.'
